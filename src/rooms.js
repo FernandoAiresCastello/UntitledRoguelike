@@ -1,5 +1,5 @@
 let testRoom = {
-	title: "Tutorial Forest",
+	title: "Tutorial Forest - West",
 	description: "Nothing here yet.",
 	tile0: ["0008004000040000", "#380", "#061"],
 	tile1: ["387cfe7c10101000", "#380", "#061", "solid"],
