@@ -22,6 +22,8 @@ class Display {
 	}
 
 	pset = function(x, y, color) {
+		if (!color)
+			return;
 		this.ctx.fillStyle = color;
 		this.ctx.fillRect(x * this.pixelW, y * this.pixelH, this.pixelW, this.pixelH);
 	}
@@ -58,7 +60,5 @@ class Display {
 			}
 		}
 
-		ui.printAreaName(room.title);
-		ui.println(room.description);
 	}
 }

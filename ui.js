@@ -10,7 +10,7 @@ class Ui {
 		if (this.inputBox) {
 			this.inputBox.focus();
 			this.inputBox.addEventListener("keydown", (event) => {
-				if (event.key === "Enter") {
+				if (event.key === "Enter" && !event.repeat) {
 					this.println("> " + this.inputBox.value);
 					this.inputBox.value = "";
 				}
@@ -18,7 +18,8 @@ class Ui {
 		}
 
 		document.addEventListener("keydown", (event) => {
-			//this.println("Key pressed: " + event.key);
+			if (!event.repeat)
+				input.handle(event);
 		});
 	}
 	
