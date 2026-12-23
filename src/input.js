@@ -1,6 +1,12 @@
 class Input {
 
     handleKeyDown = function(event) {
+        if (event.key === "Escape") {
+            ui.focusDisplay();
+            ui.inputBox.value = "";
+            return;
+        }
+
         if (ui.isSaying || roomTransition || document.activeElement === ui.inputBox)
             return;
 
@@ -12,6 +18,8 @@ class Input {
             player.move(-1, 0);
         } else if (event.key === "ArrowRight" || event.key === "d") {
             player.move(1, 0);
+        } else if (event.key === "Enter") {
+            ui.inputBox.focus();
         }
     }
 
@@ -22,6 +30,8 @@ class Input {
             player.takeObject();
         } else if (cmd === "inventory" || cmd === "i") {
             player.showInventory();
+        } else {
+            ui.say("Unknown command");
         }
     }
 }

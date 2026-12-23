@@ -1,6 +1,10 @@
 let testRoom = {
-	title: "Forest Clearing",
-	description: "You are in a peaceful forest clearing. The sun filters through the trees, and you can hear birds singing.",
+	title: "Tutorial Forest",
+	description:
+		"Press the arrow keys or WASD to move around.\n\n" +
+		"Press the Enter key or click in the input field below to submit commands. The Escape key will cancel the input.\n\n" +
+		"You can type commands like 'take' to pick up objects and 'inventory' or 'i' to see what you're carrying.",
+
 	tile0: ["0008004000040000", "#380", "#061"],
 	tile1: ["387cfe7c10101000", "#380", "#061", "solid"],
 	tile2: ["3844830038448300", "#06d", "#04c"],
@@ -32,8 +36,8 @@ let testRoom = {
 }
 
 let testRoom2 = {
-	title: "Forest Clearing - East",
-	description: "You are in a peaceful forest clearing to the east. The river becomes a small pond here, and you can see fish swimming.",
+	title: "Tutorial Forest - East",
+	description: "Nothing here yet.",
 	tile0: ["0008004000040000", "#380", "#061"],
 	tile1: ["387cfe7c10101000", "#380", "#061", "solid"],
 	tile2: ["3844830038448300", "#06d", "#04c"],

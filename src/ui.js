@@ -13,6 +13,10 @@ class Ui {
 
 		this.inputBox.addEventListener("keydown", (event) => {
 			if (event.key === "Enter" && !event.repeat) {
+				if (this.inputBox.value.trim() === "") {
+					this.focusDisplay();
+					return;
+				}
 				this.println("> " + this.inputBox.value + "\n");
 				const command = this.inputBox.value;
 				this.inputBox.value = "";
@@ -23,6 +27,10 @@ class Ui {
 		document.addEventListener("keydown", (event) => {
 			input.handleKeyDown(event);
 		});
+	}
+
+	focusDisplay = function() {
+		document.querySelector("#map").focus();
 	}
 	
 	printAreaName = function(name) {

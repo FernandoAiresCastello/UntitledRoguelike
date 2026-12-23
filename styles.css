@@ -23,6 +23,10 @@ body {
 	margin: 0;
 }
 
+canvas {
+	outline: none;
+}
+
 table, td {
 	border: 3px solid #000;
 }
@@ -46,6 +50,14 @@ input, textarea {
 	outline: none;
 	box-shadow: none;
 	width: 100%;
+}
+
+#input::placeholder {
+	color: transparent;
+}
+
+#input:focus::placeholder {
+	color: rgba(255, 255, 255, 0.3);
 }
 
 #output {
