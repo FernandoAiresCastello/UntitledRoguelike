@@ -1,7 +1,17 @@
+@font-face {
+	font-family: "Intellec";
+	src: url("fonts/Intellec.ttf") format("truetype");
+}
+
+@font-face {
+	font-family: "PetMe642Y";
+	src: url("fonts/PetMe642Y.ttf") format("truetype");
+}
+
 body, input, textarea, td {
 	background: #000;
 	color: #fff;
-	font-family: monospace;
+	font-family: "PetMe642Y", monospace;
 	font-size: 16px;
 }
 
@@ -46,6 +56,10 @@ input, textarea {
 	text-align: center;
 }
 
-#outputTd, #inputTd {
-	padding: 0 4px;
+#outputTd {
+	padding: 4px;
+}
+
+#inputTd {
+	padding: 0;
 }

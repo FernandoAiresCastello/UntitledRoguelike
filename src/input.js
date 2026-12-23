@@ -1,7 +1,7 @@
 class Input {
 
     handle = function(event) {
-        if (ui.isSaying)
+        if (ui.isSaying || document.activeElement === ui.inputBox)
             return;
 
         if (event.key === "ArrowUp" || event.key === "w") {

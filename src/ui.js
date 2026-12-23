@@ -1,22 +1,22 @@
 class Ui {
 	outputBox = null;
 	inputBox = null;
+	inputTd = null;
 	areaNameBox = null;
 	isSaying = false;
 	
 	constructor() {
 		this.outputBox = document.querySelector("#output");
 		this.inputBox = document.querySelector("#input");
+		this.inputTd = document.querySelector("#inputTd");
 		this.areaNameBox = document.querySelector("#areaNameTd");
-		if (this.inputBox) {
-			this.inputBox.focus();
-			this.inputBox.addEventListener("keydown", (event) => {
-				if (event.key === "Enter" && !event.repeat) {
-					this.println("> " + this.inputBox.value);
-					this.inputBox.value = "";
-				}
-			});
-		}
+
+		this.inputBox.addEventListener("keydown", (event) => {
+			if (event.key === "Enter" && !event.repeat) {
+				this.println("> " + this.inputBox.value + "\n");
+				this.inputBox.value = "";
+			}
+		});
 
 		document.addEventListener("keydown", (event) => {
 			input.handle(event);
@@ -25,6 +25,10 @@ class Ui {
 	
 	printAreaName = function(name) {
 		this.areaNameBox.textContent = name;
+	}
+
+	showInputBox = function(show) {
+		this.inputTd.style.display = show ? "table-cell" : "none";
 	}
 
 	cls = function() {

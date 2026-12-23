@@ -4,6 +4,6 @@
     "lib": ["ES2022", "DOM"],
     "checkJs": false
   },
-  "include": ["./**/*.js"],
+  "include": ["src/**/*.js"],
   "exclude": ["node_modules"]
 }
