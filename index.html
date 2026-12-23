@@ -5,24 +5,28 @@
 <!------------------------------- CSS ----------------------------------->
 <style>
 
-body, input, textarea {
+body, input, textarea, td {
 	background: #000;
 	color: #fff;
 	font-family: monospace;
-	font-size: 14px;
+	font-size: 16px;
 }
 
 table, td {
-	border: 3px solid #444;
+	border: 3px solid #000;
+}
+
+table, td, textarea {
+	background: #201060;
 }
 
 table {
 	border-collapse: separate;
 	border-spacing: 2px;
+	margin: 0 auto;
 }
 
 td {
-	font-size: 14px;
 	padding: 0;
 }
 
@@ -55,7 +59,7 @@ input, textarea {
 		<tr><td><canvas id="map"></td></tr>
 		<tr><td id="areaNameTd"></td></tr>
 		<tr><td id="outputTd"><textarea id="output" rows="10" readonly></textarea></td></tr>
-		<tr><td id="inputTd"><input id="input" type="text" placeholder="Enter command"></input></td></tr>
+		<!-- <tr><td id="inputTd"><input id="input" type="text" placeholder="Enter command"></input></td></tr> -->
 	</table>
 </body>
 
@@ -75,6 +79,19 @@ class Ui {
 		this.outputBox = document.querySelector("#output");
 		this.inputBox = document.querySelector("#input");
 		this.areaNameBox = document.querySelector("#areaNameTd");
+		if (this.inputBox) {
+			this.inputBox.focus();
+			this.inputBox.addEventListener("keydown", (event) => {
+				if (event.key === "Enter") {
+					this.println("> " + this.inputBox.value);
+					this.inputBox.value = "";
+				}
+			});
+		}
+
+		document.addEventListener("keydown", (event) => {
+			//this.println("Key pressed: " + event.key);
+		});
 	}
 	
 	printAreaName = function(name) {
@@ -83,6 +100,7 @@ class Ui {
 	
 	print = function(text) {
 		this.outputBox.value += text;
+		this.outputBox.scrollTop = this.outputBox.scrollHeight;
 	}
 	
 	println = function(text) {
@@ -97,7 +115,7 @@ class Ui {
 class Screen {
 	ctx = null;
 	canvas = null;
-	pixelW = 4;
+	pixelW = 5;
 	pixelH = 4;
 	tileW = 8;
 	tileH = 8;
@@ -123,7 +141,7 @@ class Screen {
 	}
 	
 	drawTile = function(pixels, x, y, color1, color0) {
-		pixels = hexToBin(pixels);
+		pixels = util.hexToBin(pixels);
         x *= this.tileW;
         y *= this.tileH;
         let px = x;
@@ -144,28 +162,58 @@ class Screen {
 			}
 		}
 	}
+
+	drawRoom = function(room) {
+		for (let y = 0; y < this.rows; y++) {
+			for (let x = 0; x < this.cols; x++) {
+				let tileIndex = room.layout[y * this.cols + x];
+				let tileData = room["tile" + tileIndex];
+				this.drawTile(tileData[0], x, y, tileData[1], tileData[2]);
+			}
+		}
+
+		ui.printAreaName(room.title);
+		ui.println(room.description);
+	}
 }
 
-async function pause(seconds) {
-    return new Promise(resolve => setTimeout(resolve, seconds * 1000));
-}
+class Util {
+	pause = async function(seconds) {
+		return new Promise(resolve => setTimeout(resolve, seconds * 1000));
+	}
 
-function hexToBin(hex) {
-    return hex.match(/.{2}/g)
-        .map(pair => parseInt(pair, 16).toString(2).padStart(8, "0"))
-        .join("");
+	hexToBin = function(hex) {
+		return hex.match(/.{2}/g)
+			.map(pair => parseInt(pair, 16).toString(2).padStart(8, "0"))
+			.join("");
+	}
 }
 
 const screen = new Screen();
 const ui = new Ui();
+const util = new Util();
+
+const testRoom = {
+	title: "Forest Clearing",
+	description: "You are in a peaceful forest clearing. The sun filters through the trees, and you can hear birds singing.",
+	tile0: ["0008004000040000", "#380", "#061"],
+	tile1: ["387cfe7c10101000", "#380", "#061"],
+	tile2: ["3844830038448300", "#06d", "#04c"],
+	layout: [
+		1,1,1,1,1,1,1,1,1,1,1,
+		1,0,0,0,0,0,0,0,0,0,1,
+		1,0,0,0,0,0,0,0,0,0,1,
+		1,0,0,0,0,0,0,0,0,0,1,
+		2,2,2,2,2,2,2,2,2,2,2,
+		1,0,0,0,0,0,0,0,0,0,1,
+		1,0,0,0,0,0,0,0,0,0,1,
+		1,0,0,0,0,0,0,0,0,0,1,
+		1,1,1,1,1,1,1,1,1,1,1
+	],
+}
 
 async function main() {
-	screen.cls("#101010");
-	screen.fillTile("ff00ff00ff00ff00", "#800", "#880");
-	
-	ui.printAreaName("Test Room");
-	ui.println("Welcome!");
-	ui.println("This is a test room.");
+	screen.drawRoom(testRoom);
 }
 
 </script>
