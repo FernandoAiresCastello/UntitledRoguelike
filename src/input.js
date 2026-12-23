@@ -1,7 +1,7 @@
 class Input {
 
     handle = function(event) {
-        if (ui.isSaying || document.activeElement === ui.inputBox)
+        if (ui.isSaying || roomTransition || document.activeElement === ui.inputBox)
             return;
 
         if (event.key === "ArrowUp" || event.key === "w") {

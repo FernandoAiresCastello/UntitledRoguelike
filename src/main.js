@@ -5,6 +5,9 @@ const ui = new Ui();
 const util = new Util();
 const player = new Player();
 const input = new Input();
+let roomTransition = null;
+
+const roomFadeDuration = 400;
 
 function main() {
 	player.moveTo(5, 7);
@@ -21,9 +24,44 @@ function enterRoom(room) {
 	ui.println();
 }
 
-function drawFrame() {
+function transitionToRoom(room, x, y) {
+	if (roomTransition)
+		return;
+
+	roomTransition = {
+		room: room,
+		x: x,
+		y: y,
+		phase: "out",
+		startTime: performance.now()
+	};
+}
+
+function drawFrame(timestamp) {
 	display.cls("#000000");
 	display.drawRoom(player.currentRoom);
 	player.draw();
+
+	if (roomTransition) {
+		const progress = Math.min((timestamp - roomTransition.startTime) / roomFadeDuration, 1);
+		let opacity;
+
+		if (roomTransition.phase === "out") {
+			opacity = progress;
+			if (progress >= 1) {
+				enterRoom(roomTransition.room);
+				player.moveTo(roomTransition.x, roomTransition.y);
+				roomTransition.phase = "in";
+				roomTransition.startTime = timestamp;
+			}
+		} else {
+			opacity = 1 - progress;
+			if (progress >= 1)
+				roomTransition = null;
+		}
+
+		display.fadeToBlack(opacity);
+	}
+
 	requestAnimationFrame(drawFrame);
 }

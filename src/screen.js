@@ -21,6 +21,11 @@ class Display {
 		this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
 	}
 
+	fadeToBlack = function(opacity) {
+		this.ctx.fillStyle = `rgba(0, 0, 0, ${opacity})`;
+		this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+	}
+
 	pset = function(x, y, color) {
 		if (!color)
 			return;

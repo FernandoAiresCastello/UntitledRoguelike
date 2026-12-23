@@ -34,20 +34,18 @@ class Player {
                 return;
             }
 
-            enterRoom(nextRoom);
+            let destinationX = nextX;
+            let destinationY = nextY;
             if (direction === "west") {
-                this.x = display.cols - 1;
-                this.y = nextY;
+                destinationX = display.cols - 1;
             } else if (direction === "east") {
-                this.x = 0;
-                this.y = nextY;
+                destinationX = 0;
             } else if (direction === "north") {
-                this.x = nextX;
-                this.y = display.rows - 1;
+                destinationY = display.rows - 1;
             } else {
-                this.x = nextX;
-                this.y = 0;
+                destinationY = 0;
             }
+            transitionToRoom(nextRoom, destinationX, destinationY);
             return;
         }
 
