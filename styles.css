@@ -1,15 +1,9 @@
 @font-face {
-	font-family: "Intellec";
-	src: url("fonts/Intellec.ttf") format("truetype");
-}
-
-@font-face {
 	font-family: "PetMe642Y";
 	src: url("fonts/PetMe642Y.ttf") format("truetype");
 }
 
-body, input, textarea, td {
-	background: #000;
+body, #areaNameTd, #inventoryTitle, #inventoryList {
 	color: #fff;
 	font-family: "PetMe642Y", monospace;
 	font-size: 16px;
@@ -21,57 +15,87 @@ body {
 	justify-content: center;
 	min-height: 100vh;
 	margin: 0;
+	background: #000;
 }
 
 canvas {
+	display: block;
 	outline: none;
 }
 
-table, td {
-	border: 3px solid #000;
+#gameUi {
+	display: grid;
+	grid-template-columns: auto 180px;
+	gap: 2px;
+	align-items: start;
 }
 
-table, td, textarea {
+#gamePanel {
+	display: grid;
+	grid-template-rows: auto auto auto;
+	gap: 2px;
+}
+
+canvas, #areaNameTd, #outputTd, #inventoryTitle, #inventoryList {
+	border: 2px solid #302080;
 	background: #201060;
 }
 
-table {
-	border-collapse: separate;
-	border-spacing: 2px;
-	margin: 0 auto;
-}
-
-td {
-	padding: 0;
-}
-
-input, textarea {
-	border: none;
-	outline: none;
-	box-shadow: none;
-	width: 100%;
-}
-
-#input::placeholder {
-	color: transparent;
-}
-
-#input:focus::placeholder {
-	color: rgba(255, 255, 255, 0.3);
-}
-
-#output {
-	resize: none;
+#inventoryTitle, #areaNameTd {
+	background: #302080;
 }
 
 #areaNameTd {
 	text-align: center;
+	padding: 4px;
+}
+
+#output {
+	display: block;
+	box-sizing: border-box;
+	border: none;
+	outline: none;
+	width: 100%;
+	height: 164px;
+	overflow-y: auto;
+	padding: 2px;
+	background: #201060;
+	color: #fff;
+	font: inherit;
+	user-select: none;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
 }
 
 #outputTd {
 	padding: 4px;
 }
 
-#inputTd {
-	padding: 0;
+#inventoryPanel {
+	grid-column: 2;
+	align-self: stretch;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: auto minmax(0, 1fr);
+	gap: 2px;
+	min-width: 0;
+}
+
+#inventoryTitle {
+	grid-row: 1;
+	text-align: center;
+	padding: 4px;
+}
+
+#inventoryList {
+	min-width: 0;
+	min-height: 0;
+	overflow-y: auto;
+	padding: 4px;
+}
+
+#inventoryList > div {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 }

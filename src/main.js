@@ -11,6 +11,7 @@ const roomFadeDuration = 400;
 
 function main() {
 	player.moveTo(5, 7);
+	ui.updateInventory(player.inventory);
 
 	enterRoom(testRoom);
 	requestAnimationFrame(drawFrame);

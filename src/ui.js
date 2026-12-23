@@ -1,28 +1,13 @@
 class Ui {
 	outputBox = null;
-	inputBox = null;
-	inputTd = null;
 	areaNameBox = null;
+	inventoryList = null;
 	isSaying = false;
 	
 	constructor() {
 		this.outputBox = document.querySelector("#output");
-		this.inputBox = document.querySelector("#input");
-		this.inputTd = document.querySelector("#inputTd");
 		this.areaNameBox = document.querySelector("#areaNameTd");
-
-		this.inputBox.addEventListener("keydown", (event) => {
-			if (event.key === "Enter" && !event.repeat) {
-				if (this.inputBox.value.trim() === "") {
-					this.focusDisplay();
-					return;
-				}
-				this.println("> " + this.inputBox.value + "\n");
-				const command = this.inputBox.value;
-				this.inputBox.value = "";
-				input.handleCommand(command);
-			}
-		});
+		this.inventoryList = document.querySelector("#inventoryList");
 
 		document.addEventListener("keydown", (event) => {
 			input.handleKeyDown(event);
@@ -37,16 +22,21 @@ class Ui {
 		this.areaNameBox.textContent = name;
 	}
 
-	showInputBox = function(show) {
-		this.inputTd.style.display = show ? "table-cell" : "none";
+	updateInventory = function(inventory) {
+		this.inventoryList.replaceChildren();
+		for (const object of inventory) {
+			const item = document.createElement("div");
+			item.textContent = object.name;
+			this.inventoryList.appendChild(item);
+		}
 	}
 
 	cls = function() {
-		this.outputBox.value = "";
+		this.outputBox.textContent = "";
 	}
 	
 	print = function(text) {
-		this.outputBox.value += text;
+		this.outputBox.textContent += text;
 		this.outputBox.scrollTop = this.outputBox.scrollHeight;
 	}
 	
@@ -59,9 +49,8 @@ class Ui {
 
 	say = async function(text, lineBreak = true, delay = 50) {
 		this.isSaying = true;
-		this.inputBox.disabled = true;
 		try {
-			const characters = Array.from(text + "\n" + (lineBreak ? "\n" : ""));
+			const characters = Array.from("> " + text + "\n" + (lineBreak ? "\n" : ""));
 			for (let i = 0; i < characters.length; i++) {
 				this.print(characters[i]);
 				if (i < characters.length - 1)
@@ -69,7 +58,6 @@ class Ui {
 			}
 		} finally {
 			this.isSaying = false;
-			this.inputBox.disabled = false;
 		}
 	}
 }

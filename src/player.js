@@ -13,21 +13,39 @@ class Player {
         this.y = y;
     }
 
-    takeObject = function() {
-        const objects = this.currentRoom?.objects;
-        const objectIndex = objects?.findIndex(
+    addToInventory = function(object) {
+        this.inventory.push(object);
+        ui.updateInventory(this.inventory);
+    }
+
+    removeFromInventory = function(object) {
+        const objectIndex = this.inventory.indexOf(object);
+        if (objectIndex === -1)
+            return false;
+
+        this.inventory.splice(objectIndex, 1);
+        ui.updateInventory(this.inventory);
+        return true;
+    }
+
+    doAction = function() {
+        const object = this.currentRoom?.objects?.find(
             object => object.x === this.x && object.y === this.y
-        ) ?? -1;
-        if (objectIndex === -1) {
-            ui.say("There is nothing here to take.");
+        );
+        if (!object) {
+            ui.say("There is nothing special here.");
             return;
         }
 
-        const [object] = objects.splice(objectIndex, 1);
-        this.inventory.push(object);
-        ui.say("You take the " + object.name);
+        if (object.type === "item")
+            this.takeItem(object);
+    }
 
-        console.log(this.inventory);
+    takeItem = function(item) {
+        const objects = this.currentRoom.objects;
+        objects.splice(objects.indexOf(item), 1);
+        this.addToInventory(item);
+        ui.say(`You take the ${item.name}.`);
     }
 
     showInventory = async function() {

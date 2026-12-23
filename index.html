@@ -12,11 +12,16 @@
 </head>
 
 <body>
-	<table>
-		<tr><td><canvas id="map" tabindex="0"></canvas></td></tr>
-		<tr><td id="areaNameTd"></td></tr>
-		<tr><td id="outputTd"><textarea id="output" rows="10" readonly></textarea></td></tr>
-		<tr><td id="inputTd"><input id="input" type="text" placeholder="Enter command"></input></td></tr>
-	</table>
+	<main id="gameUi">
+		<section id="gamePanel">
+			<canvas id="map" tabindex="0"></canvas>
+			<div id="areaNameTd"></div>
+			<div id="outputTd"><div id="output"></div></div>
+		</section>
+		<aside id="inventoryPanel">
+			<div id="inventoryTitle">Inventory</div>
+			<div id="inventoryList"></div>
+		</aside>
+	</main>
 </body>
 </html>

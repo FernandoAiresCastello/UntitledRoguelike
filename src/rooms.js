@@ -17,12 +17,14 @@ let testRoom = {
 	],
 	objects: [
 		{
+			type: "item",
 			name: "Magic Orb",
 			x: 6, y: 2,
 			tile: ["3874fafafa743800", "#fff"],
 			description: "A glowing orb pulsates with a soft light.",
 		},
 		{
+			type: "item",
 			name: "Another Magic Orb",
 			x: 8, y: 2,
 			tile: ["3874fafafa743800", "#fff"],
