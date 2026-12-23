@@ -1,6 +1,6 @@
 class Input {
 
-    handle = function(event) {
+    handleKeyDown = function(event) {
         if (ui.isSaying || roomTransition || document.activeElement === ui.inputBox)
             return;
 
@@ -12,6 +12,16 @@ class Input {
             player.move(-1, 0);
         } else if (event.key === "ArrowRight" || event.key === "d") {
             player.move(1, 0);
+        }
+    }
+
+    handleCommand = function(rawCommand) {
+        const cmd = rawCommand.trim().toLowerCase();
+
+        if (cmd === "take") {
+            player.takeObject();
+        } else if (cmd === "inventory" || cmd === "i") {
+            player.showInventory();
         }
     }
 }

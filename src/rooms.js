@@ -15,6 +15,20 @@ let testRoom = {
 		1,0,0,0,0,0,0,0,0,0,1,
 		1,1,1,1,1,1,1,1,1,1,1
 	],
+	objects: [
+		{
+			name: "Magic Orb",
+			x: 6, y: 2,
+			tile: ["3874fafafa743800", "#fff"],
+			description: "A glowing orb pulsates with a soft light.",
+		},
+		{
+			name: "Another Magic Orb",
+			x: 8, y: 2,
+			tile: ["3874fafafa743800", "#fff"],
+			description: "Another glowing orb pulsates with a soft light.",
+		}
+	]
 }
 
 let testRoom2 = {

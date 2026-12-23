@@ -14,12 +14,14 @@ class Ui {
 		this.inputBox.addEventListener("keydown", (event) => {
 			if (event.key === "Enter" && !event.repeat) {
 				this.println("> " + this.inputBox.value + "\n");
+				const command = this.inputBox.value;
 				this.inputBox.value = "";
+				input.handleCommand(command);
 			}
 		});
 
 		document.addEventListener("keydown", (event) => {
-			input.handle(event);
+			input.handleKeyDown(event);
 		});
 	}
 	
@@ -47,17 +49,19 @@ class Ui {
 			this.print("\n");
 	}
 
-	say = async function(text) {
+	say = async function(text, lineBreak = true, delay = 50) {
 		this.isSaying = true;
+		this.inputBox.disabled = true;
 		try {
-			const characters = Array.from("> " + text + "\n\n");
+			const characters = Array.from(text + "\n" + (lineBreak ? "\n" : ""));
 			for (let i = 0; i < characters.length; i++) {
 				this.print(characters[i]);
 				if (i < characters.length - 1)
-					await util.pause(50);
+					await util.pause(delay);
 			}
 		} finally {
 			this.isSaying = false;
+			this.inputBox.disabled = false;
 		}
 	}
 }

@@ -57,6 +57,7 @@ class Display {
 	}
 
 	drawRoom = function(room) {
+		// draw layout
 		for (let y = 0; y < this.rows; y++) {
 			for (let x = 0; x < this.cols; x++) {
 				let tileIndex = room.layout[y * this.cols + x];
@@ -64,6 +65,11 @@ class Display {
 				this.drawTile(tileData[0], x, y, tileData[1], tileData[2]);
 			}
 		}
-
+		// draw objects
+		if (room.objects) {
+			for (let obj of room.objects) {
+				this.drawTile(obj.tile[0], obj.x, obj.y, obj.tile[1], obj.tile[2]);
+			}
+		}
 	}
 }
