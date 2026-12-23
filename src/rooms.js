@@ -2,7 +2,7 @@ let testRoom = {
 	title: "Tutorial Forest - West",
 	description: "Nothing here yet.",
 	tile0: ["0008004000040000", "#380", "#061"],
-	tile1: ["387cfe7c10101000", "#380", "#061", "solid"],
+	tile1: ["387cfe7c10101000", "#380", "#061", TileType.SOLID],
 	tile2: ["3844830038448300", "#06d", "#04c"],
 	layout: [
 		1,1,1,1,1,1,1,1,1,1,1,
@@ -17,18 +17,27 @@ let testRoom = {
 	],
 	objects: [
 		{
-			type: "item",
+			type: ObjectType.ITEM,
 			name: "Magic Orb 1",
 			x: 6, y: 2,
 			tile: ["3874fafafa743800", "#fff"],
 			description: "A glowing orb pulsates with a soft light.",
 		},
 		{
-			type: "item",
+			type: ObjectType.ITEM,
 			name: "Magic Orb 2",
 			x: 8, y: 2,
 			tile: ["3874fafafa743800", "#fff"],
 			description: "Another glowing orb pulsates with a soft light.",
+		},
+		{
+			type: ObjectType.SCRIPT,
+			solid: true,
+			x: 3, y: 6,
+			tile: ["18ff81ffff181818", "#a35616"],
+			onPlayerTouch: function() {
+				ui.say("The sign says: \"Welcome to the Tutorial Forest!\"");
+			}
 		}
 	]
 }
@@ -37,7 +46,7 @@ let testRoom2 = {
 	title: "Tutorial Forest - East",
 	description: "Nothing here yet.",
 	tile0: ["0008004000040000", "#380", "#061"],
-	tile1: ["387cfe7c10101000", "#380", "#061", "solid"],
+	tile1: ["387cfe7c10101000", "#380", "#061", TileType.SOLID],
 	tile2: ["3844830038448300", "#06d", "#04c"],
 	layout: [
 		1,1,1,1,1,1,1,1,1,1,1,

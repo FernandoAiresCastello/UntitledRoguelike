@@ -37,7 +37,7 @@ class Player {
             return;
         }
 
-        if (object.type === "item")
+        if (object.type === ObjectType.ITEM)
             this.takeItem(object);
     }
 
@@ -46,19 +46,6 @@ class Player {
         objects.splice(objects.indexOf(item), 1);
         this.addToInventory(item);
         ui.say(`You take the ${item.name}.`);
-    }
-
-    showInventory = async function() {
-        if (this.inventory.length === 0) {
-            ui.say("You are not carrying anything.");
-            return;
-        }
-
-        await ui.say("You are carrying:");
-        for (const object of this.inventory) {
-            await ui.say(" - " + object.name, false, 5);
-        }
-        ui.println();
     }
 
     move = function(dx, dy) {
@@ -84,16 +71,23 @@ class Player {
         const object = this.currentRoom?.objects?.find(
             object => object.x === nextX && object.y === nextY
         );
-        if (object) {
-            ui.say(object.description);
-        }
 
-        if (this.getTileTypeAt(nextX, nextY) === "solid") {
+        if (this.getTileTypeAt(nextX, nextY) === TileType.SOLID) {
             return;
         }
+        
+        if (object) {
+            if (object.type === ObjectType.ITEM) {
+                ui.say(object.description);
+            } else if (object.type === ObjectType.SCRIPT) {
+                object.onPlayerTouch();
+            }
+        }
 
-        this.x = nextX;
-        this.y = nextY;
+        if (!object || (object && !object.solid)) {
+            this.x = nextX;
+            this.y = nextY;
+        }
     }
 
     handleRoomTransition = function(direction, nextX, nextY) {
