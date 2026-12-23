@@ -5,6 +5,14 @@ body, input, textarea, td {
 	font-size: 16px;
 }
 
+body {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 100vh;
+	margin: 0;
+}
+
 table, td {
 	border: 3px solid #000;
 }

@@ -1,6 +1,6 @@
 class Util {
-	pause = async function(seconds) {
-		return new Promise(resolve => setTimeout(resolve, seconds * 1000));
+	pause = async function(ms) {
+		return new Promise(resolve => setTimeout(resolve, ms));
 	}
 
 	hexToBin = function(hex) {

@@ -18,6 +18,7 @@ function enterRoom(room) {
 	ui.printAreaName(room.title);
 	ui.cls();
 	ui.println(room.description);
+	ui.println();
 }
 
 function drawFrame() {

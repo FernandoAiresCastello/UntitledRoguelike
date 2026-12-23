@@ -2,6 +2,7 @@ class Ui {
 	outputBox = null;
 	inputBox = null;
 	areaNameBox = null;
+	isSaying = false;
 	
 	constructor() {
 		this.outputBox = document.querySelector("#output");
@@ -18,13 +19,16 @@ class Ui {
 		}
 
 		document.addEventListener("keydown", (event) => {
-			if (!event.repeat)
-				input.handle(event);
+			input.handle(event);
 		});
 	}
 	
 	printAreaName = function(name) {
 		this.areaNameBox.textContent = name;
+	}
+
+	cls = function() {
+		this.outputBox.value = "";
 	}
 	
 	print = function(text) {
@@ -33,10 +37,23 @@ class Ui {
 	}
 	
 	println = function(text) {
-		this.print(text + "\n");
+		if (text)
+			this.print(text + "\n");
+		else
+			this.print("\n");
 	}
-	
-	cls = function() {
-		this.outputBox.value = "";
+
+	say = async function(text) {
+		this.isSaying = true;
+		try {
+			const characters = Array.from("> " + text + "\n\n");
+			for (let i = 0; i < characters.length; i++) {
+				this.print(characters[i]);
+				if (i < characters.length - 1)
+					await util.pause(50);
+			}
+		} finally {
+			this.isSaying = false;
+		}
 	}
 }

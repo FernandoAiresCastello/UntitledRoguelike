@@ -13,11 +13,51 @@ class Player {
     }
 
     move = function(dx, dy) {
-        if (this.getTileTypeAt(this.x + dx, this.y + dy) === "solid")
-            return;
+        const nextX = this.x + dx;
+        const nextY = this.y + dy;
+        let direction = null;
 
-        this.x += dx;
-        this.y += dy;
+        if (nextX < 0) {
+            direction = "west";
+        } else if (nextX >= display.cols) {
+            direction = "east";
+        } else if (nextY < 0) {
+            direction = "north";
+        } else if (nextY >= display.rows) {
+            direction = "south";
+        }
+
+        if (direction) {
+            const nextRoom = this.currentRoom && this.currentRoom[direction];
+            if (!nextRoom) {
+                ui.say("An unseen force blocks your path...");
+                return;
+            }
+
+            enterRoom(nextRoom);
+            if (direction === "west") {
+                this.x = display.cols - 1;
+                this.y = nextY;
+            } else if (direction === "east") {
+                this.x = 0;
+                this.y = nextY;
+            } else if (direction === "north") {
+                this.x = nextX;
+                this.y = display.rows - 1;
+            } else {
+                this.x = nextX;
+                this.y = 0;
+            }
+            return;
+        }
+
+        if (this.getTileTypeAt(nextX, nextY) === "solid") {
+            //ui.say("You can't move there!");
+            return;
+        }
+
+        this.x = nextX;
+        this.y = nextY;
     }
 
     getTileTypeAt = function(x, y) {
