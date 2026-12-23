@@ -5,6 +5,8 @@ class Ui {
 	isSaying = false;
 	
 	constructor() {
+		this.setColorTheme("#fff", "#100840", "#201060");
+
 		this.outputBox = document.querySelector("#output");
 		this.areaNameBox = document.querySelector("#areaNameTd");
 		this.inventoryList = document.querySelector("#inventoryList");
@@ -59,5 +61,12 @@ class Ui {
 		} finally {
 			this.isSaying = false;
 		}
+	}
+
+	setColorTheme = function(textColor, backgroundColor, accentColor) {
+		const gameUi = document.querySelector("#gameUi");
+		gameUi.style.setProperty("--ui-text-color", textColor);
+		gameUi.style.setProperty("--ui-background-color", backgroundColor);
+		gameUi.style.setProperty("--ui-accent-color", accentColor);
 	}
 }

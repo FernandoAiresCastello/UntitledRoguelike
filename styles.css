@@ -3,8 +3,14 @@
 	src: url("fonts/PetMe642Y.ttf") format("truetype");
 }
 
+:root {
+	--ui-text-color: #fff;
+	--ui-background-color: #201060;
+	--ui-accent-color: #302080;
+}
+
 body, #areaNameTd, #inventoryTitle, #inventoryList {
-	color: #fff;
+	color: var(--ui-text-color);
 	font-family: "PetMe642Y", monospace;
 	font-size: 16px;
 }
@@ -43,12 +49,12 @@ canvas {
 }
 
 canvas, #areaNameTd, #outputTd, #inventoryTitle, #inventoryList {
-	border: 2px solid #302080;
-	background: #201060;
+	border: 2px solid var(--ui-accent-color);
+	background: var(--ui-background-color);
 }
 
 #inventoryTitle, #areaNameTd {
-	background: #302080;
+	background: var(--ui-accent-color);
 }
 
 #areaNameTd {
@@ -65,8 +71,8 @@ canvas, #areaNameTd, #outputTd, #inventoryTitle, #inventoryList {
 	height: 164px;
 	overflow-y: auto;
 	padding: 2px;
-	background: #201060;
-	color: #fff;
+	background: var(--ui-background-color);
+	color: var(--ui-text-color);
 	font: inherit;
 	user-select: none;
 	white-space: pre-wrap;
@@ -74,7 +80,7 @@ canvas, #areaNameTd, #outputTd, #inventoryTitle, #inventoryList {
 }
 
 #output {
-    scrollbar-color: #302080 #201060; /* thumb, track */
+    scrollbar-color: var(--ui-accent-color) var(--ui-background-color);
     scrollbar-width: thin;
 }
 
@@ -83,11 +89,11 @@ canvas, #areaNameTd, #outputTd, #inventoryTitle, #inventoryList {
 }
 
 #output::-webkit-scrollbar-track {
-    background: #201060;
+    background: var(--ui-background-color);
 }
 
 #output::-webkit-scrollbar-thumb {
-    background: #302080;
+    background: var(--ui-accent-color);
 }
 
 #outputTd {
@@ -121,10 +127,12 @@ canvas, #areaNameTd, #outputTd, #inventoryTitle, #inventoryList {
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
-	border-bottom: 2px solid #302080;
+	border-bottom: 2px solid var(--ui-accent-color);
 	padding: 4px 0;
+	background-color: var(--ui-background-color);
 }
 
 #inventoryList > div:hover {
-	background-color: #302080;
+	background-color: var(--ui-accent-color);
+	cursor: pointer;
 }
