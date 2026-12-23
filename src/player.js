@@ -37,8 +37,13 @@ class Player {
             return;
         }
 
-        if (object.type === ObjectType.ITEM)
+        if (object.type === ObjectType.ITEM) {
             this.takeItem(object);
+        } else if (object.type === ObjectType.SCRIPT) {
+            if (object.onPlayerAction) {
+                object.onPlayerAction();
+            }
+        }
     }
 
     takeItem = function(item) {

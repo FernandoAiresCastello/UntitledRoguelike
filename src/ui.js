@@ -5,7 +5,7 @@ class Ui {
 	isSaying = false;
 	
 	constructor() {
-		this.setColorTheme("#fff", "#100840", "#201060");
+		this.setColorTheme("#e0e0e0", "#100840", "#201060");
 
 		this.outputBox = document.querySelector("#output");
 		this.areaNameBox = document.querySelector("#areaNameTd");

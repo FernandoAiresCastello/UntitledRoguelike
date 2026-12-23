@@ -38,6 +38,17 @@ let testRoom = {
 			onPlayerTouch: function() {
 				ui.say("The sign says: \"Welcome to the Tutorial Forest!\"");
 			}
+		},
+		{
+			type: ObjectType.SCRIPT,
+			x: 2, y: 2,
+			tile: ["0008004000040000", "#a35616"],
+			onPlayerTouch: function() {
+				ui.say("The dirt seems unusually soft in this spot.");
+			},
+			onPlayerAction: function() {
+				ui.say("You could dig here if you had a shovel.");
+			}
 		}
 	]
 }
