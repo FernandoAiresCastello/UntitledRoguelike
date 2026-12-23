@@ -1,0 +1,43 @@
+body, input, textarea, td {
+	background: #000;
+	color: #fff;
+	font-family: monospace;
+	font-size: 16px;
+}
+
+table, td {
+	border: 3px solid #000;
+}
+
+table, td, textarea {
+	background: #201060;
+}
+
+table {
+	border-collapse: separate;
+	border-spacing: 2px;
+	margin: 0 auto;
+}
+
+td {
+	padding: 0;
+}
+
+input, textarea {
+	border: none;
+	outline: none;
+	box-shadow: none;
+	width: 100%;
+}
+
+#output {
+	resize: none;
+}
+
+#areaNameTd {
+	text-align: center;
+}
+
+#outputTd, #inputTd {
+	padding: 0 4px;
+}
