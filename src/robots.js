@@ -27,7 +27,7 @@ const RobotTemplates = Object.freeze({
         solid: true,
         tile: ["18ff81ffff181818", "#a35616"],
         onPlayerTouch: function() {
-            ui.say("The sign says: \"Welcome to the Tutorial Forest!\"");
+            ui.say("The sign says: \"Welcome to the Debug Forest! In this forest we do lots of debugging activities.\"");
         }
     }),
     [RobotType.BURIED_GOLD]: Object.freeze({
@@ -53,7 +53,7 @@ const RobotTemplates = Object.freeze({
         tile: ["3c409ea1a599423c", "#ff00ff"],
         message: "A shimmering portal transports you back to the west forest...",
         destinationRoom: function() {
-            return testRoom;
+            return rooms.debugForestWest;
         },
         destinationX: 5,
         destinationY: 7,

@@ -16,7 +16,7 @@ function main() {
 	ui.updateInventory(player.inventory);
 	ui.updateStatus(player);
 
-	enterRoom(testRoom);
+	enterRoom(rooms.debugForestWest);
 	requestAnimationFrame(drawFrame);
 }
 

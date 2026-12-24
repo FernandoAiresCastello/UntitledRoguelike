@@ -1,6 +1,8 @@
-let testRoom = {
-	title: "Tutorial Forest - West",
-	description: "Nothing here yet.",
+const rooms = {};
+
+rooms.debugForestWest = {
+	title: "Debug Forest - West",
+	description: "This forest is used for debugging purposes.",
 	tile0: ["0008004000040000", "#380", "#061"],
 	tile1: ["387cfe7c10101000", "#380", "#061", TileType.SOLID],
 	tile2: ["3844830038448300", "#06d", "#04c"],
@@ -27,9 +29,9 @@ let testRoom = {
 	]
 }
 
-let testRoom2 = {
-	title: "Tutorial Forest - East",
-	description: "Nothing here yet.",
+rooms.debugForestEast = {
+	title: "Debug Forest - East",
+	description: "This forest is used for debugging purposes.",
 	tile0: ["0008004000040000", "#380", "#061"],
 	tile1: ["387cfe7c10101000", "#380", "#061", TileType.SOLID],
 	tile2: ["3844830038448300", "#06d", "#04c"],
@@ -50,5 +52,5 @@ let testRoom2 = {
 	]
 }
 
-testRoom.east = testRoom2;
-testRoom2.west = testRoom;
+rooms.debugForestWest.east = rooms.debugForestEast;
+rooms.debugForestEast.west = rooms.debugForestWest;
