@@ -170,7 +170,7 @@ class Player {
 
         const tileIndex = this.currentRoom.layout[y * display.cols + x];
         const tile = this.currentRoom["tile" + tileIndex];
-        return tile ? tile[3] ?? null : null;
+        return tile ? tile.type : null;
     }
 
     useItem = function(item) {

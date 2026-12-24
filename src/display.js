@@ -62,7 +62,7 @@ class Display {
 			for (let x = 0; x < this.cols; x++) {
 				let tileIndex = room.layout[y * this.cols + x];
 				let tileData = room["tile" + tileIndex];
-				this.drawTile(tileData[0], x, y, tileData[1], tileData[2]);
+				this.drawTile(tileData.gfx, x, y, tileData.fgc, tileData.bgc);
 			}
 		}
 		// draw objects

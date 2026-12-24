@@ -1,4 +1,5 @@
 const TileType = Object.freeze({
+    EMPTY: "empty",
     SOLID: "solid",
 });
 
