@@ -16,15 +16,15 @@ class ItemFactory {
 }
 
 const ItemType = Object.freeze({
-    MAGIC_ORB_1: "magic_orb_1",
+    ORB: "orb",
     SHOVEL: "shovel",
     POTION: "potion",
     KEY: "key"
 });
 
 const ItemTemplates = Object.freeze({
-    [ItemType.MAGIC_ORB_1]: Object.freeze({
-        name: "Magic Orb 1",
+    [ItemType.ORB]: Object.freeze({
+        name: "Orb",
         tile: ["3874fafafa743800", "#fff"],
         description: "A glowing orb pulsates with a soft light."
     }),

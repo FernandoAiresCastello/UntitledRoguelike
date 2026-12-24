@@ -82,3 +82,14 @@ function removeObjectFromRoom(room, object) {
 	objects.splice(objectIndex, 1);
 	return true;
 }
+
+function enemyDropItem(enemy, itemType) {
+	const room = player.currentRoom;
+	if (!Array.isArray(room?.objects) || !enemy)
+		return false;
+
+	const item = ItemFactory.createItemObject(itemType, enemy.x, enemy.y);
+	room.objects.push(item);
+	ui.say(`The ${enemy.name} dropped an item!`);
+	return true;
+}

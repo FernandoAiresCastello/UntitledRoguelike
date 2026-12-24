@@ -42,12 +42,14 @@ const EnemyTemplates = Object.freeze({
         defeatMessage: "The green slime dissolves into a puddle of goo.",
         tile: ["3c72f9fdfd7d7ffe", "#00ff00"],
         health: 3,
-        gold: 5,
         attacks: [
             {
                 description: "The slime bounces towards you and splashes!",
                 damage: [2, 4],
             }
-        ]
+        ],
+        onDefeated: function() {
+            enemyDropItem(this, ItemType.KEY);
+        }
     })
 });

@@ -19,7 +19,7 @@ class Battle {
             await ui.say(`You deal ${dealtDamage} damage to ${enemy.name}.`);
             enemy.health -= dealtDamage;
             if (enemy.health <= 0) {
-                this.onEnemyDefeated(enemy);
+                await this.onEnemyDefeated(enemy);
             }
         } else {
             await ui.say(`You missed!`);
@@ -34,8 +34,13 @@ class Battle {
             return;
         }
 
-        player.grabGold(enemy.gold);
-        await ui.say(`You've found ${enemy.gold} gold!`);
+        if (enemy.gold) {
+            player.grabGold(enemy.gold);
+            await ui.say(`You've found ${enemy.gold} gold!`);
+        }
+
+        if (typeof enemy.onDefeated === "function")
+            await enemy.onDefeated();
     }
 
     doEnemyTurn = async function(enemy) {

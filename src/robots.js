@@ -64,7 +64,7 @@ const RobotTemplates = Object.freeze({
     }),
     [RobotType.LOCK]: Object.freeze({
         solid: true,
-        tile: ["ffffe7c3e7e7ffff", "#a31616", "#000000"],
+        tile: ["7ec793c7ede7efff", "#b3b1ad", "#000000"],
         onPlayerTouch: function() {
             ui.say("The door is locked.");
         },

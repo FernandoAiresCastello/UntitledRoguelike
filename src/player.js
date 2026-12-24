@@ -152,6 +152,9 @@ class Player {
     }
 
     useItem = function(item) {
+        if (ui.isSaying)
+            return;
+
         if (typeof item?.onPlayerUse === "function") {
             item.onPlayerUse();
             return;
