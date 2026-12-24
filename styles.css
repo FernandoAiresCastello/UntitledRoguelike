@@ -46,6 +46,7 @@ canvas {
 	display: grid;
 	grid-template-rows: auto auto auto;
 	gap: 2px;
+	width: min-content;
 }
 
 canvas, #areaNameTd, #outputTd, #inventoryTitle, #inventoryList {

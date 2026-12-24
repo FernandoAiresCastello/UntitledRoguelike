@@ -27,15 +27,17 @@ class Battle {
     }
 
     onEnemyDefeated = async function(enemy) {
+        await ui.say(enemy.defeatMessage);
         await ui.say(`You have defeated ${enemy.name}!`);
         player.currentRoom.objects.splice(player.currentRoom.objects.indexOf(enemy), 1);
         player.gold += enemy.gold;
-        await ui.say(`You found ${enemy.gold} gold!`);
+        await ui.say(`You've found ${enemy.gold} gold!`);
     }
 
     doEnemyTurn = async function(enemy) {
-        const receivedDamage = this.calculateDamageToPlayer();
-        await ui.say(`${enemy.name} attacks you!`);
+        const attack = this.getRandomEnemyAttack(enemy);
+        await ui.say(attack.description);
+        const receivedDamage = util.randomRange(attack.damage[0], attack.damage[1]);
         if (receivedDamage > 0) {
             await ui.say(`You receive ${receivedDamage} damage.`);
         } else {
@@ -46,10 +48,15 @@ class Battle {
     calculateDamageToEnemy = function() {
         const min = player.weapon.damage[0];
         const max = player.weapon.damage[1];
-        return Math.floor(Math.random() * (max - min + 1)) + min;
+        return util.randomRange(min, max);
     }
 
-    calculateDamageToPlayer = function() {
-        return Math.floor(Math.random() * 10) + 1;
+    getRandomEnemyAttack = function(enemy) {
+        if (!Array.isArray(enemy.attacks) || enemy.attacks.length === 0) {
+            throw new Error(`${enemy.name} has no attacks configured.`);
+        }
+
+        const attackIndex = util.randomRange(0, enemy.attacks.length - 1);
+        return enemy.attacks[attackIndex];
     }
 }
