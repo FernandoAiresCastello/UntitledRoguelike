@@ -7,7 +7,7 @@ class Display {
 	tileH = 8;
 	tileSize = this.tileW * this.tileH;
 	cols = 11;
-	rows = 9;
+	rows = 11;
 	
 	constructor() {
 		this.canvas = document.querySelector("#map");

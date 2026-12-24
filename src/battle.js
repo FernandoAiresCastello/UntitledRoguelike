@@ -1,6 +1,6 @@
 class Battle {
 
-    actionMessageDelay = 20;
+    actionMessageDelay = 30;
 
     engageEnemy = async function(enemy) {
         if (enemy.visible !== true) {

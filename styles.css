@@ -61,11 +61,6 @@ canvas, #areaNameTd, #outputTd, #inventoryTitle, #inventoryList, #statusTitle, #
 	background: var(--ui-accent-color);
 }
 
-#areaNameTd {
-	text-align: center;
-	padding: 4px;
-}
-
 #output {
 	display: block;
 	box-sizing: border-box;
@@ -124,8 +119,11 @@ canvas, #areaNameTd, #outputTd, #inventoryTitle, #inventoryList, #statusTitle, #
 
 #inventoryTitle, #statusTitle {
 	grid-row: 1;
+}
+
+#inventoryTitle, #statusTitle, #areaNameTd {
+	padding: 0;
 	text-align: center;
-	padding: 4px;
 }
 
 #inventoryList, #statusContent {

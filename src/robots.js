@@ -51,14 +51,13 @@ const RobotTemplates = Object.freeze({
     [RobotType.WARP_1]: Object.freeze({
         solid: false,
         tile: ["3c409ea1a599423c", "#ff00ff"],
-        message: "A shimmering portal transports you back to the west forest...",
         destinationRoom: function() {
             return rooms.debugForestWest;
         },
         destinationX: 5,
         destinationY: 7,
         onPlayerTouch: async function() {
-            await ui.say(this.message);
+            await ui.say("A shimmering portal transports you back to the west forest...");
             transitionToRoom(this.destinationRoom(), this.destinationX, this.destinationY);
         }
     }),
