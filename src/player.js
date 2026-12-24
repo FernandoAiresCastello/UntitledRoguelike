@@ -3,6 +3,10 @@ class Player {
     y = 0;
     currentRoom = null;
     inventory = [];
+    weapon = {
+        name: "bare fists",
+        damage: [1, 2]
+    }
 
     draw = function() {
         display.drawTile("3a3a3a12ff122844", this.x, this.y, "#ddd", null);
@@ -86,10 +90,12 @@ class Player {
                 ui.say(object.description);
             } else if (object.type === ObjectType.SCRIPT) {
                 object.onPlayerTouch();
+            } else if (object.type === ObjectType.ENEMY) {
+                battle.engageEnemy(object);
             }
         }
 
-        if (!object || (object && !object.solid)) {
+        if ((!object || !object.solid) && object?.type !== ObjectType.ENEMY) {
             this.x = nextX;
             this.y = nextY;
         }

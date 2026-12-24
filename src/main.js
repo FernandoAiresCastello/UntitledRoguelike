@@ -5,6 +5,8 @@ const ui = new Ui();
 const util = new Util();
 const player = new Player();
 const input = new Input();
+const battle = new Battle();
+
 let roomTransition = null;
 
 const roomFadeDuration = 400;

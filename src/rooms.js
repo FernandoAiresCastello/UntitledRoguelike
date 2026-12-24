@@ -49,7 +49,9 @@ let testRoom = {
 			onPlayerAction: function() {
 				ui.say("You could dig here if you had a shovel.");
 			}
-		}
+		},
+		createEnemyObject(EnemyType.BLUE_SLIME, 7, 6),
+		createEnemyObject(EnemyType.GREEN_SLIME, 9, 6),
 	]
 }
 

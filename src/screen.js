@@ -68,7 +68,9 @@ class Display {
 		// draw objects
 		if (room.objects) {
 			for (let obj of room.objects) {
-				this.drawTile(obj.tile[0], obj.x, obj.y, obj.tile[1], obj.tile[2]);
+				if (obj.visible !== false) {
+					this.drawTile(obj.tile[0], obj.x, obj.y, obj.tile[1], obj.tile[2]);
+				}
 			}
 		}
 	}
