@@ -32,7 +32,7 @@ const ItemTemplates = Object.freeze({
     [ItemType.SHOVEL]: Object.freeze({
         name: "Shovel",
         tile: ["3c181818ffdb5a3c", "#ffa600"],
-        description: "A sturdy shovel for digging."
+        description: "A bronze shovel for digging."
     }),
     [ItemType.POTION]: Object.freeze({
         name: "Potion",
@@ -52,7 +52,7 @@ const ItemTemplates = Object.freeze({
     }),
     [ItemType.WOODEN_SWORD]: Object.freeze({
         name: "Wooden Sword",
-        tile: ["0103060cb8706090", "#9c7327"],
+        tile: ["03070e1cb8706090", "#926347"],
         description: "A light but sturdy and sharp sword made of oak wood.",
         onPlayerUse: function() {
             player.setWeapon(this.name, [1, 2]);

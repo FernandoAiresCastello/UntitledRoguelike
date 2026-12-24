@@ -1,0 +1,49 @@
+Current mechanics
+
+- Movement: Arrow keys or WASD move across the 11-by-9 tile map. Solid terrain,
+  solid robots, and enemies block entry.
+- Controls: Enter takes an item underfoot or runs a robot's onPlayerAction
+  handler. Escape focuses the map.
+- Room travel: Crossing an edge follows its linked exit; unconnected edges are
+  blocked. Room transitions fade through black and pause movement input.
+- Object contact: Walking into an item displays its description. Touching a
+  robot can trigger its onPlayerTouch behavior. The first attempt to enter an
+  enemy's tile reveals it without moving the player.
+- Combat: Trying to enter a revealed enemy's tile again starts a turn exchange.
+  The player attacks first using a random inclusive roll from the weapon's
+  damage range; zero damage is a miss. If the enemy survives, it selects an
+  attack and rolls damage against the player.
+- Defeat and rewards: Defeated enemies are removed from the room, award any
+  configured gold, and may run an onDefeated callback to provide other effects
+  or drops.
+- Player status: The player starts with 10/10 health, 0 gold, and Bare hands
+  (0-1 damage). Enemy damage cannot reduce health below zero; healing is capped
+  at maximum health. Health, gold, and weapon are shown in the Status panel.
+- Inventory: Press Enter while standing on an item to pick it up. Inventory
+  items are listed in the Inventory panel and can be clicked to use.
+- Item use: An item's onPlayerUse handler runs first. Otherwise, the object
+  underfoot is tried; if none exists, the first solid neighbor north, east,
+  south, or west is tried. Diagonals are ignored. Unsupported uses show a
+  message.
+- Output and input lock: Ui.say displays text with a typewriter effect.
+  Gameplay input and item use pause while it is active; Escape still focuses
+  the map.
+
+Items
+- Orb: Displays its description and has no special use behavior.
+- Shovel: Used on the Buried Gold robot to dig it up and earn 5 gold.
+- Potion: Consumed on use to restore 10 health, up to maximum health.
+- Key: Unlocks the Lock robot and is consumed.
+- Wooden Sword: Equipping it sets weapon damage to 1-2; it stays in inventory.
+
+Enemies
+- Blue Slime: 2 health, attacks for 1-3 damage, and awards 3 gold when defeated.
+- Green Slime: 3 health, attacks for 2-4 damage, and drops a Key when defeated.
+
+Robots
+- Welcome Sign: Solid; displays a message when touched.
+- Buried Gold: Non-solid; touch and Enter provide hints. A Shovel removes it and
+  awards 5 gold.
+- Lock: Solid; blocks movement and can be removed with a Key.
+- Warp: Non-solid in the east room; touching it displays a message, then returns
+  the player to the west room at (5,7).

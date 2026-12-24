@@ -23,7 +23,7 @@ rooms.debugForestWest = {
 		ItemFactory.createItemObject(ItemType.WOODEN_SWORD, 4, 2),
 		EnemyFactory.createEnemyObject(EnemyType.BLUE_SLIME, 7, 6),
 		EnemyFactory.createEnemyObject(EnemyType.GREEN_SLIME, 9, 6),
-		RobotFactory.createRobotObject(RobotType.WELCOME_SIGN, 3, 6),
+		RobotFactory.createRobotObject(RobotType.WELCOME_SIGN, 4, 6),
 		RobotFactory.createRobotObject(RobotType.BURIED_GOLD, 2, 2),
 		RobotFactory.createRobotObject(RobotType.LOCK, 10, 4),
 	]

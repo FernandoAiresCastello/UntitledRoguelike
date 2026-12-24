@@ -14,7 +14,7 @@ const roomFadeDuration = 400;
 function main() {
 	player.moveTo(5, 7);
 	player.setWeapon("Bare hands", [0, 1], false);
-	
+
 	ui.updateInventory(player.inventory);
 	ui.updateStatus(player);
 
@@ -92,6 +92,6 @@ function enemyDropItem(enemy, itemType) {
 
 	const item = ItemFactory.createItemObject(itemType, enemy.x, enemy.y);
 	room.objects.push(item);
-	ui.say(`The ${enemy.name} dropped an item!`);
+	ui.say(`${enemy.name} dropped an item!`);
 	return true;
 }
