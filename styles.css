@@ -9,7 +9,7 @@
 	--ui-accent-color: #302080;
 }
 
-body, #areaNameTd, #inventoryTitle, #inventoryList {
+body, #areaNameTd, #inventoryTitle, #inventoryList, #statusTitle, #statusContent {
 	color: var(--ui-text-color);
 	font-family: "PetMe642Y", monospace;
 	font-size: 16px;
@@ -32,6 +32,7 @@ canvas {
 #gameUi {
 	display: grid;
 	grid-template-columns: auto 180px;
+	grid-template-rows: auto auto auto;
 	gap: 2px;
 	align-items: start;
 }
@@ -43,18 +44,20 @@ canvas {
 }
 
 #gamePanel {
+	grid-column: 1;
+	grid-row: 1 / span 3;
 	display: grid;
-	grid-template-rows: auto auto auto;
+	grid-template-rows: subgrid;
 	gap: 2px;
 	width: min-content;
 }
 
-canvas, #areaNameTd, #outputTd, #inventoryTitle, #inventoryList {
+canvas, #areaNameTd, #outputTd, #inventoryTitle, #inventoryList, #statusTitle, #statusContent {
 	border: 2px solid var(--ui-accent-color);
 	background: var(--ui-background-color);
 }
 
-#inventoryTitle, #areaNameTd {
+#inventoryTitle, #statusTitle, #areaNameTd {
 	background: var(--ui-accent-color);
 }
 
@@ -101,7 +104,7 @@ canvas, #areaNameTd, #outputTd, #inventoryTitle, #inventoryList {
 	padding: 4px;
 }
 
-#inventoryPanel {
+#inventoryPanel, #statusPanel {
 	grid-column: 2;
 	align-self: stretch;
 	display: grid;
@@ -111,13 +114,21 @@ canvas, #areaNameTd, #outputTd, #inventoryTitle, #inventoryList {
 	min-width: 0;
 }
 
-#inventoryTitle {
+#inventoryPanel {
+	grid-row: 1;
+}
+
+#statusPanel {
+	grid-row: 2 / span 2;
+}
+
+#inventoryTitle, #statusTitle {
 	grid-row: 1;
 	text-align: center;
 	padding: 4px;
 }
 
-#inventoryList {
+#inventoryList, #statusContent {
 	min-width: 0;
 	min-height: 0;
 	overflow-y: auto;

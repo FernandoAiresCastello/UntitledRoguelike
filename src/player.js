@@ -3,8 +3,11 @@ class Player {
     y = 0;
     currentRoom = null;
     inventory = [];
+    gold = 0;
+    health = 100;
+    maxHealth = 100;
     weapon = {
-        name: "bare fists",
+        name: "Bare fists",
         damage: [1, 2]
     }
 

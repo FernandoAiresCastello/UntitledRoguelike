@@ -2,6 +2,9 @@ class Ui {
 	outputBox = null;
 	areaNameBox = null;
 	inventoryList = null;
+	statusHealth = null;
+	statusGold = null;
+	statusWeapon = null;
 	isSaying = false;
 	
 	constructor() {
@@ -10,6 +13,9 @@ class Ui {
 		this.outputBox = document.querySelector("#output");
 		this.areaNameBox = document.querySelector("#areaNameTd");
 		this.inventoryList = document.querySelector("#inventoryList");
+		this.statusHealth = document.querySelector("#statusHealth");
+		this.statusGold = document.querySelector("#statusGold");
+		this.statusWeapon = document.querySelector("#statusWeapon");
 
 		document.addEventListener("keydown", (event) => {
 			input.handleKeyDown(event);
@@ -31,6 +37,12 @@ class Ui {
 			item.textContent = object.name;
 			this.inventoryList.appendChild(item);
 		}
+	}
+
+	updateStatus = function(player) {
+		this.statusHealth.textContent = `HP: ${player.health}/${player.maxHealth}`;
+		this.statusGold.textContent = `GP: ${player.gold}`;
+		this.statusWeapon.textContent = player.weapon.name;
 	}
 
 	cls = function() {

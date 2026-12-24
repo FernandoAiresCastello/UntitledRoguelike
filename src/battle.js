@@ -31,6 +31,7 @@ class Battle {
         await ui.say(`You have defeated ${enemy.name}!`);
         player.currentRoom.objects.splice(player.currentRoom.objects.indexOf(enemy), 1);
         player.gold += enemy.gold;
+        ui.updateStatus(player);
         await ui.say(`You've found ${enemy.gold} gold!`);
     }
 
@@ -39,6 +40,8 @@ class Battle {
         await ui.say(attack.description);
         const receivedDamage = util.randomRange(attack.damage[0], attack.damage[1]);
         if (receivedDamage > 0) {
+            player.health = Math.max(0, player.health - receivedDamage);
+            ui.updateStatus(player);
             await ui.say(`You receive ${receivedDamage} damage.`);
         } else {
             await ui.say(`${enemy.name} missed!`);
