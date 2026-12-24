@@ -56,13 +56,18 @@ class Display {
 		}
 	}
 
-	drawRoom = function(room) {
+	drawRoom = function(room, timestamp = performance.now()) {
+		const frameIndex = Math.floor(timestamp / 500) % 2;
+
 		// draw layout
 		for (let y = 0; y < this.rows; y++) {
 			for (let x = 0; x < this.cols; x++) {
 				let tileIndex = room.layout[y * this.cols + x];
 				let tileData = room["tile" + tileIndex];
-				this.drawTile(tileData.gfx, x, y, tileData.fgc, tileData.bgc);
+				const frame = frameIndex === 1 && tileData.frame1
+					? tileData.frame1
+					: tileData.frame0;
+				this.drawTile(frame.gfx, x, y, frame.fgc, frame.bgc);
 			}
 		}
 		// draw objects

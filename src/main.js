@@ -58,7 +58,7 @@ function transitionToRoom(room, x, y) {
 
 function drawFrame(timestamp) {
 	display.cls("#000000");
-	display.drawRoom(player.currentRoom);
+	display.drawRoom(player.currentRoom, timestamp);
 	player.draw();
 
 	if (roomTransition) {
