@@ -36,7 +36,7 @@ class Battle {
 
         if (enemy.gold) {
             player.grabGold(enemy.gold);
-            await ui.say(`You've found ${enemy.gold} gold!`);
+            await ui.say(`You've earned ${enemy.gold} gold!`);
         }
 
         if (typeof enemy.onDefeated === "function")

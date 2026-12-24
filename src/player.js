@@ -7,8 +7,8 @@ class Player {
     health = 10;
     maxHealth = 10;
     weapon = {
-        name: "Bare fists",
-        damage: [1, 2]
+        name: "Nothing",
+        damage: [0, 0]
     }
 
     draw = function() {
@@ -33,6 +33,15 @@ class Player {
         this.inventory.splice(objectIndex, 1);
         ui.updateInventory(this.inventory);
         return true;
+    }
+
+    setWeapon(name, damage, showMessage = true) {
+        this.weapon.name = name;
+        this.weapon.damage = damage;
+        ui.updateStatus(this);
+        if (showMessage) {
+            ui.say(`You've equipped the ${this.weapon.name}.`);
+        }
     }
 
     doAction = function() {

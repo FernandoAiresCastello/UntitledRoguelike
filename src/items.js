@@ -19,7 +19,8 @@ const ItemType = Object.freeze({
     ORB: "orb",
     SHOVEL: "shovel",
     POTION: "potion",
-    KEY: "key"
+    KEY: "key",
+    WOODEN_SWORD: "wooden_sword"
 });
 
 const ItemTemplates = Object.freeze({
@@ -48,5 +49,13 @@ const ItemTemplates = Object.freeze({
         name: "Key",
         tile: ["00386c3810181000", "#b3b1ad"],
         description: "A key to open a locked door."
+    }),
+    [ItemType.WOODEN_SWORD]: Object.freeze({
+        name: "Wooden Sword",
+        tile: ["0103060cb8706090", "#9c7327"],
+        description: "A light but sturdy and sharp sword made of oak wood.",
+        onPlayerUse: function() {
+            player.setWeapon(this.name, [1, 2]);
+        }
     })
 });
