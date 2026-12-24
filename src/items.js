@@ -53,7 +53,7 @@ const ItemTemplates = Object.freeze({
     [ItemType.WOODEN_SWORD]: Object.freeze({
         name: "Wooden Sword",
         tile: ["03070e1cb8706090", "#a35616"],
-        description: "A light but sturdy and sharp sword made of oak wood.",
+        description: "A light but sturdy, sharp sword made of oak wood.",
         onPlayerUse: function() {
             player.setWeapon(this.name, [1, 2]);
         }

@@ -2,9 +2,11 @@ class Player {
     x = 0;
     y = 0;
     currentRoom = null;
-    respawnRoom = null;
-    respawnX = 0;
-    respawnY = 0;
+    respawnPoint = {
+        room: null,
+        x: 0,
+        y: 0
+    };
     inventory = [];
     gold = 0;
     health = 10;

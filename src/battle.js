@@ -64,9 +64,9 @@ class Battle {
         await util.pause(5000);
 
         const transitioned = await transitionToRoom(
-            player.respawnRoom,
-            player.respawnX,
-            player.respawnY
+            player.respawnPoint.room,
+            player.respawnPoint.x,
+            player.respawnPoint.y
         );
         if (!transitioned)
             return;

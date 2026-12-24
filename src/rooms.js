@@ -1,5 +1,24 @@
 const rooms = {};
 
+rooms.emptyVoid = {
+	title: "Void",
+	description: "You are in an empty void.",
+	tile0: ["01010101010101ff", "#0c0c0c", "#000000"],
+	layout: [
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0
+	],
+	objects: [
+	]
+}
+
 rooms.debugForestWest = {
 	title: "Debug Forest - West",
 	description: "This forest is used for debugging purposes.",

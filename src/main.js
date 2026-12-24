@@ -12,21 +12,25 @@ let roomTransition = null;
 const roomFadeDuration = 400;
 
 function main() {
-	player.moveTo(5, 7);
 	player.setWeapon("Bare hands", [0, 1], false);
 
 	ui.updateInventory(player.inventory);
 	ui.updateStatus(player);
 
-	enterRoom(rooms.debugForestWest);
+	//enterRoom(rooms.emptyVoid, 5, 4);
+	enterRoom(rooms.debugForestWest, 5, 7);
+
 	requestAnimationFrame(drawFrame);
 }
 
-function enterRoom(room) {
-	if (!player.respawnRoom) {
-		player.respawnRoom = room;
-		player.respawnX = player.x;
-		player.respawnY = player.y;
+function enterRoom(room, x = null, y = null) {
+	if (!player.respawnPoint.room) {
+		player.respawnPoint.room = room;
+		player.respawnPoint.x = player.x;
+		player.respawnPoint.y = player.y;
+	}
+	if (x && y) {
+		player.moveTo(x, y);
 	}
 
 	player.currentRoom = room;

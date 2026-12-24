@@ -25,7 +25,7 @@ const EnemyTemplates = Object.freeze({
     [EnemyType.BLUE_SLIME]: Object.freeze({
         name: "Blue Slime",
         encounterMessage: "A blue slime emerges!",
-        defeatMessage: "The blue slime dissolves into a puddle of goo.",
+        defeatMessage: "The slime dissolves into a puddle of goo.",
         tile: ["3c72f9fdfd7d7ffe", "#00ffff"],
         health: 2,
         gold: 3,
@@ -39,7 +39,7 @@ const EnemyTemplates = Object.freeze({
     [EnemyType.GREEN_SLIME]: Object.freeze({
         name: "Green Slime",
         encounterMessage: "A green slime emerges!",
-        defeatMessage: "The green slime dissolves into a puddle of goo.",
+        defeatMessage: "The slime dissolves into a puddle of goo.",
         tile: ["3c72f9fdfd7d7ffe", "#00ff00"],
         health: 3,
         attacks: [
