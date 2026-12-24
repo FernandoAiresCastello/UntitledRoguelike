@@ -16,20 +16,10 @@ let testRoom = {
 		1,1,1,1,1,1,1,1,1,1,1
 	],
 	objects: [
-		{
-			type: ObjectType.ITEM,
-			name: "Magic Orb 1",
-			x: 6, y: 2,
-			tile: ["3874fafafa743800", "#fff"],
-			description: "A glowing orb pulsates with a soft light.",
-		},
-		{
-			type: ObjectType.ITEM,
-			name: "Magic Orb 2",
-			x: 8, y: 2,
-			tile: ["3874fafafa743800", "#fff"],
-			description: "Another glowing orb pulsates with a soft light.",
-		},
+		ItemFactory.createItemObject(ItemType.MAGIC_ORB_1, 6, 2),
+		ItemFactory.createItemObject(ItemType.MAGIC_ORB_2, 8, 2),
+		EnemyFactory.createEnemyObject(EnemyType.BLUE_SLIME, 7, 6),
+		EnemyFactory.createEnemyObject(EnemyType.GREEN_SLIME, 9, 6),
 		{
 			type: ObjectType.SCRIPT,
 			solid: true,
@@ -49,9 +39,7 @@ let testRoom = {
 			onPlayerAction: function() {
 				ui.say("You could dig here if you had a shovel.");
 			}
-		},
-		createEnemyObject(EnemyType.BLUE_SLIME, 7, 6),
-		createEnemyObject(EnemyType.GREEN_SLIME, 9, 6),
+		}
 	]
 }
 

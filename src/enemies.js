@@ -1,17 +1,19 @@
-function createEnemyObject(enemyType, x, y, visible = false) {
-    const template = EnemyTemplates[enemyType];
-    if (!template)
-        throw new Error(`Unknown enemy type: ${enemyType}`);
+class EnemyFactory {
+    static createEnemyObject(enemyType, x, y, visible = false) {
+        const template = EnemyTemplates[enemyType];
+        if (!template)
+            throw new Error(`Unknown enemy type: ${enemyType}`);
 
-    return {
-        ...template,
-        tile: [...template.tile],
-        type: ObjectType.ENEMY,
-        enemyType,
-        x,
-        y,
-        visible
-    };
+        return {
+            ...template,
+            tile: [...template.tile],
+            type: ObjectType.ENEMY,
+            enemyType,
+            x,
+            y,
+            visible
+        };
+    }
 }
 
 const EnemyType = Object.freeze({
