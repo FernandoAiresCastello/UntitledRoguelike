@@ -42,7 +42,7 @@ const RobotTemplates = Object.freeze({
             if (item.itemType === ItemType.SHOVEL) {
                 await ui.say("You dig into the soft dirt...");
                 const goldFound = 5;
-                player.grabGold(goldFound);
+                player.earnGold(goldFound);
                 await ui.say(`You've unearthed ${goldFound} gold!`);
                 removeObjectFromRoom(player.currentRoom, this);
             }

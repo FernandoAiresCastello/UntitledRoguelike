@@ -2,6 +2,9 @@ class Player {
     x = 0;
     y = 0;
     currentRoom = null;
+    respawnRoom = null;
+    respawnX = 0;
+    respawnY = 0;
     inventory = [];
     gold = 0;
     health = 10;
@@ -72,9 +75,14 @@ class Player {
         ui.say(`You take the ${item.name}.`);
     }
 
-    grabGold = function(amount) {
+    earnGold = function(amount) {
         this.gold += amount;
         ui.updateStatus(this);
+    }
+
+    loseGold = function(amount) {
+        player.gold -= amount;
+        ui.updateStatus(player);
     }
 
     restoreHealth = function(amount) {
@@ -83,6 +91,9 @@ class Player {
     }
 
     move = function(dx, dy) {
+        if (this.health <= 0)
+            return;
+
         const nextX = this.x + dx;
         const nextY = this.y + dy;
         let direction = null;
@@ -161,7 +172,7 @@ class Player {
     }
 
     useItem = function(item) {
-        if (ui.isSaying)
+        if (this.health <= 0 || ui.isSaying)
             return;
 
         if (typeof item?.onPlayerUse === "function") {

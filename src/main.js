@@ -23,6 +23,12 @@ function main() {
 }
 
 function enterRoom(room) {
+	if (!player.respawnRoom) {
+		player.respawnRoom = room;
+		player.respawnX = player.x;
+		player.respawnY = player.y;
+	}
+
 	player.currentRoom = room;
 	ui.printAreaName(room.title);
 	ui.cls();
@@ -32,15 +38,18 @@ function enterRoom(room) {
 
 function transitionToRoom(room, x, y) {
 	if (roomTransition)
-		return;
+		return Promise.resolve(false);
 
-	roomTransition = {
-		room: room,
-		x: x,
-		y: y,
-		phase: "out",
-		startTime: performance.now()
-	};
+	return new Promise(resolve => {
+		roomTransition = {
+			room: room,
+			x: x,
+			y: y,
+			phase: "out",
+			startTime: performance.now(),
+			resolve: resolve
+		};
+	});
 }
 
 function drawFrame(timestamp) {
@@ -62,8 +71,11 @@ function drawFrame(timestamp) {
 			}
 		} else {
 			opacity = 1 - progress;
-			if (progress >= 1)
+			if (progress >= 1) {
+				const resolveTransition = roomTransition.resolve;
 				roomTransition = null;
+				resolveTransition(true);
+			}
 		}
 
 		display.fadeToBlack(opacity);

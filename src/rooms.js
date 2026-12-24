@@ -48,7 +48,8 @@ rooms.debugForestEast = {
 	],
 	objects: [
 		RobotFactory.createRobotObject(RobotType.WARP_1, 1, 1),
-		ItemFactory.createItemObject(ItemType.POTION, 2, 6)
+		ItemFactory.createItemObject(ItemType.POTION, 2, 6),
+		EnemyFactory.createEnemyObject(EnemyType.GREEN_SLIME, 4, 6),
 	]
 }
 

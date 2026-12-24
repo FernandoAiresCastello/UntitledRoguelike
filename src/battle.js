@@ -35,7 +35,7 @@ class Battle {
         }
 
         if (enemy.gold) {
-            player.grabGold(enemy.gold);
+            player.earnGold(enemy.gold);
             await ui.say(`You've earned ${enemy.gold} gold!`);
         }
 
@@ -51,8 +51,34 @@ class Battle {
             player.health = Math.max(0, player.health - receivedDamage);
             ui.updateStatus(player);
             await ui.say(`You receive ${receivedDamage} damage.`);
+            if (player.health <= 0) {
+                await this.onPlayerDefeated(enemy);
+            }
         } else {
             await ui.say(`${enemy.name} missed!`);
+        }
+    }
+
+    onPlayerDefeated = async function(enemy) {
+        await ui.say(`You have been slain by ${enemy.name}...`);
+        await util.pause(5000);
+
+        const transitioned = await transitionToRoom(
+            player.respawnRoom,
+            player.respawnX,
+            player.respawnY
+        );
+        if (!transitioned)
+            return;
+
+        player.health = player.maxHealth;
+        ui.updateStatus(player);
+        await ui.say("Your guardian angel brings you back from the dead in a familiar location.");
+        const goldLost = util.randomValueUpToPercentage(player.gold, 50);
+        player.loseGold(goldLost);
+
+        if (goldLost > 0) {
+            await ui.say(`You've lost ${goldLost} gold.`);
         }
     }
 

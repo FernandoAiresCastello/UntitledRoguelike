@@ -42,7 +42,7 @@ const ItemTemplates = Object.freeze({
             player.removeFromInventory(this);
             const restoredHealth = 10;
             player.restoreHealth(restoredHealth);
-            ui.say(`The potion restored ${restoredHealth} health.`);
+            ui.say(`The potion restores ${restoredHealth} health.`);
         }
     }),
     [ItemType.KEY]: Object.freeze({
@@ -52,7 +52,7 @@ const ItemTemplates = Object.freeze({
     }),
     [ItemType.WOODEN_SWORD]: Object.freeze({
         name: "Wooden Sword",
-        tile: ["03070e1cb8706090", "#926347"],
+        tile: ["03070e1cb8706090", "#a35616"],
         description: "A light but sturdy and sharp sword made of oak wood.",
         onPlayerUse: function() {
             player.setWeapon(this.name, [1, 2]);
