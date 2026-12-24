@@ -17,7 +17,8 @@ class RobotFactory {
 
 const RobotType = Object.freeze({
     WELCOME_SIGN: "welcome_sign",
-    SOFT_DIRT: "soft_dirt"
+    SOFT_DIRT: "soft_dirt",
+    WARP_1: "warp"
 });
 
 const RobotTemplates = Object.freeze({
@@ -35,6 +36,20 @@ const RobotTemplates = Object.freeze({
         },
         onPlayerAction: function() {
             ui.say("You could dig here if you had a shovel.");
+        }
+    }),
+    [RobotType.WARP_1]: Object.freeze({
+        solid: false,
+        tile: ["3c409ea1a599423c", "#ff00ff"],
+        message: "A shimmering portal transports you back to the west forest...",
+        destinationRoom: function() {
+            return testRoom;
+        },
+        destinationX: 5,
+        destinationY: 7,
+        onPlayerTouch: async function() {
+            await ui.say(this.message);
+            transitionToRoom(this.destinationRoom(), this.destinationX, this.destinationY);
         }
     })
 });

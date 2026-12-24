@@ -42,6 +42,9 @@ let testRoom2 = {
 		1,0,0,0,0,0,0,0,0,0,1,
 		1,1,1,1,1,1,1,1,1,1,1
 	],
+	objects: [
+		RobotFactory.createRobotObject(RobotType.WARP_1, 1, 1)
+	]
 }
 
 testRoom.east = testRoom2;
