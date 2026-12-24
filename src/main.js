@@ -24,13 +24,13 @@ function main() {
 }
 
 function enterRoom(room, x = null, y = null) {
+	if (x !== null && y !== null) {
+		player.moveTo(x, y);
+	}
 	if (!player.respawnPoint.room) {
 		player.respawnPoint.room = room;
 		player.respawnPoint.x = player.x;
 		player.respawnPoint.y = player.y;
-	}
-	if (x && y) {
-		player.moveTo(x, y);
 	}
 
 	player.currentRoom = room;

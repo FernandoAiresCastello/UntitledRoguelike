@@ -62,10 +62,10 @@ class Ui {
 			this.print("\n");
 	}
 
-	say = async function(text, lineBreak = true, delay = 50) {
+	say = async function(text, delay = 50) {
 		this.isSaying = true;
 		try {
-			const characters = Array.from("> " + text + "\n" + (lineBreak ? "\n" : ""));
+			const characters = Array.from("> " + text + "\n\n");
 			for (let i = 0; i < characters.length; i++) {
 				this.print(characters[i]);
 				if (i < characters.length - 1)

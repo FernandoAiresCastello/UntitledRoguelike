@@ -1,5 +1,7 @@
 class Battle {
 
+    actionMessageDelay = 20;
+
     engageEnemy = async function(enemy) {
         if (enemy.visible !== true) {
             enemy.visible = true;
@@ -14,15 +16,15 @@ class Battle {
 
     doPlayerTurn = async function(enemy) {
         const dealtDamage = this.calculateDamageToEnemy();
-        await ui.say(`You attack ${enemy.name} with ${player.weapon.name}!`);
+        await ui.say(`You attack ${enemy.name} with ${player.weapon.name}!`, this.actionMessageDelay);
         if (dealtDamage > 0) {
-            await ui.say(`You deal ${dealtDamage} damage to ${enemy.name}.`);
+            await ui.say(`You deal ${dealtDamage} damage to ${enemy.name}.`, this.actionMessageDelay);
             enemy.health -= dealtDamage;
             if (enemy.health <= 0) {
                 await this.onEnemyDefeated(enemy);
             }
         } else {
-            await ui.say(`You missed!`);
+            await ui.say(`No damage dealt.`, this.actionMessageDelay);
         }
     }
 
@@ -45,17 +47,17 @@ class Battle {
 
     doEnemyTurn = async function(enemy) {
         const attack = this.getRandomEnemyAttack(enemy);
-        await ui.say(attack.description);
+        await ui.say(attack.description, this.actionMessageDelay);
         const receivedDamage = util.randomRange(attack.damage[0], attack.damage[1]);
         if (receivedDamage > 0) {
             player.health = Math.max(0, player.health - receivedDamage);
             ui.updateStatus(player);
-            await ui.say(`You receive ${receivedDamage} damage.`);
+            await ui.say(`You receive ${receivedDamage} damage.`, this.actionMessageDelay);
             if (player.health <= 0) {
                 await this.onPlayerDefeated(enemy);
             }
         } else {
-            await ui.say(`${enemy.name} missed!`);
+            await ui.say(`No damage received.`, this.actionMessageDelay);
         }
     }
 
