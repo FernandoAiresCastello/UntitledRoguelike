@@ -1,6 +1,6 @@
 @font-face {
-	font-family: "PetMe642Y";
-	src: url("fonts/PetMe642Y.ttf") format("truetype");
+	font-family: "NotoSans-Condensed";
+	src: url("fonts/NotoSans-Condensed.ttf") format("truetype");
 }
 
 :root {
@@ -11,7 +11,7 @@
 
 body, #areaNameTd, #inventoryTitle, #inventoryList, #statusTitle, #statusContent {
 	color: var(--ui-text-color);
-	font-family: "PetMe642Y", monospace;
+	font-family: "NotoSans-Condensed", monospace;
 	font-size: 16px;
 }
 
@@ -140,11 +140,16 @@ canvas, #areaNameTd, #outputTd, #inventoryTitle, #inventoryList, #statusTitle, #
 	text-overflow: ellipsis;
 	white-space: nowrap;
 	border-bottom: 2px solid var(--ui-accent-color);
-	padding: 4px 0;
+	padding: 1px 0;
 	background-color: var(--ui-background-color);
 }
 
 #inventoryList > div:hover {
 	background-color: var(--ui-accent-color);
 	cursor: pointer;
+}
+
+#statusContent > div {
+	border-bottom: 2px solid var(--ui-accent-color);
+	padding: 1px 0;
 }
