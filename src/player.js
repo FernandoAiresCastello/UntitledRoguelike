@@ -46,7 +46,7 @@ class Player {
 
         if (object.type === ObjectType.ITEM) {
             this.takeItem(object);
-        } else if (object.type === ObjectType.SCRIPT) {
+        } else if (object.type === ObjectType.ROBOT) {
             if (object.onPlayerAction) {
                 object.onPlayerAction();
             }
@@ -91,7 +91,7 @@ class Player {
         if (object) {
             if (object.type === ObjectType.ITEM) {
                 ui.say(object.description);
-            } else if (object.type === ObjectType.SCRIPT) {
+            } else if (object.type === ObjectType.ROBOT) {
                 object.onPlayerTouch();
             } else if (object.type === ObjectType.ENEMY) {
                 battle.engageEnemy(object);

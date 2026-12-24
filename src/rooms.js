@@ -20,26 +20,8 @@ let testRoom = {
 		ItemFactory.createItemObject(ItemType.MAGIC_ORB_2, 8, 2),
 		EnemyFactory.createEnemyObject(EnemyType.BLUE_SLIME, 7, 6),
 		EnemyFactory.createEnemyObject(EnemyType.GREEN_SLIME, 9, 6),
-		{
-			type: ObjectType.SCRIPT,
-			solid: true,
-			x: 3, y: 6,
-			tile: ["18ff81ffff181818", "#a35616"],
-			onPlayerTouch: function() {
-				ui.say("The sign says: \"Welcome to the Tutorial Forest!\"");
-			}
-		},
-		{
-			type: ObjectType.SCRIPT,
-			x: 2, y: 2,
-			tile: ["0008004000040000", "#a35616"],
-			onPlayerTouch: function() {
-				ui.say("The dirt seems unusually soft in this spot.");
-			},
-			onPlayerAction: function() {
-				ui.say("You could dig here if you had a shovel.");
-			}
-		}
+		RobotFactory.createRobotObject(RobotType.WELCOME_SIGN, 3, 6),
+		RobotFactory.createRobotObject(RobotType.SOFT_DIRT, 2, 2)
 	]
 }
 

@@ -4,6 +4,6 @@ const TileType = Object.freeze({
 
 const ObjectType = Object.freeze({
     ITEM: "item",
-    SCRIPT: "script",
     ENEMY: "enemy",
+    ROBOT: "robot",
 });
