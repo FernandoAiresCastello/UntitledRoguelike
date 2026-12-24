@@ -54,10 +54,18 @@ class Player {
     }
 
     takeItem = function(item) {
-        const objects = this.currentRoom.objects;
-        objects.splice(objects.indexOf(item), 1);
+        if (!removeObjectFromRoom(this.currentRoom, item)) {
+            ui.say("There is nothing here to take.");
+            return;
+        }
+
         this.addToInventory(item);
         ui.say(`You take the ${item.name}.`);
+    }
+
+    grabGold = function(amount) {
+        this.gold += amount;
+        ui.updateStatus(this);
     }
 
     move = function(dx, dy) {
@@ -136,5 +144,58 @@ class Player {
         const tileIndex = this.currentRoom.layout[y * display.cols + x];
         const tile = this.currentRoom["tile" + tileIndex];
         return tile ? tile[3] ?? null : null;
+    }
+
+    useItem = function(item) {
+        const noEffectMessage = "You can't use that here.";
+
+        const objects = this.currentRoom?.objects;
+        // Without room objects, there is no target for the item.
+        if (!objects) {
+            ui.say(noEffectMessage);
+            return;
+        }
+
+        // Prefer an object on the player's tile over any adjacent object.
+        const objectAtPosition = objects.find(
+            object => object.x === this.x && object.y === this.y
+        );
+        if (objectAtPosition) {
+            if (typeof objectAtPosition.onPlayerUseItem === "function") {
+                objectAtPosition.onPlayerUseItem(item);
+            } else {
+                ui.say(noEffectMessage);
+            }
+            return;
+        }
+
+        // This order sets the priority: north, east, south, then west.
+        const adjacentOffsets = [
+            [0, -1],
+            [1, 0],
+            [0, 1],
+            [-1, 0]
+        ];
+
+        for (const [dx, dy] of adjacentOffsets) {
+            // Only solid objects can be targeted from an adjacent tile.
+            const adjacentObject = objects.find(
+                object => object.x === this.x + dx
+                    && object.y === this.y + dy
+                    && object.solid
+            );
+            if (!adjacentObject)
+                continue;
+
+            // Stop after the first solid object, even if it has no item handler.
+            if (typeof adjacentObject.onPlayerUseItem === "function") {
+                adjacentObject.onPlayerUseItem(item);
+            } else {
+                ui.say(noEffectMessage);
+            }
+            return;
+        }
+
+        ui.say(noEffectMessage);
     }
 }

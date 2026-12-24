@@ -35,6 +35,7 @@ class Ui {
 		for (const object of inventory) {
 			const item = document.createElement("div");
 			item.textContent = object.name;
+			item.addEventListener("click", () => player.useItem(object));
 			this.inventoryList.appendChild(item);
 		}
 	}

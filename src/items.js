@@ -17,7 +17,7 @@ class ItemFactory {
 
 const ItemType = Object.freeze({
     MAGIC_ORB_1: "magic_orb_1",
-    MAGIC_ORB_2: "magic_orb_2"
+    SHOVEL: "shovel"
 });
 
 const ItemTemplates = Object.freeze({
@@ -26,9 +26,9 @@ const ItemTemplates = Object.freeze({
         tile: ["3874fafafa743800", "#fff"],
         description: "A glowing orb pulsates with a soft light."
     }),
-    [ItemType.MAGIC_ORB_2]: Object.freeze({
-        name: "Magic Orb 2",
-        tile: ["3874fafafa743800", "#fff"],
-        description: "Another glowing orb pulsates with a soft light."
+    [ItemType.SHOVEL]: Object.freeze({
+        name: "Shovel",
+        tile: ["3c181818ffdb5a3c", "#ffa600"],
+        description: "A sturdy shovel for digging."
     })
 });

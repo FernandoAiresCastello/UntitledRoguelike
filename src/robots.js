@@ -17,7 +17,7 @@ class RobotFactory {
 
 const RobotType = Object.freeze({
     WELCOME_SIGN: "welcome_sign",
-    SOFT_DIRT: "soft_dirt",
+    BURIED_GOLD: "buried_gold",
     WARP_1: "warp"
 });
 
@@ -29,13 +29,22 @@ const RobotTemplates = Object.freeze({
             ui.say("The sign says: \"Welcome to the Tutorial Forest!\"");
         }
     }),
-    [RobotType.SOFT_DIRT]: Object.freeze({
+    [RobotType.BURIED_GOLD]: Object.freeze({
         tile: ["0008004000040000", "#a35616"],
         onPlayerTouch: function() {
             ui.say("The dirt seems unusually soft in this spot.");
         },
         onPlayerAction: function() {
-            ui.say("You could dig here if you had a shovel.");
+            ui.say("You could dig here using a shovel.");
+        },
+        onPlayerUseItem: async function(item) {
+            if (item.itemType === ItemType.SHOVEL) {
+                await ui.say("You dig into the soft dirt...");
+                const goldFound = 5;
+                player.grabGold(goldFound);
+                await ui.say(`You've unearthed ${goldFound} gold!`);
+                removeObjectFromRoom(player.currentRoom, this);
+            }
         }
     }),
     [RobotType.WARP_1]: Object.freeze({

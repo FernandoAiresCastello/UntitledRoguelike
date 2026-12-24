@@ -29,9 +29,12 @@ class Battle {
     onEnemyDefeated = async function(enemy) {
         await ui.say(enemy.defeatMessage);
         await ui.say(`You have defeated ${enemy.name}!`);
-        player.currentRoom.objects.splice(player.currentRoom.objects.indexOf(enemy), 1);
-        player.gold += enemy.gold;
-        ui.updateStatus(player);
+        if (!removeObjectFromRoom(player.currentRoom, enemy)) {
+            await ui.say(`${enemy.name} is no longer in this room.`);
+            return;
+        }
+
+        player.grabGold(enemy.gold);
         await ui.say(`You've found ${enemy.gold} gold!`);
     }
 

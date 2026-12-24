@@ -69,3 +69,16 @@ function drawFrame(timestamp) {
 
 	requestAnimationFrame(drawFrame);
 }
+
+function removeObjectFromRoom(room, object) {
+	const objects = room?.objects;
+	if (!Array.isArray(objects))
+		return false;
+
+	const objectIndex = objects.indexOf(object);
+	if (objectIndex === -1)
+		return false;
+
+	objects.splice(objectIndex, 1);
+	return true;
+}
