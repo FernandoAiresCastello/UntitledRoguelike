@@ -6,7 +6,10 @@ class RobotFactory {
 
         return {
             ...template,
-            tile: [...template.tile],
+            tile: {
+                frame0: { ...template.tile.frame0 },
+                ...(template.tile.frame1 ? { frame1: { ...template.tile.frame1 } } : {})
+            },
             type: ObjectType.ROBOT,
             robotType,
             x,
@@ -25,13 +28,17 @@ const RobotType = Object.freeze({
 const RobotTemplates = Object.freeze({
     [RobotType.WELCOME_SIGN]: Object.freeze({
         solid: true,
-        tile: ["18ff81ffff181818", "#a35616"],
+        tile: {
+            frame0: { gfx: "18ff81ffff181818", fgc: "#a35616" }
+        },
         onPlayerTouch: function() {
             ui.say("The sign says: \"Welcome to the Debug Forest! In this forest we do lots of debugging activities.\"");
         }
     }),
     [RobotType.BURIED_GOLD]: Object.freeze({
-        tile: ["0008004000040000", "#a35616"],
+        tile: {
+            frame0: { gfx: "0008004000040000", fgc: "#a35616" }
+        },
         onPlayerTouch: function() {
             ui.say("The dirt seems unusually soft in this spot.");
         },
@@ -50,7 +57,10 @@ const RobotTemplates = Object.freeze({
     }),
     [RobotType.WARP_1]: Object.freeze({
         solid: false,
-        tile: ["3c409ea1a599423c", "#ff00ff"],
+        tile: {
+            frame0: { gfx: "3c409ea1a599423c", fgc: "#ff00ff" },
+            frame1: { gfx: "c3bf615e5a66bdc3", fgc: "#ff00ff" }
+        },
         destinationRoom: function() {
             return rooms.debugForestWest;
         },
@@ -63,7 +73,9 @@ const RobotTemplates = Object.freeze({
     }),
     [RobotType.LOCK]: Object.freeze({
         solid: true,
-        tile: ["7ec793c7ede7efff", "#b3b1ad", "#000000"],
+        tile: {
+            frame0: { gfx: "7ec793c7ede7efff", fgc: "#b3b1ad", bgc: "#000000" }
+        },
         onPlayerTouch: function() {
             ui.say("The door is locked.");
         },

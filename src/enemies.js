@@ -6,7 +6,10 @@ class EnemyFactory {
 
         return {
             ...template,
-            tile: [...template.tile],
+            tile: {
+                frame0: { ...template.tile.frame0 },
+                ...(template.tile.frame1 ? { frame1: { ...template.tile.frame1 } } : {})
+            },
             type: ObjectType.ENEMY,
             enemyType,
             x,
@@ -26,7 +29,9 @@ const EnemyTemplates = Object.freeze({
         name: "Blue Slime",
         encounterMessage: "A blue slime emerges!",
         defeatMessage: "The slime dissolves into a puddle of goo.",
-        tile: ["3c72f9fdfd7d7ffe", "#00ffff"],
+        tile: {
+            frame0: { gfx: "3c72f9fdfd7d7ffe", fgc: "#00ffff" }
+        },
         health: 2,
         gold: 3,
         attacks: [
@@ -40,7 +45,9 @@ const EnemyTemplates = Object.freeze({
         name: "Green Slime",
         encounterMessage: "A green slime emerges!",
         defeatMessage: "The slime dissolves into a puddle of goo.",
-        tile: ["3c72f9fdfd7d7ffe", "#00ff00"],
+        tile: {
+            frame0: { gfx: "3c72f9fdfd7d7ffe", fgc: "#00ff00" }
+        },
         health: 3,
         attacks: [
             {

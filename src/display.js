@@ -74,7 +74,10 @@ class Display {
 		if (room.objects) {
 			for (let obj of room.objects) {
 				if (obj.visible !== false) {
-					this.drawTile(obj.tile[0], obj.x, obj.y, obj.tile[1], obj.tile[2]);
+					const frame = frameIndex === 1 && obj.tile.frame1
+						? obj.tile.frame1
+						: obj.tile.frame0;
+					this.drawTile(frame.gfx, obj.x, obj.y, frame.fgc, frame.bgc);
 				}
 			}
 		}

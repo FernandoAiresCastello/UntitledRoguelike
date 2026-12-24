@@ -6,7 +6,10 @@ class ItemFactory {
 
         return {
             ...template,
-            tile: [...template.tile],
+            tile: {
+                frame0: { ...template.tile.frame0 },
+                ...(template.tile.frame1 ? { frame1: { ...template.tile.frame1 } } : {})
+            },
             type: ObjectType.ITEM,
             itemType,
             x,
@@ -26,17 +29,23 @@ const ItemType = Object.freeze({
 const ItemTemplates = Object.freeze({
     [ItemType.ORB]: Object.freeze({
         name: "Orb",
-        tile: ["3874fafafa743800", "#fff"],
+        tile: {
+            frame0: { gfx: "3874fafafa743800", fgc: "#fff" }
+        },
         description: "A glowing orb pulsates with a soft light."
     }),
     [ItemType.SHOVEL]: Object.freeze({
         name: "Shovel",
-        tile: ["3c181818ffdb5a3c", "#ffa600"],
+        tile: {
+            frame0: { gfx: "3c181818ffdb5a3c", fgc: "#ffa600" }
+        },
         description: "A bronze shovel for digging."
     }),
     [ItemType.POTION]: Object.freeze({
         name: "Potion",
-        tile: ["003c183c7a7e3c00", "#00ffbf"],
+        tile: {
+            frame0: { gfx: "003c183c7a7e3c00", fgc: "#00ffbf" }
+        },
         description: "A potion that restores a little health.",
         onPlayerUse: function() {
             player.removeFromInventory(this);
@@ -47,12 +56,16 @@ const ItemTemplates = Object.freeze({
     }),
     [ItemType.KEY]: Object.freeze({
         name: "Key",
-        tile: ["00386c3810181000", "#b3b1ad"],
+        tile: {
+            frame0: { gfx: "00386c3810181000", fgc: "#b3b1ad" }
+        },
         description: "A key to open a locked door."
     }),
     [ItemType.WOODEN_SWORD]: Object.freeze({
         name: "Wooden Sword",
-        tile: ["03070e1cb8706090", "#a35616"],
+        tile: {
+            frame0: { gfx: "03070e1cb8706090", fgc: "#a35616" }
+        },
         description: "A light but sturdy, sharp sword made of oak wood.",
         onPlayerUse: function() {
             player.setWeapon(this.name, [1, 2]);
