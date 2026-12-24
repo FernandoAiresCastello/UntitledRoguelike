@@ -18,7 +18,8 @@ class ItemFactory {
 const ItemType = Object.freeze({
     MAGIC_ORB_1: "magic_orb_1",
     SHOVEL: "shovel",
-    POTION: "potion"
+    POTION: "potion",
+    KEY: "key"
 });
 
 const ItemTemplates = Object.freeze({
@@ -42,5 +43,10 @@ const ItemTemplates = Object.freeze({
             player.restoreHealth(restoredHealth);
             ui.say(`The potion restored ${restoredHealth} health.`);
         }
+    }),
+    [ItemType.KEY]: Object.freeze({
+        name: "Key",
+        tile: ["00386c3810181000", "#b3b1ad"],
+        description: "A key to open a locked door."
     })
 });

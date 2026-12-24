@@ -18,7 +18,8 @@ class RobotFactory {
 const RobotType = Object.freeze({
     WELCOME_SIGN: "welcome_sign",
     BURIED_GOLD: "buried_gold",
-    WARP_1: "warp"
+    WARP_1: "warp",
+    LOCK: "lock"
 });
 
 const RobotTemplates = Object.freeze({
@@ -59,6 +60,20 @@ const RobotTemplates = Object.freeze({
         onPlayerTouch: async function() {
             await ui.say(this.message);
             transitionToRoom(this.destinationRoom(), this.destinationX, this.destinationY);
+        }
+    }),
+    [RobotType.LOCK]: Object.freeze({
+        solid: true,
+        tile: ["ffffe7c3e7e7ffff", "#a31616", "#000000"],
+        onPlayerTouch: function() {
+            ui.say("The door is locked.");
+        },
+        onPlayerUseItem: function(item) {
+            if (item.itemType === ItemType.KEY) {
+                removeObjectFromRoom(player.currentRoom, this);
+                ui.say("You unlock the door.");
+                player.removeFromInventory(item);
+            }
         }
     })
 });

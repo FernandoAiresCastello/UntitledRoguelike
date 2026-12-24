@@ -18,10 +18,12 @@ let testRoom = {
 	objects: [
 		ItemFactory.createItemObject(ItemType.MAGIC_ORB_1, 6, 2),
 		ItemFactory.createItemObject(ItemType.SHOVEL, 8, 2),
+		ItemFactory.createItemObject(ItemType.KEY, 4, 2),
 		EnemyFactory.createEnemyObject(EnemyType.BLUE_SLIME, 7, 6),
 		EnemyFactory.createEnemyObject(EnemyType.GREEN_SLIME, 9, 6),
 		RobotFactory.createRobotObject(RobotType.WELCOME_SIGN, 3, 6),
-		RobotFactory.createRobotObject(RobotType.BURIED_GOLD, 2, 2)
+		RobotFactory.createRobotObject(RobotType.BURIED_GOLD, 2, 2),
+		RobotFactory.createRobotObject(RobotType.LOCK, 10, 4),
 	]
 }
 
