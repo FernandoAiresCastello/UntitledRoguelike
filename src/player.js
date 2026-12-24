@@ -68,6 +68,11 @@ class Player {
         ui.updateStatus(this);
     }
 
+    restoreHealth = function(amount) {
+        this.health = Math.min(this.health + amount, this.maxHealth);
+        ui.updateStatus(this);
+    }
+
     move = function(dx, dy) {
         const nextX = this.x + dx;
         const nextY = this.y + dy;
@@ -147,6 +152,11 @@ class Player {
     }
 
     useItem = function(item) {
+        if (typeof item?.onPlayerUse === "function") {
+            item.onPlayerUse();
+            return;
+        }
+
         const noEffectMessage = "You can't use that here.";
 
         const objects = this.currentRoom?.objects;

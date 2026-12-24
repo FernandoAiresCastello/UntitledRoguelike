@@ -41,8 +41,8 @@ class Ui {
 	}
 
 	updateStatus = function(player) {
-		this.statusHealth.textContent = `HP: ${player.health}/${player.maxHealth}`;
-		this.statusGold.textContent = `GP: ${player.gold}`;
+		this.statusHealth.textContent = `Health: ${player.health}/${player.maxHealth}`;
+		this.statusGold.textContent = `Gold: ${player.gold}`;
 		this.statusWeapon.textContent = player.weapon.name;
 	}
 

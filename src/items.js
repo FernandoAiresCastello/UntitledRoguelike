@@ -17,7 +17,8 @@ class ItemFactory {
 
 const ItemType = Object.freeze({
     MAGIC_ORB_1: "magic_orb_1",
-    SHOVEL: "shovel"
+    SHOVEL: "shovel",
+    POTION: "potion"
 });
 
 const ItemTemplates = Object.freeze({
@@ -30,5 +31,16 @@ const ItemTemplates = Object.freeze({
         name: "Shovel",
         tile: ["3c181818ffdb5a3c", "#ffa600"],
         description: "A sturdy shovel for digging."
+    }),
+    [ItemType.POTION]: Object.freeze({
+        name: "Potion",
+        tile: ["003c183c7a7e3c00", "#00ffbf"],
+        description: "A potion that restores a little health.",
+        onPlayerUse: function() {
+            player.removeFromInventory(this);
+            const restoredHealth = 10;
+            player.restoreHealth(restoredHealth);
+            ui.say(`The potion restored ${restoredHealth} health.`);
+        }
     })
 });

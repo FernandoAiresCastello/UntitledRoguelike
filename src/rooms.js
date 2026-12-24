@@ -43,7 +43,8 @@ let testRoom2 = {
 		1,1,1,1,1,1,1,1,1,1,1
 	],
 	objects: [
-		RobotFactory.createRobotObject(RobotType.WARP_1, 1, 1)
+		RobotFactory.createRobotObject(RobotType.WARP_1, 1, 1),
+		ItemFactory.createItemObject(ItemType.POTION, 2, 6)
 	]
 }
 
