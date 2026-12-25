@@ -56,7 +56,7 @@ const EnemyTemplates = Object.freeze({
             }
         ],
         onDefeated: function() {
-            game.enemyDropItem(this, ItemType.KEY);
+            game.enemyDropItem(this, ItemType.SILVER_KEY);
         }
     })
 });

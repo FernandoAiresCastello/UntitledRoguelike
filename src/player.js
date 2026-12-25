@@ -23,11 +23,13 @@ class Player {
     color = "#ffffb0";
 
     draw() {
+        let tile;
         if (this.status === PlayerStatus.NORMAL && this.health > 0) {
-            display.drawTile("3c7edbffdbe77e3c", this.x, this.y, this.color, null);
+            tile = "3c7edbffdbe77e3c";
         } else {
-            display.drawTile("3c7edbffe7db7e3c", this.x, this.y, this.color, null);
+            tile = "3c7edbffe7db7e3c";
         }
+        display.drawTile(tile, this.x, this.y, this.color, null);
     }
 
     moveTo(x, y) {

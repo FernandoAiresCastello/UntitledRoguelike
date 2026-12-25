@@ -62,7 +62,7 @@ rooms.debugForestWest = {
 		2,2,2,2,2,2,2,2,2,2,2,
 		1,0,0,0,0,0,0,0,0,0,1,
 		1,0,0,0,0,0,0,0,0,0,1,
-		1,0,0,0,0,0,0,0,0,0,1,
+		1,0,0,0,0,0,0,0,0,0,0,
 		1,0,0,0,0,0,0,0,0,0,1,
 		1,0,0,0,0,0,0,0,0,0,1,
 		1,1,1,1,1,1,1,1,1,1,1
@@ -73,9 +73,9 @@ rooms.debugForestWest = {
 		ItemFactory.createItemObject(ItemType.WOODEN_SWORD, 4, 2),
 		EnemyFactory.createEnemyObject(EnemyType.BLUE_SLIME, 7, 6),
 		EnemyFactory.createEnemyObject(EnemyType.GREEN_SLIME, 9, 6),
-		RobotFactory.createRobotObject(RobotType.WELCOME_SIGN, 4, 6),
-		RobotFactory.createRobotObject(RobotType.BURIED_GOLD, 2, 2),
-		RobotFactory.createRobotObject(RobotType.LOCK, 10, 4),
+		RobotFactory.createRobotObject(RobotType.DBG_WELCOME_SIGN, 4, 6),
+		RobotFactory.createRobotObject(RobotType.DBG_BURIED_GOLD, 2, 2),
+		RobotFactory.createRobotObject(RobotType.SILVER_LOCK, 10, 4),
 	]
 }
 
@@ -93,13 +93,13 @@ rooms.debugForestEast = {
 		2,2,2,2,2,2,2,2,2,0,1,
 		1,0,0,0,2,2,2,2,0,0,1,
 		1,0,0,0,0,2,2,0,0,0,1,
-		1,0,0,0,0,0,0,0,0,0,1,
+		0,0,0,0,0,0,0,0,0,0,1,
 		1,0,0,0,0,0,0,0,0,0,1,
 		1,0,0,0,0,0,0,0,0,0,1,
 		1,1,1,1,1,1,1,1,1,1,1
 	],
 	objects: [
-		RobotFactory.createRobotObject(RobotType.WARP_1, 1, 1),
+		RobotFactory.createRobotObject(RobotType.DBG_WARP_1, 1, 1),
 		ItemFactory.createItemObject(ItemType.POTION, 2, 6),
 		EnemyFactory.createEnemyObject(EnemyType.GREEN_SLIME, 4, 6),
 	]

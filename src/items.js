@@ -22,7 +22,7 @@ const ItemType = Object.freeze({
     ORB: "orb",
     SHOVEL: "shovel",
     POTION: "potion",
-    KEY: "key",
+    SILVER_KEY: "silver_key",
     WOODEN_SWORD: "wooden_sword"
 });
 
@@ -39,7 +39,7 @@ const ItemTemplates = Object.freeze({
         tile: {
             frame0: { gfx: "3c181818ffdb5a3c", fgc: "#ffa600" }
         },
-        description: "A bronze shovel for digging."
+        description: "A shovel for digging in soft dirt."
     }),
     [ItemType.POTION]: Object.freeze({
         name: "Potion",
@@ -54,12 +54,12 @@ const ItemTemplates = Object.freeze({
             ui.say(`The potion restores ${restoredHealth} health.`);
         }
     }),
-    [ItemType.KEY]: Object.freeze({
-        name: "Key",
+    [ItemType.SILVER_KEY]: Object.freeze({
+        name: "Silver Key",
         tile: {
             frame0: { gfx: "00386c3810181000", fgc: "#b3b1ad" }
         },
-        description: "A key to open a locked door."
+        description: "A silver key to unlock a silver door."
     }),
     [ItemType.WOODEN_SWORD]: Object.freeze({
         name: "Wooden Sword",

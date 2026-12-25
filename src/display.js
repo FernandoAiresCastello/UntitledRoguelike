@@ -8,6 +8,7 @@ class Display {
 	tileSize = this.tileW * this.tileH;
 	cols = 11;
 	rows = 11;
+	animationDelay = 400;
 	
 	constructor() {
 		this.canvas = document.querySelector("#map");
@@ -57,7 +58,7 @@ class Display {
 	}
 
 	drawRoom(room, timestamp = performance.now()) {
-		const frameIndex = Math.floor(timestamp / 500) % 2;
+		const frameIndex = Math.floor(timestamp / this.animationDelay) % 2;
 
 		// draw layout
 		for (let y = 0; y < this.rows; y++) {
