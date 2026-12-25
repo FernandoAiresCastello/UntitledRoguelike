@@ -7,6 +7,7 @@ class Player {
     currentRoom = null;
     x = 0;
     y = 0;
+    steps = 0;
 
     respawnPoint = {
         room: null,
@@ -119,13 +120,17 @@ class Player {
 
     async receiveDamage(amount) {
         if (this.health <= 0)
-            return;
+            return false;
 
         this.health = Math.max(0, this.health - amount);
         ui.updateStatus(this);
 
-        if (this.health <= 0)
+        if (this.health <= 0) {
             await this.die();
+            return true;
+        }
+
+        return false;
     }
 
     move(dx, dy) {
@@ -174,7 +179,8 @@ class Player {
         if ((!object || !object.solid) && object?.type !== ObjectType.ENEMY) {
             this.x = nextX;
             this.y = nextY;
-            this.applyTileDamage(tile);
+            this.steps++;
+            this.applyMovementDamage(tile);
         }
     }
 
@@ -217,11 +223,25 @@ class Player {
 
     async applyTileDamage(tile) {
         if (!tile?.damage)
-            return;
+            return false;
 
         await ui.say(tile.damage.msg);
         await ui.sayColor(`You receive ${tile.damage.amount} damage.`, ui.messageColors.red);
-        await this.receiveDamage(tile.damage.amount);
+        return await this.receiveDamage(tile.damage.amount);
+    }
+
+    async applyMovementDamage(tile) {
+        if (await this.applyTileDamage(tile))
+            return;
+
+        const roomDamage = this.currentRoom?.roomDamage;
+        if (!roomDamage || !Number.isInteger(roomDamage.steps)
+            || roomDamage.steps <= 0 || this.steps % roomDamage.steps !== 0)
+            return;
+
+        await ui.say(roomDamage.msg);
+        await ui.sayColor(`You receive ${roomDamage.amount} damage.`, ui.messageColors.red);
+        await this.receiveDamage(roomDamage.amount);
     }
 
     useItem(item) {

@@ -106,6 +106,7 @@ rooms.darkVoid = {
 		0,0,0,0,0,0,0,0,0,0,0,
 		0,0,0,0,0,0,0,0,0,0,0
 	],
+	roomDamage: { msg: "The darkness consumes your soul...", amount: 1, steps: 3 },
 	objects: [
 	]
 }

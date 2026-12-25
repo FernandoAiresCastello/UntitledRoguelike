@@ -26,7 +26,9 @@ Current mechanics
   non-solid, or bumped into if solid. The tile message is displayed, followed
   by the damage amount. Health cannot fall below zero; status is refreshed.
   Combat damage uses the same Player.receiveDamage method. The east-room spikes
-  are non-solid and deal 5 damage when stepped on.
+  are non-solid and deal 5 damage when stepped on. Rooms can also define
+  roomDamage to display a message and deal damage every configured number of
+  successful steps, tracked by the player's cumulative steps value.
 - Defeat and respawn: Lethal damage starts the death sequence. Combat displays
   a slain message naming the enemy; the player then sees the death message,
   waits five seconds, and respawns at the first room and coordinates entered.
