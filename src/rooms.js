@@ -66,7 +66,7 @@ rooms.debugForestWest = {
 		1,1,1,1,1,1,1,1,1,1,1
 	],
 	objects: [
-		ItemFactory.createItemObject(ItemType.ORB, 6, 2),
+		ItemFactory.createItemObject(ItemType.LIGHT_ORB, 6, 2),
 		ItemFactory.createItemObject(ItemType.SHOVEL, 8, 2),
 		ItemFactory.createItemObject(ItemType.WOODEN_SWORD, 4, 2),
 		EnemyFactory.createEnemyObject(EnemyType.BLUE_SLIME, 7, 6),

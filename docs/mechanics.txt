@@ -1,49 +1,70 @@
 Current mechanics
 
-- Movement: Arrow keys or WASD move across the 11-by-9 tile map. Solid terrain,
-  solid robots, and enemies block entry.
-- Controls: Enter takes an item underfoot or runs a robot's onPlayerAction
-  handler. Escape focuses the map.
-- Room travel: Crossing an edge follows its linked exit; unconnected edges are
-  blocked. Room transitions fade through black and pause movement input.
-- Object contact: Walking into an item displays its description. Touching a
-  robot can trigger its onPlayerTouch behavior. The first attempt to enter an
-  enemy's tile reveals it without moving the player.
-- Combat: Trying to enter a revealed enemy's tile again starts a turn exchange.
-  The player attacks first using a random inclusive roll from the weapon's
-  damage range; zero damage is a miss. If the enemy survives, it selects an
-  attack and rolls damage against the player.
-- Defeat and rewards: Defeated enemies are removed from the room, award any
-  configured gold, and may run an onDefeated callback to provide other effects
-  or drops.
-- Player status: The player starts with 10/10 health, 0 gold, and Bare hands
-  (0-1 damage). Enemy damage cannot reduce health below zero; healing is capped
-  at maximum health. Health, gold, and weapon are shown in the Status panel.
-- Inventory: Press Enter while standing on an item to pick it up. Inventory
-  items are listed in the Inventory panel and can be clicked to use.
-- Item use: An item's onPlayerUse handler runs first. Otherwise, the object
-  underfoot is tried; if none exists, the first solid neighbor north, east,
-  south, or west is tried. Diagonals are ignored. Unsupported uses show a
-  message.
-- Output and input lock: Ui.say displays text with a typewriter effect.
-  Gameplay input and item use pause while it is active; Escape still focuses
-  the map.
+- Map: The game displays an 11-by-11 grid of 8-by-8 pixel tiles. Tiles and
+  objects with a frame1 alternate frames every 400 milliseconds.
+- Start: The player begins in Debug Forest - West at (5,7), with 10 health,
+  0 gold, Normal status, and Bare hands that deal 0-1 damage.
+- Movement: Arrow keys or WASD move one tile. Solid terrain and solid objects
+  block entry. Walking into an enemy reveals it the first time; later attempts
+  to enter its tile start combat without moving the player.
+- Room travel: Crossing a room edge follows its linked exit and enters at the
+  opposite edge. An unlinked exit displays a blocking message. Transitions
+  fade out and back in, with each phase lasting 400 milliseconds.
+- Object contact: Items display their description when approached. Touching a
+  robot may run its onPlayerTouch behavior. Enter interacts with an item or
+  robot on the player's tile: it picks up items or runs onPlayerAction.
+- Inventory: Picked-up items appear in the Inventory panel. Click an item to
+  use it. Its onPlayerUse handler takes priority; otherwise the object under
+  the player is targeted, then the first solid neighbor north, east, south,
+  or west. Unsupported uses display a message.
+- Item use restrictions: Items cannot be used while the player is dead, while
+  the UI is speaking, or while util.pause is active.
+- Combat: The player attacks first, rolling a random inclusive value from the
+  weapon's damage range. Zero damage is a miss. If the enemy survives, it
+  performs an attack with random damage from its configured range.
+- Damage: Tiles with a damage property hurt the player when stepped on if
+  non-solid, or bumped into if solid. The tile message is displayed, followed
+  by the damage amount. Health cannot fall below zero; status is refreshed.
+  Combat damage uses the same Player.receiveDamage method. The east-room spikes
+  are non-solid and deal 5 damage when stepped on.
+- Defeat and respawn: Lethal damage starts the death sequence. Combat displays
+  a slain message naming the enemy; the player then sees the death message,
+  waits five seconds, and respawns at the first room and coordinates entered.
+  Health is restored to maximum. The guardian-angel message follows, then a
+  random loss of up to half of current gold is deducted. The amount is rounded
+  down; fewer than 2 gold results in no loss.
+- Health and status: Healing is capped at maximum health. Health, gold, weapon,
+  and status are shown in the Status panel.
+- Output and controls: Ui.say displays text with a typewriter effect. Normal
+  messages use a 50 ms delay between characters; combat messages use 30 ms.
+  Movement input is blocked while text is being displayed, during a room
+  transition, or while util.pause is active. Escape focuses the map; arrow
+  keys do not scroll the output panel.
 
 Items
-- Orb: Displays its description and has no special use behavior.
-- Shovel: Used on the Buried Gold robot to dig it up and earn 5 gold.
+- Light Orb: Displays its description and has no special use behavior.
+- Shovel: Used on the Debug Buried Gold robot to dig up 5 gold.
 - Potion: Consumed on use to restore 10 health, up to maximum health.
-- Key: Unlocks the Lock robot and is consumed.
-- Wooden Sword: Equipping it sets weapon damage to 1-2; it stays in inventory.
+- Silver Key: Unlocks the Silver Lock and is consumed.
+- Wooden Sword: Equipping it changes weapon damage to 1-2. It stays in the
+  inventory.
 
 Enemies
 - Blue Slime: 2 health, attacks for 1-3 damage, and awards 3 gold when defeated.
-- Green Slime: 3 health, attacks for 2-4 damage, and drops a Key when defeated.
+- Green Slime: 3 health, attacks for 2-4 damage, and drops a Silver Key when
+  defeated.
 
 Robots
-- Welcome Sign: Solid; displays a message when touched.
-- Buried Gold: Non-solid; touch and Enter provide hints. A Shovel removes it and
-  awards 5 gold.
-- Lock: Solid; blocks movement and can be removed with a Key.
-- Warp: Non-solid in the east room; touching it displays a message, then returns
-  the player to the west room at (5,7).
+- Debug Welcome Sign: Solid; displays a message when touched.
+- Debug Buried Gold: Non-solid; touch and Enter provide hints. A Shovel removes
+  it and awards 5 gold.
+- Silver Lock: Solid; blocks movement and can be removed with a Silver Key.
+- Warp: Non-solid in the east room; touching it displays a message, pauses for
+  three seconds, then returns the player to the west room at (1,9).
+
+Rooms
+- Dark Void: Empty room with no connected exits.
+- White Void: Empty room with no connected exits.
+- Debug Forest - West: Starting room; connected east to the east forest.
+- Debug Forest - East: Contains animated shallow water, spikes, and the Warp;
+  connected west to the west forest.

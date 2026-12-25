@@ -19,7 +19,7 @@ class ItemFactory {
 }
 
 const ItemType = Object.freeze({
-    ORB: "orb",
+    LIGHT_ORB: "light_orb",
     SHOVEL: "shovel",
     POTION: "potion",
     SILVER_KEY: "silver_key",
@@ -27,12 +27,13 @@ const ItemType = Object.freeze({
 });
 
 const ItemTemplates = Object.freeze({
-    [ItemType.ORB]: Object.freeze({
-        name: "Orb",
+    [ItemType.LIGHT_ORB]: Object.freeze({
+        name: "Light Orb",
         tile: {
-            frame0: { gfx: "3874fafafa743800", fgc: "#fff" }
+            frame0: { gfx: "3874fafafa743800", fgc: "#ffffff" },
+            frame1: { gfx: "3874fafafa743800", fgc: "#d0d0d0" }
         },
-        description: "A glowing orb pulsates with a soft light."
+        description: "A glowing crystal orb pulsates with a soft light."
     }),
     [ItemType.SHOVEL]: Object.freeze({
         name: "Shovel",

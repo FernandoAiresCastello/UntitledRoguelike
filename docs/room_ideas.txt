@@ -1,0 +1,8 @@
+- Spider Lair: a labyrinth filled with spider enemies
+- Pillars: a room filled with solid pillars and enemies between them
+- Fool's Cache: a room filled with fake light orbs, where only one is a real light orb
+- Ox Bel Ha: a winding, branching underwater passage filled with algae, treasure and enemies. the player loses oxygen as he moves around
+- Drowned Abbey: underwater ruins of a religious building
+- a room with various undeciphered texts and carved glyphs
+- Brazen Bull: a fiery room that gets hotter with each step, and the screen overlay becomes a brighter red until it kills the player
+- Dark Labyrinth: a labyrinth that the walls only become visible when you bump into them

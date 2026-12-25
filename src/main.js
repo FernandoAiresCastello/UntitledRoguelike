@@ -9,6 +9,7 @@ const battle = new Battle();
 const game = new Game();
 
 function main() {
+	
 	player.setWeapon("Bare hands", [0, 1], false);
 
 	ui.updateInventory(player.inventory);
