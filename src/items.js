@@ -25,6 +25,7 @@ const ItemType = Object.freeze({
     SILVER_KEY: "silver_key",
     WOODEN_SWORD: "wooden_sword",
     IRON_SWORD: "iron_sword",
+    MAX_TONIC: "max_tonic",
 });
 
 const ItemTemplates = Object.freeze({
@@ -48,12 +49,26 @@ const ItemTemplates = Object.freeze({
         tile: {
             frame0: { gfx: "003c183c7a7e3c00", fgc: "#00ffbf" }
         },
-        description: "A potion that restores a little health.",
+        description: "A potion that restores 10 health.",
         onPlayerUse: function() {
             player.removeFromInventory(this);
             const restoredHealth = 10;
             player.restoreHealth(restoredHealth);
             ui.say(`The potion restores ${restoredHealth} health.`);
+        }
+    }),
+    [ItemType.MAX_TONIC]: Object.freeze({
+        name: "Max Tonic",
+        tile: {
+            frame0: { gfx: "003c183c7a7e3c00", fgc: "#ff00d4" }
+        },
+        description: "A tonic that increases your maximum health by 100 and also restores you to full health.",
+        onPlayerUse: function() {
+            player.removeFromInventory(this);
+            const maxHealthIncreased = 100;
+            player.increaseMaxHealth(maxHealthIncreased);
+            player.restoreAllHealth();
+            ui.say(`Your maximum health is increased by ${maxHealthIncreased}. Your health has been fully restored.`);
         }
     }),
     [ItemType.SILVER_KEY]: Object.freeze({

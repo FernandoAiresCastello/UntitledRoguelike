@@ -216,5 +216,47 @@ rooms.battleArena1 = {
 	]
 }
 
+rooms.battleArena2 = {
+	title: "Battle Arena 2",
+	description: "",
+	tile0: {
+		frame0: { gfx: "ff81bdbdbdbd81ff", fgc: "#212063", bgc: "#161246" }
+	},
+	tile2: {
+		frame0: { gfx: "ff81bdbdbdbd81ff", fgc: "#292875", bgc: "#140e49" }
+	},
+	tile1: {
+		solid: true,
+		frame0: { gfx: "ff81bdbdbdbd81ff", fgc: "#1c1eaa", bgc: "#37bbf8" }
+	},
+	layout: [
+		1,1,1,1,1,1,1,1,1,1,1,
+		1,0,0,0,0,0,0,0,0,0,1,
+		1,0,2,0,2,0,2,0,2,0,1,
+		1,0,0,0,0,0,0,0,0,0,1,
+		1,0,2,0,2,0,2,0,2,0,1,
+		1,0,0,0,0,0,0,0,0,0,1,
+		1,0,2,0,2,0,2,0,2,0,1,
+		1,0,0,0,0,0,0,0,0,0,1,
+		1,0,2,0,2,0,2,0,2,0,1,
+		1,0,0,0,0,0,0,0,0,0,1,
+		1,1,1,1,1,1,1,1,1,1,1
+	],
+	objects: [
+		EnemyFactory.createEnemyObject(EnemyType.GOBLIN, 2, 2),
+		EnemyFactory.createEnemyObject(EnemyType.BLACK_GOBLIN, 4, 2),
+		EnemyFactory.createEnemyObject(EnemyType.GOBLIN_GUARD, 6, 2),
+		EnemyFactory.createEnemyObject(EnemyType.GOBLIN, 8, 2),
+
+		ItemFactory.createItemObject(ItemType.POTION, 1, 1),
+		ItemFactory.createItemObject(ItemType.POTION, 9, 1),
+		ItemFactory.createItemObject(ItemType.MAX_TONIC, 1, 9),
+		ItemFactory.createItemObject(ItemType.MAX_TONIC, 9, 9),
+
+		ItemFactory.createItemObject(ItemType.WOODEN_SWORD, 3, 9),
+		ItemFactory.createItemObject(ItemType.IRON_SWORD, 7, 9),
+	]
+}
+
 rooms.debugForestWest.east = rooms.debugForestEast;
 rooms.debugForestEast.west = rooms.debugForestWest;

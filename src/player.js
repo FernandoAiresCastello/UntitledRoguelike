@@ -107,6 +107,16 @@ class Player {
         ui.updateStatus(this);
     }
 
+    restoreAllHealth() {
+        this.health = this.maxHealth;
+        ui.updateStatus(this);
+    }
+
+    increaseMaxHealth(amount) {
+        this.maxHealth += amount;
+        ui.updateStatus(this);
+    }
+
     async receiveDamage(amount) {
         if (this.health <= 0)
             return;
