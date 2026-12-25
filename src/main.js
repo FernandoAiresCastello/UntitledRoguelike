@@ -15,9 +15,8 @@ function main() {
 	ui.updateInventory(player.inventory);
 	ui.updateStatus(player);
 
-	//game.enterRoom(rooms.emptyVoid, 5, 5);
-	//game.enterRoom(rooms.whiteVoid, 5, 5);
-	game.enterRoom(rooms.debugForestWest, 5, 7);
+	game.enterRoom(rooms.battleArena1, 5, 9);
+	//game.revealAllEnemies(player.currentRoom);
 
 	requestAnimationFrame(game.drawFrame.bind(game));
 }

@@ -23,7 +23,8 @@ const ItemType = Object.freeze({
     SHOVEL: "shovel",
     POTION: "potion",
     SILVER_KEY: "silver_key",
-    WOODEN_SWORD: "wooden_sword"
+    WOODEN_SWORD: "wooden_sword",
+    IRON_SWORD: "iron_sword",
 });
 
 const ItemTemplates = Object.freeze({
@@ -70,6 +71,16 @@ const ItemTemplates = Object.freeze({
         description: "A light but sturdy, sharp sword made of oak wood.",
         onPlayerUse: function() {
             player.setWeapon(this.name, [1, 2]);
+        }
+    }),
+    [ItemType.IRON_SWORD]: Object.freeze({
+        name: "Iron Sword",
+        tile: {
+            frame0: { gfx: "03070e1cb8706090", fgc: "#c7c7c7" }
+        },
+        description: "A broad sword made of iron.",
+        onPlayerUse: function() {
+            player.setWeapon(this.name, [3, 5]);
         }
     })
 });

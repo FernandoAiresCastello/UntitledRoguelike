@@ -1,32 +1,13 @@
 const rooms = {};
 
-rooms.darkVoid = {
-	title: "Void",
-	description: "You are in a dark, empty void.",
+rooms.template = {
+	title: "",
+	description: "",
 	tile0: {
-		frame0: { gfx: "01010101010101ff", fgc: "#0c0c0c", bgc: "#000000" }
+		frame0: { gfx: "0000000000000000", fgc: "#ffffff", bgc: "#000000" }
 	},
-	layout: [
-		0,0,0,0,0,0,0,0,0,0,0,
-		0,0,0,0,0,0,0,0,0,0,0,
-		0,0,0,0,0,0,0,0,0,0,0,
-		0,0,0,0,0,0,0,0,0,0,0,
-		0,0,0,0,0,0,0,0,0,0,0,
-		0,0,0,0,0,0,0,0,0,0,0,
-		0,0,0,0,0,0,0,0,0,0,0,
-		0,0,0,0,0,0,0,0,0,0,0,
-		0,0,0,0,0,0,0,0,0,0,0,
-		0,0,0,0,0,0,0,0,0,0,0,
-		0,0,0,0,0,0,0,0,0,0,0
-	],
-	objects: [
-	]
-}
-
-rooms.whiteVoid = {
-	title: "White Void",
-	description: "You are in a white, empty void.",
-	tile0: {
+	tile1: {
+		solid: true,
 		frame0: { gfx: "ffffffffffffffff", fgc: "#ffffff", bgc: "#000000" }
 	},
 	layout: [
@@ -103,6 +84,135 @@ rooms.debugForestEast = {
 	objects: [
 		RobotFactory.createRobotObject(RobotType.DBG_WARP_1, 1, 1),
 		ItemFactory.createItemObject(ItemType.POTION, 2, 6)
+	]
+}
+
+rooms.darkVoid = {
+	title: "Void",
+	description: "You are in a dark, empty void.",
+	tile0: {
+		frame0: { gfx: "01010101010101ff", fgc: "#0c0c0c", bgc: "#000000" }
+	},
+	layout: [
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0
+	],
+	objects: [
+	]
+}
+
+rooms.whiteVoid = {
+	title: "White Void",
+	description: "You are in a white, empty void.",
+	tile0: {
+		frame0: { gfx: "ffffffffffffffff", fgc: "#ffffff", bgc: "#000000" }
+	},
+	layout: [
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0
+	],
+	objects: [
+	]
+}
+
+rooms.spiralLabyrinth = {
+	title: "Spiral Labyrinth",
+	tile0: {
+		frame0: { gfx: "ff80ff08ff80ff08", fgc: "#421414", bgc: "#300000" }
+	},
+	tile1: {
+		solid: true,
+		frame0: { gfx: "ff81bdb585fd00ff", fgc: "#b12c2c", bgc: "#ced11f" }
+	},
+	layout: [
+		1,1,1,1,1,1,1,1,1,1,1,
+		1,0,0,0,0,0,0,0,0,0,1,
+		1,0,1,1,1,1,1,1,1,0,1,
+		1,0,1,0,0,0,0,0,1,0,1,
+		1,0,1,0,1,1,1,0,1,0,1,
+		1,0,1,0,0,0,1,0,1,0,1,
+		1,0,1,1,1,1,1,0,1,0,1,
+		1,0,0,0,0,0,0,0,1,0,1,
+		1,1,1,1,1,1,1,1,1,0,1,
+		0,0,0,0,0,0,0,0,0,0,1,
+		1,1,1,1,1,1,1,1,1,1,1
+	],
+	objects: [
+	]
+}
+
+rooms.battleArena1 = {
+	title: "Battle Arena 1",
+	description: "",
+	tile0: {
+		frame0: { gfx: "ff81bdbdbdbd81ff", fgc: "#212063", bgc: "#161246" }
+	},
+	tile2: {
+		frame0: { gfx: "ff81bdbdbdbd81ff", fgc: "#292875", bgc: "#140e49" }
+	},
+	tile1: {
+		solid: true,
+		frame0: { gfx: "ff81bdbdbdbd81ff", fgc: "#1c1eaa", bgc: "#37bbf8" }
+	},
+	layout: [
+		1,1,1,1,1,1,1,1,1,1,1,
+		1,0,0,0,0,0,0,0,0,0,1,
+		1,0,2,0,2,0,2,0,2,0,1,
+		1,0,0,0,0,0,0,0,0,0,1,
+		1,0,2,0,2,0,2,0,2,0,1,
+		1,0,0,0,0,0,0,0,0,0,1,
+		1,0,2,0,2,0,2,0,2,0,1,
+		1,0,0,0,0,0,0,0,0,0,1,
+		1,0,2,0,2,0,2,0,2,0,1,
+		1,0,0,0,0,0,0,0,0,0,1,
+		1,1,1,1,1,1,1,1,1,1,1
+	],
+	objects: [
+		EnemyFactory.createEnemyObject(EnemyType.BLUE_SLIME, 2, 2),
+		EnemyFactory.createEnemyObject(EnemyType.GREEN_SLIME, 4, 2),
+		EnemyFactory.createEnemyObject(EnemyType.BLUE_SLIME, 6, 2),
+		EnemyFactory.createEnemyObject(EnemyType.GREEN_SLIME, 8, 2),
+
+		EnemyFactory.createEnemyObject(EnemyType.GREEN_SLIME, 2, 4),
+		EnemyFactory.createEnemyObject(EnemyType.BLUE_SLIME, 4, 4),
+		EnemyFactory.createEnemyObject(EnemyType.GREEN_SLIME, 6, 4),
+		EnemyFactory.createEnemyObject(EnemyType.BLUE_SLIME, 8, 4),
+
+		EnemyFactory.createEnemyObject(EnemyType.BLUE_SLIME, 2, 6),
+		EnemyFactory.createEnemyObject(EnemyType.GREEN_SLIME, 4, 6),
+		EnemyFactory.createEnemyObject(EnemyType.BLUE_SLIME, 6, 6),
+		EnemyFactory.createEnemyObject(EnemyType.GREEN_SLIME, 8, 6),
+
+		EnemyFactory.createEnemyObject(EnemyType.GREEN_SLIME, 2, 8),
+		EnemyFactory.createEnemyObject(EnemyType.BLUE_SLIME, 4, 8),
+		EnemyFactory.createEnemyObject(EnemyType.GREEN_SLIME, 6, 8),
+		EnemyFactory.createEnemyObject(EnemyType.BLUE_SLIME, 8, 8),
+
+		ItemFactory.createItemObject(ItemType.POTION, 1, 1),
+		ItemFactory.createItemObject(ItemType.POTION, 9, 1),
+		ItemFactory.createItemObject(ItemType.POTION, 1, 9),
+		ItemFactory.createItemObject(ItemType.POTION, 9, 9),
+
+		ItemFactory.createItemObject(ItemType.WOODEN_SWORD, 3, 9),
+		ItemFactory.createItemObject(ItemType.IRON_SWORD, 7, 9),
 	]
 }
 

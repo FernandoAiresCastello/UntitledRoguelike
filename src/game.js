@@ -14,10 +14,12 @@ class Game {
 		}
 
 		player.currentRoom = room;
+
 		ui.printAreaName(room.title);
 		ui.cls();
-		ui.println(room.description);
-		ui.println();
+
+		if (room.description)
+			ui.println(room.description + "\n");
 	}
 
 	transitionToRoom(room, x, y) {
@@ -94,5 +96,15 @@ class Game {
 		room.objects.push(item);
 		ui.say(`${enemy.name} dropped an item!`);
 		return true;
+	}
+
+	revealAllEnemies(room) {
+		if (!Array.isArray(room?.objects))
+			return;
+
+		for (const object of room.objects) {
+			if (object.type === ObjectType.ENEMY)
+				object.visible = true;
+		}
 	}
 }
