@@ -146,7 +146,7 @@ class Player {
         );
 
         const tile = this.getTileAt(nextX, nextY);
-        if (tile?.type === TileType.SOLID) {
+        if (tile?.solid === true) {
             this.applyTileDamage(tile);
             return;
         }

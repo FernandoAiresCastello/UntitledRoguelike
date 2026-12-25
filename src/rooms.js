@@ -4,7 +4,6 @@ rooms.darkVoid = {
 	title: "Void",
 	description: "You are in a dark, empty void.",
 	tile0: {
-		type: TileType.EMPTY,
 		frame0: { gfx: "01010101010101ff", fgc: "#0c0c0c", bgc: "#000000" }
 	},
 	layout: [
@@ -28,7 +27,6 @@ rooms.whiteVoid = {
 	title: "White Void",
 	description: "You are in a white, empty void.",
 	tile0: {
-		type: TileType.EMPTY,
 		frame0: { gfx: "ffffffffffffffff", fgc: "#ffffff", bgc: "#000000" }
 	},
 	layout: [
@@ -86,8 +84,7 @@ rooms.debugForestEast = {
 	tile1: commonTiles.forestTree,
 	tile2: commonTiles.shallowWater,
 	tile3: {
-		type: TileType.EMPTY,
-		frame0: { gfx: "4040a4a4ea0a0e00", fgc: "#606060", bgc: "#202020" },
+		frame0: { gfx: "10101038387c7c00", fgc: "#c9c9c9", bgc: "#061" },
 		damage: { msg: "The spikes pierce your body!", amount: 5 }
 	},
 	layout: [
