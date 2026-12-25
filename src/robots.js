@@ -68,6 +68,7 @@ const RobotTemplates = Object.freeze({
         destinationY: 7,
         onPlayerTouch: async function() {
             await ui.say("A shimmering portal transports you back to the west forest...");
+            await util.pause(3000);
             transitionToRoom(this.destinationRoom(), this.destinationX, this.destinationY);
         }
     }),

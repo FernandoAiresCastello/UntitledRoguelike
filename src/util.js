@@ -1,7 +1,17 @@
 class Util {
+	activePauses = 0;
+
+	get isPaused() {
+		return this.activePauses > 0;
+	}
 	
 	pause = async function(ms) {
-		return new Promise(resolve => setTimeout(resolve, ms));
+		this.activePauses++;
+		try {
+			await new Promise(resolve => setTimeout(resolve, ms));
+		} finally {
+			this.activePauses--;
+		}
 	}
 
 	randomRange = function(min, max) {

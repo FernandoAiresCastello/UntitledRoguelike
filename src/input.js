@@ -6,7 +6,7 @@ class Input {
             return;
         }
 
-        if (ui.isSaying || roomTransition)
+        if (ui.isSaying || roomTransition || util.isPaused)
             return;
 
         if (event.key === "ArrowUp" || event.key === "w") {

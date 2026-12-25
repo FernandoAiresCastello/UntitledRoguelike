@@ -93,7 +93,7 @@ class Player {
     }
 
     move = function(dx, dy) {
-        if (this.health <= 0)
+        if (this.health <= 0 || util.isPaused)
             return;
 
         const nextX = this.x + dx;
@@ -174,7 +174,7 @@ class Player {
     }
 
     useItem = function(item) {
-        if (this.health <= 0 || ui.isSaying)
+        if (this.health <= 0 || ui.isSaying || util.isPaused)
             return;
 
         if (typeof item?.onPlayerUse === "function") {
