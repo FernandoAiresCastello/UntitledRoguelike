@@ -170,7 +170,8 @@ class Player {
             if (object.type === ObjectType.ITEM) {
                 ui.say(object.description);
             } else if (object.type === ObjectType.ROBOT) {
-                object.onPlayerTouch();
+                if (typeof object.onPlayerTouch === "function")
+                    object.onPlayerTouch();
             } else if (object.type === ObjectType.ENEMY) {
                 battle.engageEnemy(object);
             }

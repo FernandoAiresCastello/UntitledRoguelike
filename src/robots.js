@@ -23,6 +23,7 @@ const RobotType = Object.freeze({
     DBG_BURIED_GOLD: "buried_gold",
     DBG_WARP_1: "warp",
     INFO_DUMP: "info_dump",
+    GOLD_COINS_5: "gold_coins_5",
     SILVER_LOCK: "lock"
 });
 
@@ -81,6 +82,20 @@ const RobotTemplates = Object.freeze({
             await ui.say(`The wise old man says:\n\n` +
                 `You have walked ${player.steps} steps.\n` + 
                 `You have been in this universe for ${hours} hours, ${minutes} minutes and ${seconds} seconds.`);
+        }
+    }),
+    [RobotType.GOLD_COINS_5]: Object.freeze({
+        tile: {
+            frame0: { gfx: "60f0f0660f0f0600", fgc: "#ffff40" }
+        },
+        onPlayerTouch: async function() {
+            ui.say("You see some gold coins.");
+        },
+        onPlayerAction: function() {
+            const goldAmount = 5;
+            player.earnGold(goldAmount);
+            game.removeObjectFromRoom(player.currentRoom, this);
+            ui.sayColor(`You've grabbed ${goldAmount} gold!`, ui.messageColors.yellow);
         }
     }),
     [RobotType.SILVER_LOCK]: Object.freeze({

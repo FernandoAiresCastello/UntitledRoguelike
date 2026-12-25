@@ -164,6 +164,44 @@ rooms.infoDumpHut = {
 	]
 }
 
+rooms.goldVault = {
+	title: "Gold Vault",
+	tile0: {
+		frame0: { gfx: "fefffefffefffeab", fgc: "#b32cac", bgc: "#ba1bcf" }
+	},
+	tile1: {
+		solid: true,
+		frame0: { gfx: "fffec0dcdcdcc080", fgc: "#fbff00", bgc: "#9c9e0d" }
+	},
+	layout: [
+		1,1,1,1,1,1,1,1,1,1,1,
+		1,0,0,0,0,0,0,0,0,0,1,
+		1,0,0,0,0,0,0,0,0,0,1,
+		1,0,0,0,0,0,0,0,0,0,1,
+		1,0,0,0,0,0,0,0,0,0,1,
+		1,0,0,0,0,0,0,0,0,0,1,
+		1,0,0,0,0,0,0,0,0,0,1,
+		1,0,0,0,0,0,0,0,0,0,1,
+		1,0,0,0,0,0,0,0,0,0,1,
+		1,0,0,0,0,0,0,0,0,0,1,
+		1,1,1,1,1,1,1,1,1,1,1
+	],
+	objects: [
+		RobotFactory.createRobotObject(RobotType.GOLD_COINS_5, 1, 1),
+		RobotFactory.createRobotObject(RobotType.GOLD_COINS_5, 2, 1),
+		RobotFactory.createRobotObject(RobotType.GOLD_COINS_5, 3, 1),
+		RobotFactory.createRobotObject(RobotType.GOLD_COINS_5, 1, 2),
+		RobotFactory.createRobotObject(RobotType.GOLD_COINS_5, 2, 2),
+		RobotFactory.createRobotObject(RobotType.GOLD_COINS_5, 1, 3),
+
+		RobotFactory.createRobotObject(RobotType.GOLD_COINS_5, 7, 1),
+		RobotFactory.createRobotObject(RobotType.GOLD_COINS_5, 8, 1),
+		RobotFactory.createRobotObject(RobotType.GOLD_COINS_5, 9, 1),
+		RobotFactory.createRobotObject(RobotType.GOLD_COINS_5, 9, 2),
+		RobotFactory.createRobotObject(RobotType.GOLD_COINS_5, 8, 2),
+	]
+}
+
 rooms.spiralLabyrinth = {
 	title: "Spiral Labyrinth",
 	tile0: {
