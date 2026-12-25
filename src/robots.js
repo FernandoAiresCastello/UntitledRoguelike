@@ -23,7 +23,8 @@ const RobotType = Object.freeze({
     DBG_BURIED_GOLD: "buried_gold",
     DBG_WARP_1: "warp",
     INFO_DUMP: "info_dump",
-    GOLD_COINS_5: "gold_coins_5",
+    GOLD_COINS: "gold_coins",
+    GOLD_VAULT_GUARD: "gold_vault_guard",
     SILVER_LOCK: "lock"
 });
 
@@ -84,15 +85,23 @@ const RobotTemplates = Object.freeze({
                 `You have been in this universe for ${hours} hours, ${minutes} minutes and ${seconds} seconds.`);
         }
     }),
-    [RobotType.GOLD_COINS_5]: Object.freeze({
+    [RobotType.GOLD_VAULT_GUARD]: Object.freeze({
+        solid: true,
+        tile: {
+            frame0: { gfx: "7effdbffffc3e77e", fgc: "#ffffff" },
+        },
+        onPlayerTouch: function() {
+            ui.say("This vault used to store many riches in gold and diamonds. It's been ransacked throughout the years " +
+                "and now only a few gold coins remain back there. You can have them, if they'll help you on your quest."
+            );
+        }
+    }),
+    [RobotType.GOLD_COINS]: Object.freeze({
         tile: {
             frame0: { gfx: "60f0f0660f0f0600", fgc: "#ffff40" }
         },
-        onPlayerTouch: async function() {
-            ui.say("You see some gold coins.");
-        },
         onPlayerAction: function() {
-            const goldAmount = 5;
+            const goldAmount = 10;
             player.earnGold(goldAmount);
             game.removeObjectFromRoom(player.currentRoom, this);
             ui.sayColor(`You've grabbed ${goldAmount} gold!`, ui.messageColors.yellow);

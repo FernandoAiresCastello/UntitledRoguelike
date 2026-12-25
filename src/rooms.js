@@ -184,21 +184,24 @@ rooms.goldVault = {
 		1,0,0,0,0,0,0,0,0,0,1,
 		1,0,0,0,0,0,0,0,0,0,1,
 		1,0,0,0,0,0,0,0,0,0,1,
-		1,1,1,1,1,1,1,1,1,1,1
+		1,1,1,1,1,0,1,1,1,1,1
 	],
 	objects: [
-		RobotFactory.createRobotObject(RobotType.GOLD_COINS_5, 1, 1),
-		RobotFactory.createRobotObject(RobotType.GOLD_COINS_5, 2, 1),
-		RobotFactory.createRobotObject(RobotType.GOLD_COINS_5, 3, 1),
-		RobotFactory.createRobotObject(RobotType.GOLD_COINS_5, 1, 2),
-		RobotFactory.createRobotObject(RobotType.GOLD_COINS_5, 2, 2),
-		RobotFactory.createRobotObject(RobotType.GOLD_COINS_5, 1, 3),
+		RobotFactory.createRobotObject(RobotType.GOLD_VAULT_GUARD, 5, 5),
 
-		RobotFactory.createRobotObject(RobotType.GOLD_COINS_5, 7, 1),
-		RobotFactory.createRobotObject(RobotType.GOLD_COINS_5, 8, 1),
-		RobotFactory.createRobotObject(RobotType.GOLD_COINS_5, 9, 1),
-		RobotFactory.createRobotObject(RobotType.GOLD_COINS_5, 9, 2),
-		RobotFactory.createRobotObject(RobotType.GOLD_COINS_5, 8, 2),
+		RobotFactory.createRobotObject(RobotType.GOLD_COINS, 1, 1),
+		RobotFactory.createRobotObject(RobotType.GOLD_COINS, 2, 1),
+		RobotFactory.createRobotObject(RobotType.GOLD_COINS, 3, 1),
+		RobotFactory.createRobotObject(RobotType.GOLD_COINS, 1, 2),
+		RobotFactory.createRobotObject(RobotType.GOLD_COINS, 2, 2),
+		RobotFactory.createRobotObject(RobotType.GOLD_COINS, 1, 3),
+		RobotFactory.createRobotObject(RobotType.GOLD_COINS, 5, 1),
+		RobotFactory.createRobotObject(RobotType.GOLD_COINS, 7, 1),
+		RobotFactory.createRobotObject(RobotType.GOLD_COINS, 8, 1),
+		RobotFactory.createRobotObject(RobotType.GOLD_COINS, 9, 1),
+		RobotFactory.createRobotObject(RobotType.GOLD_COINS, 9, 2),
+		RobotFactory.createRobotObject(RobotType.GOLD_COINS, 8, 2),
+		RobotFactory.createRobotObject(RobotType.GOLD_COINS, 6, 3),
 	]
 }
 
