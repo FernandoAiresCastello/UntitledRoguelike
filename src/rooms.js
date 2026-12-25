@@ -3,7 +3,10 @@ const rooms = {};
 rooms.emptyVoid = {
 	title: "Void",
 	description: "You are in an empty void.",
-	tile0: tiles.emptyVoid,
+	tile0: {
+		type: TileType.EMPTY,
+		frame0: { gfx: "01010101010101ff", fgc: "#0c0c0c", bgc: "#000000" }
+	},
 	layout: [
 		0,0,0,0,0,0,0,0,0,0,0,
 		0,0,0,0,0,0,0,0,0,0,0,

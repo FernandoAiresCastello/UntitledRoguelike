@@ -68,7 +68,7 @@ class Player {
     }
 
     takeItem = function(item) {
-        if (!removeObjectFromRoom(this.currentRoom, item)) {
+        if (!game.removeObjectFromRoom(this.currentRoom, item)) {
             ui.say("There is nothing here to take.");
             return;
         }
@@ -157,7 +157,7 @@ class Player {
         } else {
             destinationY = 0;
         }
-        transitionToRoom(nextRoom, destinationX, destinationY);
+        game.transitionToRoom(nextRoom, destinationX, destinationY);
     }
 
     getTileTypeAt = function(x, y) {

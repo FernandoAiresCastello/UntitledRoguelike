@@ -51,7 +51,7 @@ const RobotTemplates = Object.freeze({
                 const goldFound = 5;
                 player.earnGold(goldFound);
                 await ui.say(`You've unearthed ${goldFound} gold!`);
-                removeObjectFromRoom(player.currentRoom, this);
+                game.removeObjectFromRoom(player.currentRoom, this);
             }
         }
     }),
@@ -69,7 +69,7 @@ const RobotTemplates = Object.freeze({
         onPlayerTouch: async function() {
             await ui.say("A shimmering portal transports you back to the west forest...");
             await util.pause(3000);
-            transitionToRoom(this.destinationRoom(), this.destinationX, this.destinationY);
+            game.transitionToRoom(this.destinationRoom(), this.destinationX, this.destinationY);
         }
     }),
     [RobotType.LOCK]: Object.freeze({
@@ -82,7 +82,7 @@ const RobotTemplates = Object.freeze({
         },
         onPlayerUseItem: function(item) {
             if (item.itemType === ItemType.KEY) {
-                removeObjectFromRoom(player.currentRoom, this);
+                game.removeObjectFromRoom(player.currentRoom, this);
                 ui.say("You unlock the door.");
                 player.removeFromInventory(item);
             }

@@ -1,9 +1,5 @@
 const tiles = {
 	
-	emptyVoid: {
-		type: TileType.EMPTY,
-		frame0: { gfx: "01010101010101ff", fgc: "#0c0c0c", bgc: "#000000" }
-	},
 	forestFloor: {
 		type: TileType.EMPTY,
 		frame0: { gfx: "0008004000040000", fgc: "#380", bgc: "#061" }

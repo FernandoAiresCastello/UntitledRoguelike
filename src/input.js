@@ -1,12 +1,15 @@
 class Input {
 
     handleKeyDown = function(event) {
+        if (event.key.startsWith("Arrow"))
+            event.preventDefault();
+
         if (event.key === "Escape") {
             ui.focusDisplay();
             return;
         }
 
-        if (ui.isSaying || roomTransition || util.isPaused)
+        if (ui.isSaying || game.roomTransition || util.isPaused)
             return;
 
         if (event.key === "ArrowUp" || event.key === "w") {

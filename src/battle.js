@@ -18,7 +18,7 @@ class Battle {
         const dealtDamage = this.calculateDamageToEnemy();
         await ui.say(`You attack ${enemy.name} with ${player.weapon.name}!`, this.actionMessageDelay);
         if (dealtDamage > 0) {
-            await ui.say(`You deal ${dealtDamage} damage to ${enemy.name}.`, this.actionMessageDelay);
+            await ui.say(`You deal ${dealtDamage} damage.`, this.actionMessageDelay);
             enemy.health -= dealtDamage;
             if (enemy.health <= 0) {
                 await this.onEnemyDefeated(enemy);
@@ -31,7 +31,7 @@ class Battle {
     onEnemyDefeated = async function(enemy) {
         await ui.say(enemy.defeatMessage);
         await ui.say(`You have defeated ${enemy.name}!`);
-        if (!removeObjectFromRoom(player.currentRoom, enemy)) {
+        if (!game.removeObjectFromRoom(player.currentRoom, enemy)) {
             await ui.say(`${enemy.name} is no longer in this room.`);
             return;
         }
@@ -65,7 +65,7 @@ class Battle {
         await ui.say(`You have been slain by ${enemy.name}...`);
         await util.pause(5000);
 
-        const transitioned = await transitionToRoom(
+        const transitioned = await game.transitionToRoom(
             player.respawnPoint.room,
             player.respawnPoint.x,
             player.respawnPoint.y
