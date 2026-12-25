@@ -18,6 +18,10 @@ class Util {
 		return Math.floor(Math.random() * (max - min + 1)) + min;
 	}
 
+	randomChance(percentage) {
+		return Math.random() * 100 < percentage;
+	}
+
 	randomValueUpToPercentage(value, percentage) {
 		const max = Math.floor(value * percentage / 100);
 		return max >= 1 ? this.randomRange(1, max) : 0;

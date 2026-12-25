@@ -1,11 +1,17 @@
 class Battle {
 
     actionMessageDelay = 30;
+    enemyStrikesFirstRate = 20;
+    playerMissRate = 15;
+    enemyMissRate = 15;
 
     async engageEnemy(enemy) {
         if (enemy.visible !== true) {
             enemy.visible = true;
-            ui.say(enemy.encounterMessage);
+            await ui.say(enemy.encounterMessage);
+            if (util.randomChance(this.enemyStrikesFirstRate)) {
+                await this.doEnemyTurn(enemy);
+            }
         } else {
             await this.doPlayerTurn(enemy);
             if (enemy.health > 0) {
@@ -15,8 +21,13 @@ class Battle {
     }
 
     async doPlayerTurn(enemy) {
-        const dealtDamage = this.calculateDamageToEnemy();
         await ui.say(`You attack ${enemy.name} with ${player.weapon.name}!`, this.actionMessageDelay);
+        if (util.randomChance(this.playerMissRate)) {
+            await ui.say("You missed.", this.actionMessageDelay);
+            return;
+        }
+
+        const dealtDamage = this.calculateDamageToEnemy();
         if (dealtDamage > 0) {
             await ui.say(`You deal ${dealtDamage} damage.`, this.actionMessageDelay);
             enemy.health -= dealtDamage;
@@ -48,6 +59,11 @@ class Battle {
     async doEnemyTurn(enemy) {
         const attack = this.getRandomEnemyAttack(enemy);
         await ui.say(attack.description, this.actionMessageDelay);
+        if (util.randomChance(this.enemyMissRate)) {
+            await ui.say(`${enemy.name} missed.`, this.actionMessageDelay);
+            return;
+        }
+
         const receivedDamage = util.randomRange(attack.damage[0], attack.damage[1]);
         if (receivedDamage > 0) {
             await ui.say(`You receive ${receivedDamage} damage.`, this.actionMessageDelay);
