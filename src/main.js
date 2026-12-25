@@ -15,8 +15,9 @@ function main() {
 	ui.updateInventory(player.inventory);
 	ui.updateStatus(player);
 
-	//game.enterRoom(rooms.battleArena1, 5, 9);
-	game.enterRoom(rooms.darkVoid, 5, 5);
+	game.enterRoom(rooms.battleArena1, 5, 9);
+	//game.enterRoom(rooms.darkVoid, 5, 5);
+	//game.enterRoom(rooms.infoDumpHut, 5, 10);
 	//game.revealAllEnemies(player.currentRoom);
 
 	requestAnimationFrame(game.drawFrame.bind(game));

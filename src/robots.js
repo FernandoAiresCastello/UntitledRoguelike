@@ -22,6 +22,7 @@ const RobotType = Object.freeze({
     DBG_WELCOME_SIGN: "welcome_sign",
     DBG_BURIED_GOLD: "buried_gold",
     DBG_WARP_1: "warp",
+    INFO_DUMP: "info_dump",
     SILVER_LOCK: "lock"
 });
 
@@ -65,6 +66,21 @@ const RobotTemplates = Object.freeze({
             await ui.say("A shimmering portal transports you back to the west forest...");
             await util.pause(3000);
             game.transitionToRoom(rooms.debugForestWest, 1, 9);
+        }
+    }),
+    [RobotType.INFO_DUMP]: Object.freeze({
+        solid: true,
+        tile: {
+            frame0: { gfx: "7effdbffffc3e77e", fgc: "#ffffff" },
+        },
+        onPlayerTouch: async function() {
+            const hours = Math.floor(performance.now() / 3600000);
+            const minutes = Math.floor(performance.now() / 60000);
+            const seconds = Math.floor(performance.now() / 1000);
+
+            await ui.say(`The wise old man says:\n\n` +
+                `You have walked ${player.steps} steps.\n` + 
+                `You have been in this universe for ${hours} hours, ${minutes} minutes and ${seconds} seconds.`);
         }
     }),
     [RobotType.SILVER_LOCK]: Object.freeze({

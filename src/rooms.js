@@ -91,7 +91,7 @@ rooms.darkVoid = {
 	title: "Void",
 	description: "You are in a dark, empty void.",
 	tile0: {
-		frame0: { gfx: "01010101010101ff", fgc: "#0c0c0c", bgc: "#000000" }
+		frame0: { gfx: "01010101010101ff", fgc: "#000000", bgc: "#000000" }
 	},
 	layout: [
 		0,0,0,0,0,0,0,0,0,0,0,
@@ -131,6 +131,36 @@ rooms.whiteVoid = {
 		0,0,0,0,0,0,0,0,0,0,0
 	],
 	objects: [
+	]
+}
+
+rooms.infoDumpHut = {
+	title: "Wise Old Man's Hut",
+	tile0: {
+		frame0: { gfx: "0000000000000000", fgc: "#ffffff", bgc: "#da8609" }
+	},
+	tile1: {
+		solid: true,
+		frame0: { gfx: "ff81bdbdbdbd81ff", fgc: "#ff9900", bgc: "#a7811a" }
+	},
+	tile2: {
+		frame0: { gfx: "8844221188442211", fgc: "#a02a2a", bgc: "#7c2121" }
+	},
+	layout: [
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,1,1,1,1,1,1,1,0,0,
+		0,0,1,2,2,2,2,2,1,0,0,
+		0,0,1,2,2,2,2,2,1,0,0,
+		0,0,1,2,2,2,2,2,1,0,0,
+		0,0,1,2,2,2,2,2,1,0,0,
+		0,0,1,2,2,2,2,2,1,0,0,
+		0,0,1,1,1,2,1,1,1,0,0,
+		0,0,0,0,1,2,1,0,0,0,0,
+		0,0,0,0,1,2,1,0,0,0,0
+	],
+	objects: [
+		RobotFactory.createRobotObject(RobotType.INFO_DUMP, 5, 5)
 	]
 }
 
