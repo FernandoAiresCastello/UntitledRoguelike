@@ -238,4 +238,22 @@ class Player {
 
         ui.say(noEffectMessage);
     }
+
+    async die() {
+        // respawn
+        const transitioned = await game.transitionToRoom(this.respawnPoint.room, this.respawnPoint.x, this.respawnPoint.y);
+        if (!transitioned)
+            return;
+
+        // restore max health
+        this.health = this.maxHealth;
+        ui.updateStatus(this);
+        await ui.say("Your guardian angel brings you back from the dead in a familiar location.");
+
+        // lose gold
+        const goldLost = util.randomValueUpToPercentage(this.gold, 50);
+        this.loseGold(goldLost);
+        if (goldLost > 0)
+            await ui.say(`You've lost ${goldLost} gold.`);
+    }
 }

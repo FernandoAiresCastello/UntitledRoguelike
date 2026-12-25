@@ -1,8 +1,8 @@
 const rooms = {};
 
-rooms.emptyVoid = {
+rooms.darkVoid = {
 	title: "Void",
-	description: "You are in an empty void.",
+	description: "You are in a dark, empty void.",
 	tile0: {
 		type: TileType.EMPTY,
 		frame0: { gfx: "01010101010101ff", fgc: "#0c0c0c", bgc: "#000000" }
@@ -24,7 +24,7 @@ rooms.emptyVoid = {
 	]
 }
 
-rooms.debugWhiteVoid = {
+rooms.whiteVoid = {
 	title: "White Void",
 	description: "You are in a white, empty void.",
 	tile0: {

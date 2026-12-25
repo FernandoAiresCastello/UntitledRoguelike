@@ -64,24 +64,7 @@ class Battle {
     async onPlayerDefeated(enemy) {
         await ui.say(`You have been slain by ${enemy.name}...`);
         await util.pause(5000);
-
-        const transitioned = await game.transitionToRoom(
-            player.respawnPoint.room,
-            player.respawnPoint.x,
-            player.respawnPoint.y
-        );
-        if (!transitioned)
-            return;
-
-        player.health = player.maxHealth;
-        ui.updateStatus(player);
-        await ui.say("Your guardian angel brings you back from the dead in a familiar location.");
-        const goldLost = util.randomValueUpToPercentage(player.gold, 50);
-        player.loseGold(goldLost);
-
-        if (goldLost > 0) {
-            await ui.say(`You've lost ${goldLost} gold.`);
-        }
+        player.die();
     }
 
     calculateDamageToEnemy() {
