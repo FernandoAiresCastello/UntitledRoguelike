@@ -1,16 +1,19 @@
 const PlayerStatus = Object.freeze({
-    NORMAL: "normal"
+    NORMAL: "Normal"
 });
 
 class Player {
+
+    currentRoom = null;
     x = 0;
     y = 0;
-    currentRoom = null;
+
     respawnPoint = {
         room: null,
         x: 0,
         y: 0
     };
+    
     inventory = [];
     gold = 0;
     health = 10;

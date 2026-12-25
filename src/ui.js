@@ -5,6 +5,7 @@ class Ui {
 	statusHealth = null;
 	statusGold = null;
 	statusWeapon = null;
+	statusStatus = null;
 	isSaying = false;
 	
 	constructor() {
@@ -16,6 +17,7 @@ class Ui {
 		this.statusHealth = document.querySelector("#statusHealth");
 		this.statusGold = document.querySelector("#statusGold");
 		this.statusWeapon = document.querySelector("#statusWeapon");
+		this.statusStatus = document.querySelector("#statusStatus");
 
 		document.addEventListener("keydown", (event) => {
 			input.handleKeyDown(event);
@@ -43,7 +45,8 @@ class Ui {
 	updateStatus(player) {
 		this.statusHealth.textContent = `Health: ${player.health}/${player.maxHealth}`;
 		this.statusGold.textContent = `Gold: ${player.gold}`;
-		this.statusWeapon.textContent = player.weapon.name;
+		this.statusWeapon.textContent = `Weapon: ${player.weapon.name}`;
+		this.statusStatus.textContent = `Status: ${player.status}`;
 	}
 
 	cls() {
