@@ -16,24 +16,24 @@ class Display {
 		this.canvas.height = this.rows * this.tileH * this.pixelH;
 	}
 
-	cls = function(color) {
+	cls(color) {
 		this.ctx.fillStyle = color;
 		this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
 	}
 
-	fadeToBlack = function(opacity) {
+	fadeToBlack(opacity) {
 		this.ctx.fillStyle = `rgba(0, 0, 0, ${opacity})`;
 		this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
 	}
 
-	pset = function(x, y, color) {
+	pset(x, y, color) {
 		if (!color)
 			return;
 		this.ctx.fillStyle = color;
 		this.ctx.fillRect(x * this.pixelW, y * this.pixelH, this.pixelW, this.pixelH);
 	}
 	
-	drawTile = function(pixels, x, y, color1, color0) {
+	drawTile(pixels, x, y, color1, color0) {
 		pixels = util.hexToBin(pixels);
         x *= this.tileW;
         y *= this.tileH;
@@ -48,7 +48,7 @@ class Display {
         }
 	}
 	
-	fillTile = function(pixels, color1, color0) {
+	fillTile(pixels, color1, color0) {
 		for (let y = 0; y < this.rows; y++) {
 			for (let x = 0; x < this.cols; x++) {
 				this.drawTile(pixels, x, y, color0, color1);
@@ -56,7 +56,7 @@ class Display {
 		}
 	}
 
-	drawRoom = function(room, timestamp = performance.now()) {
+	drawRoom(room, timestamp = performance.now()) {
 		const frameIndex = Math.floor(timestamp / 500) % 2;
 
 		// draw layout
@@ -65,8 +65,7 @@ class Display {
 				let tileIndex = room.layout[y * this.cols + x];
 				let tileData = room["tile" + tileIndex];
 				const frame = frameIndex === 1 && tileData.frame1
-					? tileData.frame1
-					: tileData.frame0;
+					? tileData.frame1 : tileData.frame0;
 				this.drawTile(frame.gfx, x, y, frame.fgc, frame.bgc);
 			}
 		}
@@ -75,8 +74,7 @@ class Display {
 			for (let obj of room.objects) {
 				if (obj.visible !== false) {
 					const frame = frameIndex === 1 && obj.tile.frame1
-						? obj.tile.frame1
-						: obj.tile.frame0;
+						? obj.tile.frame1 : obj.tile.frame0;
 					this.drawTile(frame.gfx, obj.x, obj.y, frame.fgc, frame.bgc);
 				}
 			}

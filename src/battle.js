@@ -2,7 +2,7 @@ class Battle {
 
     actionMessageDelay = 30;
 
-    engageEnemy = async function(enemy) {
+    async engageEnemy(enemy) {
         if (enemy.visible !== true) {
             enemy.visible = true;
             ui.say(enemy.encounterMessage);
@@ -14,7 +14,7 @@ class Battle {
         }
     }
 
-    doPlayerTurn = async function(enemy) {
+    async doPlayerTurn(enemy) {
         const dealtDamage = this.calculateDamageToEnemy();
         await ui.say(`You attack ${enemy.name} with ${player.weapon.name}!`, this.actionMessageDelay);
         if (dealtDamage > 0) {
@@ -28,7 +28,7 @@ class Battle {
         }
     }
 
-    onEnemyDefeated = async function(enemy) {
+    async onEnemyDefeated(enemy) {
         await ui.say(enemy.defeatMessage);
         await ui.say(`You have defeated ${enemy.name}!`);
         if (!game.removeObjectFromRoom(player.currentRoom, enemy)) {
@@ -45,7 +45,7 @@ class Battle {
             await enemy.onDefeated();
     }
 
-    doEnemyTurn = async function(enemy) {
+    async doEnemyTurn(enemy) {
         const attack = this.getRandomEnemyAttack(enemy);
         await ui.say(attack.description, this.actionMessageDelay);
         const receivedDamage = util.randomRange(attack.damage[0], attack.damage[1]);
@@ -61,7 +61,7 @@ class Battle {
         }
     }
 
-    onPlayerDefeated = async function(enemy) {
+    async onPlayerDefeated(enemy) {
         await ui.say(`You have been slain by ${enemy.name}...`);
         await util.pause(5000);
 
@@ -84,13 +84,13 @@ class Battle {
         }
     }
 
-    calculateDamageToEnemy = function() {
+    calculateDamageToEnemy() {
         const min = player.weapon.damage[0];
         const max = player.weapon.damage[1];
         return util.randomRange(min, max);
     }
 
-    getRandomEnemyAttack = function(enemy) {
+    getRandomEnemyAttack(enemy) {
         if (!Array.isArray(enemy.attacks) || enemy.attacks.length === 0) {
             throw new Error(`${enemy.name} has no attacks configured.`);
         }

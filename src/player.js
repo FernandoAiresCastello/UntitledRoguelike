@@ -16,21 +16,21 @@ class Player {
         damage: [0, 0]
     }
 
-    draw = function() {
+    draw() {
         display.drawTile("3a3a3a12ff122844", this.x, this.y, "#ddd", null);
     }
 
-    moveTo = function(x, y) {
+    moveTo(x, y) {
         this.x = x;
         this.y = y;
     }
 
-    addToInventory = function(object) {
+    addToInventory(object) {
         this.inventory.push(object);
         ui.updateInventory(this.inventory);
     }
 
-    removeFromInventory = function(object) {
+    removeFromInventory(object) {
         const objectIndex = this.inventory.indexOf(object);
         if (objectIndex === -1)
             return false;
@@ -49,7 +49,7 @@ class Player {
         }
     }
 
-    doAction = function() {
+    doAction() {
         const object = this.currentRoom?.objects?.find(
             object => object.x === this.x && object.y === this.y
         );
@@ -67,7 +67,7 @@ class Player {
         }
     }
 
-    takeItem = function(item) {
+    takeItem(item) {
         if (!game.removeObjectFromRoom(this.currentRoom, item)) {
             ui.say("There is nothing here to take.");
             return;
@@ -77,22 +77,22 @@ class Player {
         ui.say(`You take the ${item.name}.`);
     }
 
-    earnGold = function(amount) {
+    earnGold(amount) {
         this.gold += amount;
         ui.updateStatus(this);
     }
 
-    loseGold = function(amount) {
+    loseGold(amount) {
         player.gold -= amount;
         ui.updateStatus(player);
     }
 
-    restoreHealth = function(amount) {
+    restoreHealth(amount) {
         this.health = Math.min(this.health + amount, this.maxHealth);
         ui.updateStatus(this);
     }
 
-    move = function(dx, dy) {
+    move(dx, dy) {
         if (this.health <= 0 || util.isPaused)
             return;
 
@@ -139,7 +139,7 @@ class Player {
         }
     }
 
-    handleRoomTransition = function(direction, nextX, nextY) {
+    handleRoomTransition(direction, nextX, nextY) {
         const nextRoom = this.currentRoom && this.currentRoom[direction];
         if (!nextRoom) {
             ui.say("An unseen force blocks your path...");
@@ -160,7 +160,7 @@ class Player {
         game.transitionToRoom(nextRoom, destinationX, destinationY);
     }
 
-    getTileTypeAt = function(x, y) {
+    getTileTypeAt(x, y) {
         if (!this.currentRoom)
             return null;
 
@@ -173,7 +173,7 @@ class Player {
         return tile ? tile.type : null;
     }
 
-    useItem = function(item) {
+    useItem(item) {
         if (this.health <= 0 || ui.isSaying || util.isPaused)
             return;
 

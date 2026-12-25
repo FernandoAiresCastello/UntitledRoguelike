@@ -22,15 +22,15 @@ class Ui {
 		});
 	}
 
-	focusDisplay = function() {
+	focusDisplay() {
 		document.querySelector("#map").focus();
 	}
 	
-	printAreaName = function(name) {
+	printAreaName(name) {
 		this.areaNameBox.textContent = name;
 	}
 
-	updateInventory = function(inventory) {
+	updateInventory(inventory) {
 		this.inventoryList.replaceChildren();
 		for (const object of inventory) {
 			const item = document.createElement("div");
@@ -40,29 +40,29 @@ class Ui {
 		}
 	}
 
-	updateStatus = function(player) {
+	updateStatus(player) {
 		this.statusHealth.textContent = `Health: ${player.health}/${player.maxHealth}`;
 		this.statusGold.textContent = `Gold: ${player.gold}`;
 		this.statusWeapon.textContent = player.weapon.name;
 	}
 
-	cls = function() {
+	cls() {
 		this.outputBox.textContent = "";
 	}
 	
-	print = function(text) {
+	print(text) {
 		this.outputBox.textContent += text;
 		this.outputBox.scrollTop = this.outputBox.scrollHeight;
 	}
 	
-	println = function(text) {
+	println(text) {
 		if (text)
 			this.print(text + "\n");
 		else
 			this.print("\n");
 	}
 
-	say = async function(text, delay = 50) {
+	async say(text, delay = 50) {
 		this.isSaying = true;
 		try {
 			const characters = Array.from("> " + text + "\n\n");
@@ -76,7 +76,7 @@ class Ui {
 		}
 	}
 
-	setColorTheme = function(textColor, backgroundColor, accentColor) {
+	setColorTheme(textColor, backgroundColor, accentColor) {
 		const gameUi = document.querySelector("#gameUi");
 		gameUi.style.setProperty("--ui-text-color", textColor);
 		gameUi.style.setProperty("--ui-background-color", backgroundColor);

@@ -1,6 +1,6 @@
 class Input {
 
-    handleKeyDown = function(event) {
+    handleKeyDown(event) {
         if (event.key.startsWith("Arrow"))
             event.preventDefault();
 

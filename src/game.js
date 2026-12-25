@@ -3,7 +3,7 @@ class Game {
 	roomTransition = null;
 	roomFadeDuration = 400;
 
-	enterRoom = function(room, x = null, y = null) {
+	enterRoom(room, x = null, y = null) {
 		if (x !== null && y !== null) {
 			player.moveTo(x, y);
 		}
@@ -20,7 +20,7 @@ class Game {
 		ui.println();
 	}
 
-	transitionToRoom = function(room, x, y) {
+	transitionToRoom(room, x, y) {
 		if (this.roomTransition)
 			return Promise.resolve(false);
 
@@ -37,7 +37,7 @@ class Game {
 		});
 	}
 
-	drawFrame = function(timestamp) {
+	drawFrame(timestamp) {
 		display.cls("#000000");
 		display.drawRoom(player.currentRoom, timestamp);
 		player.draw();
@@ -72,7 +72,7 @@ class Game {
 		requestAnimationFrame(this.drawFrame.bind(this));
 	}
 
-	removeObjectFromRoom = function(room, object) {
+	removeObjectFromRoom(room, object) {
 		const objects = room?.objects;
 		if (!Array.isArray(objects))
 			return false;
@@ -85,7 +85,7 @@ class Game {
 		return true;
 	}
 
-	enemyDropItem = function(enemy, itemType) {
+	enemyDropItem(enemy, itemType) {
 		const room = player.currentRoom;
 		if (!Array.isArray(room?.objects) || !enemy)
 			return false;
