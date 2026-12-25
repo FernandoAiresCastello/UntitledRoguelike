@@ -107,6 +107,17 @@ class Player {
         ui.updateStatus(this);
     }
 
+    async receiveDamage(amount) {
+        if (this.health <= 0)
+            return;
+
+        this.health = Math.max(0, this.health - amount);
+        ui.updateStatus(this);
+
+        if (this.health <= 0)
+            await this.die();
+    }
+
     move(dx, dy) {
         if (this.health <= 0 || util.isPaused)
             return;
@@ -134,7 +145,9 @@ class Player {
             object => object.x === nextX && object.y === nextY
         );
 
-        if (this.getTileTypeAt(nextX, nextY) === TileType.SOLID) {
+        const tile = this.getTileAt(nextX, nextY);
+        if (tile?.type === TileType.SOLID) {
+            this.applyTileDamage(tile);
             return;
         }
         
@@ -151,6 +164,7 @@ class Player {
         if ((!object || !object.solid) && object?.type !== ObjectType.ENEMY) {
             this.x = nextX;
             this.y = nextY;
+            this.applyTileDamage(tile);
         }
     }
 
@@ -175,7 +189,7 @@ class Player {
         game.transitionToRoom(nextRoom, destinationX, destinationY);
     }
 
-    getTileTypeAt(x, y) {
+    getTileAt(x, y) {
         if (!this.currentRoom)
             return null;
 
@@ -184,8 +198,20 @@ class Player {
             return null;
 
         const tileIndex = this.currentRoom.layout[y * display.cols + x];
-        const tile = this.currentRoom["tile" + tileIndex];
-        return tile ? tile.type : null;
+        return this.currentRoom["tile" + tileIndex] ?? null;
+    }
+
+    getTileTypeAt(x, y) {
+        return this.getTileAt(x, y)?.type ?? null;
+    }
+
+    async applyTileDamage(tile) {
+        if (!tile?.damage)
+            return;
+
+        await ui.say(tile.damage.msg);
+        await ui.say(`You receive ${tile.damage.amount} damage.`);
+        await this.receiveDamage(tile.damage.amount);
     }
 
     useItem(item) {
@@ -245,6 +271,9 @@ class Player {
     }
 
     async die() {
+        await ui.say("R.I.P. You have died...");
+        await util.pause(5000);
+
         // respawn
         const transitioned = await game.transitionToRoom(this.respawnPoint.room, this.respawnPoint.x, this.respawnPoint.y);
         if (!transitioned)

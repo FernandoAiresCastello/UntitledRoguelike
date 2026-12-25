@@ -51,9 +51,9 @@ rooms.whiteVoid = {
 rooms.debugForestWest = {
 	title: "Debug Forest - West",
 	description: "This forest is used for debugging purposes.",
-	tile0: tiles.forestFloor,
-	tile1: tiles.forestTree,
-	tile2: tiles.shallowWater,
+	tile0: commonTiles.forestFloor,
+	tile1: commonTiles.forestTree,
+	tile2: commonTiles.shallowWater,
 	layout: [
 		1,1,1,1,1,1,1,1,1,1,1,
 		1,0,0,0,0,0,0,0,0,0,1,
@@ -82,9 +82,14 @@ rooms.debugForestWest = {
 rooms.debugForestEast = {
 	title: "Debug Forest - East",
 	description: "This forest is used for debugging purposes.",
-	tile0: tiles.forestFloor,
-	tile1: tiles.forestTree,
-	tile2: tiles.shallowWater,
+	tile0: commonTiles.forestFloor,
+	tile1: commonTiles.forestTree,
+	tile2: commonTiles.shallowWater,
+	tile3: {
+		type: TileType.EMPTY,
+		frame0: { gfx: "4040a4a4ea0a0e00", fgc: "#606060", bgc: "#202020" },
+		damage: { msg: "The spikes pierce your body!", amount: 5 }
+	},
 	layout: [
 		1,1,1,1,1,1,1,1,1,1,1,
 		1,0,0,0,0,0,0,0,0,0,1,
@@ -93,15 +98,14 @@ rooms.debugForestEast = {
 		2,2,2,2,2,2,2,2,2,0,1,
 		1,0,0,0,2,2,2,2,0,0,1,
 		1,0,0,0,0,2,2,0,0,0,1,
-		0,0,0,0,0,0,0,0,0,0,1,
-		1,0,0,0,0,0,0,0,0,0,1,
+		0,0,0,0,0,0,0,3,3,0,1,
+		1,0,0,0,0,0,0,3,3,0,1,
 		1,0,0,0,0,0,0,0,0,0,1,
 		1,1,1,1,1,1,1,1,1,1,1
 	],
 	objects: [
 		RobotFactory.createRobotObject(RobotType.DBG_WARP_1, 1, 1),
-		ItemFactory.createItemObject(ItemType.POTION, 2, 6),
-		EnemyFactory.createEnemyObject(EnemyType.GREEN_SLIME, 4, 6),
+		ItemFactory.createItemObject(ItemType.POTION, 2, 6)
 	]
 }
 

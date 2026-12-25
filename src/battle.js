@@ -50,21 +50,13 @@ class Battle {
         await ui.say(attack.description, this.actionMessageDelay);
         const receivedDamage = util.randomRange(attack.damage[0], attack.damage[1]);
         if (receivedDamage > 0) {
-            player.health = Math.max(0, player.health - receivedDamage);
-            ui.updateStatus(player);
             await ui.say(`You receive ${receivedDamage} damage.`, this.actionMessageDelay);
-            if (player.health <= 0) {
-                await this.onPlayerDefeated(enemy);
-            }
+            if (player.health <= receivedDamage)
+                await ui.say(`You have been slain by ${enemy.name}!`);
+            await player.receiveDamage(receivedDamage);
         } else {
             await ui.say(`No damage received.`, this.actionMessageDelay);
         }
-    }
-
-    async onPlayerDefeated(enemy) {
-        await ui.say(`You have been slain by ${enemy.name}...`);
-        await util.pause(5000);
-        player.die();
     }
 
     calculateDamageToEnemy() {

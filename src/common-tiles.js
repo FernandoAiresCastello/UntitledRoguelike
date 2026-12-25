@@ -1,4 +1,4 @@
-const tiles = {
+const commonTiles = {
 	
 	forestFloor: {
 		type: TileType.EMPTY,
