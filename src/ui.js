@@ -7,6 +7,14 @@ class Ui {
 	statusWeapon = null;
 	statusStatus = null;
 	isSaying = false;
+
+	messageColors = {
+		white: "#e0e0e0",
+	    gray: "#808080",
+	    red: "#ff5050",
+	    yellow: "#ffff50",
+		green: "#50ff50",
+	};
 	
 	constructor() {
 		this.setColorTheme("#e0e0e0", "#100840", "#201060");
@@ -54,7 +62,7 @@ class Ui {
 	}
 	
 	print(text) {
-		this.outputBox.textContent += text;
+		this.outputBox.appendChild(document.createTextNode(text));
 		this.outputBox.scrollTop = this.outputBox.scrollHeight;
 	}
 	
@@ -71,6 +79,25 @@ class Ui {
 			const characters = Array.from("> " + text + "\n\n");
 			for (let i = 0; i < characters.length; i++) {
 				this.print(characters[i]);
+				if (i < characters.length - 1)
+					await util.pause(delay);
+			}
+		} finally {
+			this.isSaying = false;
+		}
+	}
+
+	async sayColor(text, color, delay = 50) {
+		this.isSaying = true;
+		try {
+			const message = document.createElement("span");
+			message.style.color = color;
+			this.outputBox.appendChild(message);
+
+			const characters = Array.from("> " + text + "\n\n");
+			for (let i = 0; i < characters.length; i++) {
+				message.appendChild(document.createTextNode(characters[i]));
+				this.outputBox.scrollTop = this.outputBox.scrollHeight;
 				if (i < characters.length - 1)
 					await util.pause(delay);
 			}

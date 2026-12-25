@@ -220,7 +220,7 @@ class Player {
             return;
 
         await ui.say(tile.damage.msg);
-        await ui.say(`You receive ${tile.damage.amount} damage.`);
+        await ui.sayColor(`You receive ${tile.damage.amount} damage.`, ui.messageColors.red);
         await this.receiveDamage(tile.damage.amount);
     }
 
@@ -281,7 +281,7 @@ class Player {
     }
 
     async die() {
-        await ui.say("R.I.P. You have died...");
+        await ui.sayColor("R.I.P. You have died...", ui.messageColors.red);
         await util.pause(5000);
 
         // respawn

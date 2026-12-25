@@ -34,7 +34,7 @@ rooms.debugForestWest = {
 	tile1: commonTiles.forestTree,
 	tile2: commonTiles.shallowWater,
 	layout: [
-		1,1,1,1,1,1,1,1,1,1,1,
+		1,1,1,1,1,0,1,1,1,1,1,
 		1,0,0,0,0,0,0,0,0,0,1,
 		1,0,0,0,0,0,0,0,0,0,1,
 		1,0,0,0,0,0,0,0,0,0,1,
@@ -178,12 +178,12 @@ rooms.battleArena1 = {
 		1,0,2,0,2,0,2,0,2,0,1,
 		1,0,0,0,0,0,0,0,0,0,1,
 		1,0,2,0,2,0,2,0,2,0,1,
-		1,0,0,0,0,0,0,0,0,0,1,
+		1,0,0,0,0,0,0,0,0,0,0,
 		1,0,2,0,2,0,2,0,2,0,1,
 		1,0,0,0,0,0,0,0,0,0,1,
 		1,0,2,0,2,0,2,0,2,0,1,
 		1,0,0,0,0,0,0,0,0,0,1,
-		1,1,1,1,1,1,1,1,1,1,1
+		1,1,1,1,1,0,1,1,1,1,1
 	],
 	objects: [
 		EnemyFactory.createEnemyObject(EnemyType.BLUE_SLIME, 2, 2),
@@ -235,7 +235,7 @@ rooms.battleArena2 = {
 		1,0,2,0,2,0,2,0,2,0,1,
 		1,0,0,0,0,0,0,0,0,0,1,
 		1,0,2,0,2,0,2,0,2,0,1,
-		1,0,0,0,0,0,0,0,0,0,1,
+		0,0,0,0,0,0,0,0,0,0,1,
 		1,0,2,0,2,0,2,0,2,0,1,
 		1,0,0,0,0,0,0,0,0,0,1,
 		1,0,2,0,2,0,2,0,2,0,1,
@@ -257,6 +257,14 @@ rooms.battleArena2 = {
 		ItemFactory.createItemObject(ItemType.IRON_SWORD, 7, 9),
 	]
 }
+
+// ----------------------------- Room connections: --------------------------------------
+
+rooms.battleArena1.east = rooms.battleArena2;
+rooms.battleArena2.west = rooms.battleArena1;
+
+rooms.battleArena1.south = rooms.debugForestWest;
+rooms.debugForestWest.north = rooms.battleArena1;
 
 rooms.debugForestWest.east = rooms.debugForestEast;
 rooms.debugForestEast.west = rooms.debugForestWest;

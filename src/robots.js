@@ -50,7 +50,7 @@ const RobotTemplates = Object.freeze({
                 await ui.say("You dig into the soft dirt...");
                 const goldFound = 5;
                 player.earnGold(goldFound);
-                await ui.say(`You've unearthed ${goldFound} gold!`);
+                await ui.sayColor(`You've unearthed ${goldFound} gold!`, ui.messageColors.yellow);
                 game.removeObjectFromRoom(player.currentRoom, this);
             }
         }

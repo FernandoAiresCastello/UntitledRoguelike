@@ -54,7 +54,7 @@ const ItemTemplates = Object.freeze({
             player.removeFromInventory(this);
             const restoredHealth = 10;
             player.restoreHealth(restoredHealth);
-            ui.say(`The potion restores ${restoredHealth} health.`);
+            ui.sayColor(`The potion restores ${restoredHealth} health.`, ui.messageColors.green);
         }
     }),
     [ItemType.MAX_TONIC]: Object.freeze({
@@ -68,7 +68,7 @@ const ItemTemplates = Object.freeze({
             const maxHealthIncreased = 100;
             player.increaseMaxHealth(maxHealthIncreased);
             player.restoreAllHealth();
-            ui.say(`Your maximum health is increased by ${maxHealthIncreased}. Your health has been fully restored.`);
+            ui.sayColor(`Your maximum health is increased by ${maxHealthIncreased}. Your health has been fully restored.`, ui.messageColors.green);
         }
     }),
     [ItemType.SILVER_KEY]: Object.freeze({

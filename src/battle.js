@@ -30,7 +30,7 @@ class Battle {
     async doPlayerTurn(enemy) {
         await ui.say(`You attack ${enemy.name} with ${player.weapon.name}!`, this.actionMessageDelay);
         if (util.randomChance(this.playerMissRate)) {
-            await ui.say("You missed.", this.actionMessageDelay);
+            await ui.sayColor("You missed.", ui.messageColors.gray, this.actionMessageDelay);
             return;
         }
 
@@ -42,7 +42,34 @@ class Battle {
                 await this.onEnemyDefeated(enemy);
             }
         } else {
-            await ui.say(`No damage dealt.`, this.actionMessageDelay);
+            await ui.sayColor(`No damage dealt.`, ui.messageColors.gray, this.actionMessageDelay);
+        }
+    }
+
+    async doEnemyTurn(enemy) {
+        const attack = this.getRandomEnemyAttack(enemy);
+
+        if (attack.description) {
+            await ui.say(attack.description, this.actionMessageDelay);
+        } else if (attack.name) {
+            await ui.say(`${enemy.name} attacks you with ${attack.name}!`, this.actionMessageDelay);
+        } else {
+            await ui.say(`${enemy.name} attacks you!`, this.actionMessageDelay);
+        }
+
+        if (util.randomChance(this.enemyMissRate)) {
+            await ui.sayColor(`${enemy.name} missed.`, ui.messageColors.gray, this.actionMessageDelay);
+            return;
+        }
+
+        const receivedDamage = util.randomRange(attack.damage[0], attack.damage[1]);
+        if (receivedDamage > 0) {
+            await ui.sayColor(`You receive ${receivedDamage} damage.`, ui.messageColors.red, this.actionMessageDelay);
+            if (player.health <= receivedDamage)
+                await ui.sayColor(`You have been slain by ${enemy.name}!`, ui.messageColors.red);
+            await player.receiveDamage(receivedDamage);
+        } else {
+            await ui.sayColor(`No damage received.`, ui.messageColors.gray, this.actionMessageDelay);
         }
     }
 
@@ -60,38 +87,11 @@ class Battle {
 
         if (enemy.gold) {
             player.earnGold(enemy.gold);
-            await ui.say(`You've earned ${enemy.gold} gold!`);
+            await ui.sayColor(`You've earned ${enemy.gold} gold!`, ui.messageColors.yellow);
         }
 
         if (typeof enemy.onDefeated === "function")
             await enemy.onDefeated();
-    }
-
-    async doEnemyTurn(enemy) {
-        const attack = this.getRandomEnemyAttack(enemy);
-
-        if (attack.description) {
-            await ui.say(attack.description, this.actionMessageDelay);
-        } else if (attack.name) {
-            await ui.say(`${enemy.name} attacks you with ${attack.name}!`, this.actionMessageDelay);
-        } else {
-            await ui.say(`${enemy.name} attacks you!`, this.actionMessageDelay);
-        }
-
-        if (util.randomChance(this.enemyMissRate)) {
-            await ui.say(`${enemy.name} missed.`, this.actionMessageDelay);
-            return;
-        }
-
-        const receivedDamage = util.randomRange(attack.damage[0], attack.damage[1]);
-        if (receivedDamage > 0) {
-            await ui.say(`You receive ${receivedDamage} damage.`, this.actionMessageDelay);
-            if (player.health <= receivedDamage)
-                await ui.say(`You have been slain by ${enemy.name}!`);
-            await player.receiveDamage(receivedDamage);
-        } else {
-            await ui.say(`No damage received.`, this.actionMessageDelay);
-        }
     }
 
     calculateDamageToEnemy() {
