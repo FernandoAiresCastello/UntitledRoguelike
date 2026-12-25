@@ -14,7 +14,7 @@ const tiles = {
 	},
 	shallowWater: {
 		type: TileType.EMPTY,
-		frame0: { gfx: "0020020000100000", fgc: "#06d", bgc: "#04c" },
-		frame1: { gfx: "0400004000000200", fgc: "#06d", bgc: "#04c" }
+		frame0: { gfx: "c0380601c0380601", fgc: "#06d", bgc: "#04c" },
+		frame1: { gfx: "0601c0380601c038", fgc: "#06d", bgc: "#04c" }
 	}
 };
