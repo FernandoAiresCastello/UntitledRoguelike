@@ -27,6 +27,22 @@ class Display {
 		this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
 	}
 
+	drawIrisMask(visibleProgress) {
+		const progress = Math.max(0, Math.min(visibleProgress, 1));
+		const visibleWidth = Math.round(this.canvas.width * progress);
+		const visibleHeight = Math.round(this.canvas.height * progress);
+		const x = Math.floor((this.canvas.width - visibleWidth) / 2);
+		const y = Math.floor((this.canvas.height - visibleHeight) / 2);
+		const right = x + visibleWidth;
+		const bottom = y + visibleHeight;
+
+		this.ctx.fillStyle = "#000000";
+		this.ctx.fillRect(0, 0, this.canvas.width, y);
+		this.ctx.fillRect(0, bottom, this.canvas.width, this.canvas.height - bottom);
+		this.ctx.fillRect(0, y, x, visibleHeight);
+		this.ctx.fillRect(right, y, this.canvas.width - right, visibleHeight);
+	}
+
 	pset(x, y, color) {
 		if (!color)
 			return;

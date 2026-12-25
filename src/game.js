@@ -49,18 +49,19 @@ class Game {
 				(timestamp - this.roomTransition.startTime) / this.roomFadeDuration,
 				1
 			);
-			let opacity;
+			let visibleProgress;
 
 			if (this.roomTransition.phase === "out") {
-				opacity = progress;
+				visibleProgress = 1 - progress;
 				if (progress >= 1) {
 					this.enterRoom(this.roomTransition.room);
 					player.moveTo(this.roomTransition.x, this.roomTransition.y);
 					this.roomTransition.phase = "in";
 					this.roomTransition.startTime = timestamp;
+					visibleProgress = 0;
 				}
 			} else {
-				opacity = 1 - progress;
+				visibleProgress = progress;
 				if (progress >= 1) {
 					const resolveTransition = this.roomTransition.resolve;
 					this.roomTransition = null;
@@ -68,7 +69,7 @@ class Game {
 				}
 			}
 
-			display.fadeToBlack(opacity);
+			display.drawIrisMask(visibleProgress);
 		}
 
 		requestAnimationFrame(this.drawFrame.bind(this));
