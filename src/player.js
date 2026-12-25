@@ -1,3 +1,7 @@
+const PlayerStatus = Object.freeze({
+    NORMAL: "normal"
+});
+
 class Player {
     x = 0;
     y = 0;
@@ -15,9 +19,15 @@ class Player {
         name: "Nothing",
         damage: [0, 0]
     }
+    status = PlayerStatus.NORMAL;
+    color = "#ffffb0";
 
     draw() {
-        display.drawTile("3a3a3a12ff122844", this.x, this.y, "#ddd", null);
+        if (this.status === PlayerStatus.NORMAL && this.health > 0) {
+            display.drawTile("3c7edbffdbe77e3c", this.x, this.y, this.color, null);
+        } else {
+            display.drawTile("3c7edbffe7db7e3c", this.x, this.y, this.color, null);
+        }
     }
 
     moveTo(x, y) {
@@ -205,12 +215,7 @@ class Player {
         }
 
         // This order sets the priority: north, east, south, then west.
-        const adjacentOffsets = [
-            [0, -1],
-            [1, 0],
-            [0, 1],
-            [-1, 0]
-        ];
+        const adjacentOffsets = [[0, -1], [1, 0], [0, 1], [-1, 0]];
 
         for (const [dx, dy] of adjacentOffsets) {
             // Only solid objects can be targeted from an adjacent tile.

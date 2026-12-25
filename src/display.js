@@ -1,7 +1,7 @@
 class Display {
 	ctx = null;
 	canvas = null;
-	pixelW = 5;
+	pixelW = 6;
 	pixelH = 4;
 	tileW = 8;
 	tileH = 8;

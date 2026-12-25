@@ -15,6 +15,7 @@ function main() {
 	ui.updateStatus(player);
 
 	//game.enterRoom(rooms.emptyVoid, 5, 5);
+	//game.enterRoom(rooms.debugWhiteVoid, 5, 5);
 	game.enterRoom(rooms.debugForestWest, 5, 7);
 
 	requestAnimationFrame(game.drawFrame.bind(game));

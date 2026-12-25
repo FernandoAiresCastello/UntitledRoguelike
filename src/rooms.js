@@ -24,6 +24,30 @@ rooms.emptyVoid = {
 	]
 }
 
+rooms.debugWhiteVoid = {
+	title: "White Void",
+	description: "You are in a white, empty void.",
+	tile0: {
+		type: TileType.EMPTY,
+		frame0: { gfx: "ffffffffffffffff", fgc: "#ffffff", bgc: "#000000" }
+	},
+	layout: [
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0
+	],
+	objects: [
+	]
+}
+
 rooms.debugForestWest = {
 	title: "Debug Forest - West",
 	description: "This forest is used for debugging purposes.",
