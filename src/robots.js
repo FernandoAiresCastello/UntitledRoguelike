@@ -91,9 +91,8 @@ const RobotTemplates = Object.freeze({
             frame0: { gfx: "7effdbffffc3e77e", fgc: "#ffffff" },
         },
         onPlayerTouch: function() {
-            ui.say("This vault used to store many riches in gold and diamonds. It's been ransacked throughout the years " +
-                "and now only a few gold coins remain back there. You can have them, if they'll help you on your quest."
-            );
+            ui.say("I've been ransacked! My vault was once full of riches in gold and diamonds! " +
+                "Now there's only a few coins in the back... Oh well, you can have them. I'm an old man I have no need for treasures.");
         }
     }),
     [RobotType.GOLD_COINS]: Object.freeze({

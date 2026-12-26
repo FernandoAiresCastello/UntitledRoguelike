@@ -73,7 +73,7 @@ class Ui {
 			this.print("\n");
 	}
 
-	async say(text, delay = 50) {
+	async say(text, delay = 40) {
 		this.isSaying = true;
 		try {
 			const characters = Array.from("> " + text + "\n\n");
@@ -87,7 +87,7 @@ class Ui {
 		}
 	}
 
-	async sayColor(text, color, delay = 50) {
+	async sayColor(text, color, delay = 40) {
 		this.isSaying = true;
 		try {
 			const message = document.createElement("span");
