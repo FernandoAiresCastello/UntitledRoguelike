@@ -1,4 +1,58 @@
 const rooms = {};
+
+//-----------------------------------------------------------------------------
+rooms.debugHub = {
+	name: "Debug Hub",
+	description: "This place is a hub filled with portals that take you into various debug rooms.",
+	exits: {},
+	tiles: [
+		{ frame0: { gfx: "01010101010101ff", fgc: "#101010", bgc: "#000000" } }
+	],
+	layout: [
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0
+	],
+	objects: [
+		new Robot(RobotType.WARP, 1, 1, { destRoom: "Debug Forest - West", destX: 5, destY: 9, instant: true }),
+		new Robot(RobotType.WARP, 3, 1, { destRoom: "Debug Forest - East", destX: 5, destY: 9, instant: true }),
+		new Robot(RobotType.WARP, 5, 1, { destRoom: "Void", destX: 5, destY: 5, instant: true }),
+		new Robot(RobotType.WARP, 7, 1, { destRoom: "White Void", destX: 5, destY: 5, instant: true }),
+		new Robot(RobotType.WARP, 9, 1, { destRoom: "Wise Old Man's Hut", destX: 5, destY: 10, instant: true }),
+
+		new Robot(RobotType.WARP, 1, 3, { destRoom: "Gold Vault", destX: 5, destY: 10, instant: true }),
+		new Robot(RobotType.WARP, 3, 3, { destRoom: "Battle Arena 1", destX: 5, destY: 9, instant: true }),
+		new Robot(RobotType.WARP, 5, 3, { destRoom: "Battle Arena 2", destX: 5, destY: 9, instant: true }),
+		new Robot(RobotType.WARP, 7, 3, { destRoom: "", destX: 5, destY: 9, instant: true }),
+		new Robot(RobotType.WARP, 9, 3, { destRoom: "", destX: 5, destY: 9, instant: true }),
+
+		new Robot(RobotType.WARP, 1, 5, { destRoom: "", destX: 5, destY: 9, instant: true }),
+		new Robot(RobotType.WARP, 3, 5, { destRoom: "", destX: 5, destY: 9, instant: true }),
+		new Robot(RobotType.WARP, 5, 5, { destRoom: "", destX: 5, destY: 9, instant: true }),
+		new Robot(RobotType.WARP, 7, 5, { destRoom: "", destX: 5, destY: 9, instant: true }),
+		new Robot(RobotType.WARP, 9, 5, { destRoom: "", destX: 5, destY: 9, instant: true }),
+
+		new Robot(RobotType.WARP, 1, 7, { destRoom: "", destX: 5, destY: 9, instant: true }),
+		new Robot(RobotType.WARP, 3, 7, { destRoom: "", destX: 5, destY: 9, instant: true }),
+		new Robot(RobotType.WARP, 5, 7, { destRoom: "", destX: 5, destY: 9, instant: true }),
+		new Robot(RobotType.WARP, 7, 7, { destRoom: "", destX: 5, destY: 9, instant: true }),
+		new Robot(RobotType.WARP, 9, 7, { destRoom: "", destX: 5, destY: 9, instant: true }),
+
+		new Robot(RobotType.WARP, 1, 9, { destRoom: "", destX: 5, destY: 9, instant: true }),
+		new Robot(RobotType.WARP, 3, 9, { destRoom: "", destX: 5, destY: 9, instant: true }),
+		new Robot(RobotType.WARP, 5, 9, { destRoom: "", destX: 5, destY: 9, instant: true }),
+		new Robot(RobotType.WARP, 7, 9, { destRoom: "", destX: 5, destY: 9, instant: true }),
+		new Robot(RobotType.WARP, 9, 9, { destRoom: "", destX: 5, destY: 9, instant: true }),
+	]
+}
 //-----------------------------------------------------------------------------
 rooms.debugForestWest = {
 	name: "Debug Forest - West",

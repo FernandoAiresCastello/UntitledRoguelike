@@ -68,8 +68,10 @@ const RobotTemplates = Object.freeze({
         frame1: { gfx: "ff81bda5a5bd81ff", fgc: "#00ffff", bgc: "#ff00ff" }
     },
     onPlayerTouch: async function() {
-        await ui.say("A shimmering portal transports you somewhere else...");
-        await util.pause(3000);
+        if (!this.instant) {
+            await ui.say("A shimmering portal transports you somewhere else...");
+            await util.pause(3000);
+        }
         game.transitionToRoom(this.destRoom, this.destX, this.destY);
     }
 }),
