@@ -27,6 +27,7 @@ class Game {
 		}
 
 		player.currentRoom = room;
+		room.visited = true;
 
 		ui.printAreaName(room.name);
 		ui.cls();

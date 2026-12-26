@@ -22,7 +22,7 @@ class Robot {
         );
     }
 }
-
+//-----------------------------------------------------------------------------
 const RobotType = Object.freeze({
     TEXT: "text",
     INFO_DUMP: "info_dump",
@@ -85,10 +85,14 @@ const RobotTemplates = Object.freeze({
         const hours = Math.floor(performance.now() / 3600000);
         const minutes = Math.floor(performance.now() / 60000);
         const seconds = Math.floor(performance.now() / 1000);
+        const roomCount = Object.keys(rooms).length;
+        const visitedRoomCount = Object.values(rooms).filter(room => room.visited).length;
 
         await ui.say(`The wise old man says:\n\n` +
             `You have walked ${player.steps} steps.\n` + 
-            `You have been in this universe for ${hours} hours, ${minutes} minutes and ${seconds} seconds.`);
+            `You have been in this universe for ${hours} hours, ${minutes} minutes and ${seconds} seconds.\n` +
+            `You have visited ${visitedRoomCount} out of ${roomCount} locations.`
+        );
     }
 }),
 //-----------------------------------------------------------------------------

@@ -17,7 +17,7 @@ class Item {
         );
     }
 }
-
+//-----------------------------------------------------------------------------
 const ItemType = Object.freeze({
     LIGHT_ORB: "light_orb",
     SHOVEL: "shovel",

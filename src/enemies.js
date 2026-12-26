@@ -18,7 +18,7 @@ class Enemy {
         );
     }
 }
-
+//-----------------------------------------------------------------------------
 const EnemyType = Object.freeze({
     BLUE_SLIME: "blue_slime",
     GREEN_SLIME: "green_slime",
@@ -28,7 +28,7 @@ const EnemyType = Object.freeze({
 });
 
 const EnemyTemplates = Object.freeze({
-    
+
 //-----------------------------------------------------------------------------
 [EnemyType.BLUE_SLIME]: Object.freeze({
     name: "Blue Slime",

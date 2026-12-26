@@ -15,8 +15,7 @@ function main() {
 	ui.updateInventory(player.inventory);
 	ui.updateStatus(player);
 
-	game.enterRoom("Debug Hub", 5, 10);
-	
+	game.enterRoom("Debug Hub", 0, 0);
 	//game.revealAllEnemies(player.currentRoom);
 
 	requestAnimationFrame(game.drawFrame.bind(game));
