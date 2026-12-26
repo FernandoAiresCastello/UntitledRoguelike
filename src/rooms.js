@@ -1,8 +1,12 @@
 const rooms = {};
 
 rooms.debugForestWest = {
-	title: "Debug Forest - West",
+	name: "Debug Forest - West",
 	description: "This forest is used for debugging purposes.",
+	exits: {
+		north: "Battle Arena 1",
+		east: "Debug Forest - East"
+	},
 	tiles: [
 		commonTiles.forestFloor,
 		commonTiles.forestTree,
@@ -24,18 +28,26 @@ rooms.debugForestWest = {
 	objects: [
 		new Item(ItemType.LIGHT_ORB, 6, 2),
 		new Item(ItemType.SHOVEL, 8, 2),
-		new Item(ItemType.WOODEN_SWORD, 4, 2),
 		new Enemy(EnemyType.BLUE_SLIME, 7, 6),
 		new Enemy(EnemyType.GREEN_SLIME, 9, 6),
-		new Robot(RobotType.DBG_WELCOME_SIGN, 4, 6),
-		new Robot(RobotType.DBG_BURIED_GOLD, 2, 2),
+		new Robot(RobotType.BURIED_GOLD, 2, 2, { amount: 5 }),
+		new Robot(RobotType.BURIED_GOLD, 3, 2, { amount: 10 }),
 		new Robot(RobotType.SILVER_LOCK, 10, 4),
+		new Robot(RobotType.WARP, 1, 1, { destRoom: "Debug Forest - East", destX: 1, destY: 1 }),
+		new Robot(RobotType.TEXT, 4, 6, {
+			solid: true,
+			tile: { frame0: { gfx: "18ff81ffff181818", fgc: "#a35616" } },
+			text: 'The sign says: "Welcome to the Debug Forest! In this forest we do lots of debugging activities."'
+		})
 	]
 }
 
 rooms.debugForestEast = {
-	title: "Debug Forest - East",
+	name: "Debug Forest - East",
 	description: "This forest is used for debugging purposes.",
+	exits: {
+		west: "Debug Forest - West"
+	},
 	tiles: [
 		commonTiles.forestFloor,
 		commonTiles.forestTree,
@@ -59,14 +71,15 @@ rooms.debugForestEast = {
 		1,1,1,1,1,1,1,1,1,1,1
 	],
 	objects: [
-		new Robot(RobotType.DBG_WARP_1, 1, 1),
+		new Robot(RobotType.WARP, 1, 1, { destRoom: "Debug Forest - West", destX: 1, destY: 1 }),
 		new Item(ItemType.POTION, 2, 6)
 	]
 }
 
 rooms.darkVoid = {
-	title: "Void",
+	name: "Void",
 	description: "You are in a dark, empty void.",
+	exits: {},
 	tiles: [
 		{ frame0: { gfx: "01010101010101ff", fgc: "#000000", bgc: "#000000" } }
 	],
@@ -89,8 +102,9 @@ rooms.darkVoid = {
 }
 
 rooms.whiteVoid = {
-	title: "White Void",
+	name: "White Void",
 	description: "You are in a white, empty void.",
+	exits: {},
 	tiles: [
 		{ frame0: { gfx: "ffffffffffffffff", fgc: "#ffffff", bgc: "#000000" } }
 	],
@@ -112,7 +126,8 @@ rooms.whiteVoid = {
 }
 
 rooms.wiseOldManHut = {
-	title: "Wise Old Man's Hut",
+	name: "Wise Old Man's Hut",
+	exits: {},
 	tiles: [
 		{ frame0: { gfx: "0000000000000000", fgc: "#ffffff", bgc: "#da8609" } },
 		{
@@ -140,7 +155,8 @@ rooms.wiseOldManHut = {
 }
 
 rooms.goldVault = {
-	title: "Gold Vault",
+	name: "Gold Vault",
+	exits: {},
 	tiles: [
 		{ frame0: { gfx: "fefffefffefffeab", fgc: "#b32cac", bgc: "#ba1bcf" } },
 		{
@@ -162,27 +178,34 @@ rooms.goldVault = {
 		1,1,1,1,1,0,1,1,1,1,1
 	],
 	objects: [
-		new Robot(RobotType.GOLD_VAULT_GUARD, 5, 5),
-
-		new Robot(RobotType.GOLD_COINS, 1, 1),
-		new Robot(RobotType.GOLD_COINS, 2, 1),
-		new Robot(RobotType.GOLD_COINS, 3, 1),
-		new Robot(RobotType.GOLD_COINS, 1, 2),
-		new Robot(RobotType.GOLD_COINS, 2, 2),
-		new Robot(RobotType.GOLD_COINS, 1, 3),
-		new Robot(RobotType.GOLD_COINS, 5, 1),
-		new Robot(RobotType.GOLD_COINS, 7, 1),
-		new Robot(RobotType.GOLD_COINS, 8, 1),
-		new Robot(RobotType.GOLD_COINS, 9, 1),
-		new Robot(RobotType.GOLD_COINS, 9, 2),
-		new Robot(RobotType.GOLD_COINS, 8, 2),
-		new Robot(RobotType.GOLD_COINS, 6, 3),
+		new Robot(RobotType.TEXT, 5, 5, {
+			solid: true,
+			tile: { frame0: { gfx: "7effdbffffc3e77e", fgc: "#ffffff" } },
+			text: "I've been ransacked! My vault was once full of riches in gold and diamonds! Now there's only a few coins in the back... Oh well, you can have them. I'm an old man I have no need for treasures."
+		}),
+		new Robot(RobotType.GOLD_COINS, 1, 1, { amount: 5 }),
+		new Robot(RobotType.GOLD_COINS, 2, 1, { amount: 10 }),
+		new Robot(RobotType.GOLD_COINS, 3, 1, { amount: 5 }),
+		new Robot(RobotType.GOLD_COINS, 1, 2, { amount: 10 }),
+		new Robot(RobotType.GOLD_COINS, 2, 2, { amount: 2 }),
+		new Robot(RobotType.GOLD_COINS, 1, 3, { amount: 5 }),
+		new Robot(RobotType.GOLD_COINS, 5, 1, { amount: 10 }),
+		new Robot(RobotType.GOLD_COINS, 7, 1, { amount: 2 }),
+		new Robot(RobotType.GOLD_COINS, 8, 1, { amount: 5 }),
+		new Robot(RobotType.GOLD_COINS, 9, 1, { amount: 10 }),
+		new Robot(RobotType.GOLD_COINS, 9, 2, { amount: 2 }),
+		new Robot(RobotType.GOLD_COINS, 8, 2, { amount: 2 }),
+		new Robot(RobotType.GOLD_COINS, 6, 3, { amount: 2 }),
 	]
 }
 
 rooms.battleArena1 = {
-	title: "Battle Arena 1",
+	name: "Battle Arena 1",
 	description: "",
+	exits: {
+		east: "Battle Arena 2",
+		south: "Debug Forest - West"
+	},
 	tiles: [
 		{ frame0: { gfx: "ff81bdbdbdbd81ff", fgc: "#212063", bgc: "#161246" } },
 		{
@@ -236,8 +259,11 @@ rooms.battleArena1 = {
 }
 
 rooms.battleArena2 = {
-	title: "Battle Arena 2",
+	name: "Battle Arena 2",
 	description: "",
+	exits: {
+		west: "Battle Arena 1"
+	},
 	tiles: [
 		{ frame0: { gfx: "ff81bdbdbdbd81ff", fgc: "#212063", bgc: "#161246" } },
 		{
@@ -274,14 +300,3 @@ rooms.battleArena2 = {
 		new Item(ItemType.IRON_SWORD, 7, 9),
 	]
 }
-
-// ----------------------------- Room connections: --------------------------------------
-
-rooms.battleArena1.east = rooms.battleArena2;
-rooms.battleArena2.west = rooms.battleArena1;
-
-rooms.battleArena1.south = rooms.debugForestWest;
-rooms.debugForestWest.north = rooms.battleArena1;
-
-rooms.debugForestWest.east = rooms.debugForestEast;
-rooms.debugForestEast.west = rooms.debugForestWest;

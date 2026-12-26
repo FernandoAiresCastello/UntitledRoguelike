@@ -15,7 +15,9 @@ function main() {
 	ui.updateInventory(player.inventory);
 	ui.updateStatus(player);
 
-	game.enterRoom(rooms.debugForestWest, 5, 9);
+	//game.enterRoom("Gold Vault", 5, 9);
+	game.enterRoom("Debug Forest - West", 5, 9);
+	
 	//game.revealAllEnemies(player.currentRoom);
 
 	requestAnimationFrame(game.drawFrame.bind(game));

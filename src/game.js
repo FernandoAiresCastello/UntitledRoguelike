@@ -3,7 +3,20 @@ class Game {
 	roomTransition = null;
 	roomFadeDuration = 400;
 
-	enterRoom(room, x = null, y = null) {
+	getRoomByName(roomName) {
+		if (typeof roomName !== "string")
+			throw new Error("A room name is required.");
+
+		const room = Object.values(rooms).find(candidate => candidate.name === roomName);
+		if (!room)
+			throw new Error(`Cannot find room "${roomName}".`);
+
+		return room;
+	}
+
+	enterRoom(roomName, x = null, y = null) {
+		const room = this.getRoomByName(roomName);
+
 		if (x !== null && y !== null) {
 			player.moveTo(x, y);
 		}
@@ -15,7 +28,7 @@ class Game {
 
 		player.currentRoom = room;
 
-		ui.printAreaName(room.title);
+		ui.printAreaName(room.name);
 		ui.cls();
 
 		if (room.description)
@@ -23,13 +36,16 @@ class Game {
 	}
 
 	transitionToRoom(room, x, y) {
+		const roomName = typeof room === "string" ? room : room?.name;
+		this.getRoomByName(roomName);
+
 		if (this.roomTransition)
 			return Promise.resolve(false);
 
 		const gameInstance = this;
 		return new Promise(function(resolve) {
 			gameInstance.roomTransition = {
-				room: room,
+				roomName: roomName,
 				x: x,
 				y: y,
 				phase: "out",
@@ -54,7 +70,7 @@ class Game {
 			if (this.roomTransition.phase === "out") {
 				visibleProgress = 1 - progress;
 				if (progress >= 1) {
-					this.enterRoom(this.roomTransition.room);
+					this.enterRoom(this.roomTransition.roomName);
 					player.moveTo(this.roomTransition.x, this.roomTransition.y);
 					this.roomTransition.phase = "in";
 					this.roomTransition.startTime = timestamp;

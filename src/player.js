@@ -186,7 +186,7 @@ class Player {
     }
 
     handleRoomTransition(direction, nextX, nextY) {
-        const nextRoom = this.currentRoom && this.currentRoom[direction];
+        const nextRoom = this.currentRoom?.exits?.[direction];
         if (!nextRoom) {
             ui.say("An unseen force blocks your path...");
             return;

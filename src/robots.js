@@ -4,41 +4,41 @@ class Robot {
         if (!template)
             throw new Error(`Unknown robot type: ${robotType}`);
 
+        const tile = options.tile ?? template.tile;
+        if (!tile?.frame0)
+            throw new Error(`Robot type ${robotType} requires a tile with frame0.`);
+
         Object.assign(this,
             template,
+            options,
             {
                 tile: {
-                    frame0: { ...template.tile.frame0 },
-                    ...(template.tile.frame1 ? { frame1: { ...template.tile.frame1 } } : {})
+                    ...tile,
+                    frame0: { ...tile.frame0 },
+                    ...(tile.frame1 ? { frame1: { ...tile.frame1 } } : {})
                 }
             },
-            options,
             { type: ObjectType.ROBOT, robotType, x, y }
         );
     }
 }
 
 const RobotType = Object.freeze({
-    DBG_WELCOME_SIGN: "welcome_sign",
-    DBG_BURIED_GOLD: "buried_gold",
-    DBG_WARP_1: "warp",
+    TEXT: "text",
     INFO_DUMP: "info_dump",
+    WARP: "warp",
+    BURIED_GOLD: "buried_gold",
     GOLD_COINS: "gold_coins",
-    GOLD_VAULT_GUARD: "gold_vault_guard",
-    SILVER_LOCK: "lock"
+    SILVER_LOCK: "silver_lock"
 });
 
 const RobotTemplates = Object.freeze({
-    [RobotType.DBG_WELCOME_SIGN]: Object.freeze({
-        solid: true,
-        tile: {
-            frame0: { gfx: "18ff81ffff181818", fgc: "#a35616" }
-        },
+    [RobotType.TEXT]: Object.freeze({
         onPlayerTouch: function() {
-            ui.say("The sign says: \"Welcome to the Debug Forest! In this forest we do lots of debugging activities.\"");
+            ui.say(this.text);
         }
     }),
-    [RobotType.DBG_BURIED_GOLD]: Object.freeze({
+    [RobotType.BURIED_GOLD]: Object.freeze({
         tile: {
             frame0: { gfx: "0008004000040000", fgc: "#a35616" }
         },
@@ -51,23 +51,22 @@ const RobotTemplates = Object.freeze({
         onPlayerUseItem: async function(item) {
             if (item.itemType === ItemType.SHOVEL) {
                 await ui.say("You dig into the soft dirt...");
-                const goldFound = 5;
-                player.earnGold(goldFound);
-                await ui.sayColor(`You've unearthed ${goldFound} gold!`, ui.messageColors.yellow);
+                player.earnGold(this.amount);
+                await ui.sayColor(`You've unearthed ${this.amount} gold!`, ui.messageColors.yellow);
                 game.removeObjectFromRoom(player.currentRoom, this);
             }
         }
     }),
-    [RobotType.DBG_WARP_1]: Object.freeze({
+    [RobotType.WARP]: Object.freeze({
         solid: false,
         tile: {
             frame0: { gfx: "ff81bda5a5bd81ff", fgc: "#ff00ff", bgc: "#00ffff" },
             frame1: { gfx: "ff81bda5a5bd81ff", fgc: "#00ffff", bgc: "#ff00ff" }
         },
         onPlayerTouch: async function() {
-            await ui.say("A shimmering portal transports you back to the west forest...");
+            await ui.say("A shimmering portal transports you somewhere else...");
             await util.pause(3000);
-            game.transitionToRoom(rooms.debugForestWest, 1, 9);
+            game.transitionToRoom(this.destRoom, this.destX, this.destY);
         }
     }),
     [RobotType.INFO_DUMP]: Object.freeze({
@@ -85,25 +84,14 @@ const RobotTemplates = Object.freeze({
                 `You have been in this universe for ${hours} hours, ${minutes} minutes and ${seconds} seconds.`);
         }
     }),
-    [RobotType.GOLD_VAULT_GUARD]: Object.freeze({
-        solid: true,
-        tile: {
-            frame0: { gfx: "7effdbffffc3e77e", fgc: "#ffffff" },
-        },
-        onPlayerTouch: function() {
-            ui.say("I've been ransacked! My vault was once full of riches in gold and diamonds! " +
-                "Now there's only a few coins in the back... Oh well, you can have them. I'm an old man I have no need for treasures.");
-        }
-    }),
     [RobotType.GOLD_COINS]: Object.freeze({
         tile: {
             frame0: { gfx: "60f0f0660f0f0600", fgc: "#ffff40" }
         },
         onPlayerAction: function() {
-            const goldAmount = 10;
-            player.earnGold(goldAmount);
+            player.earnGold(this.amount);
             game.removeObjectFromRoom(player.currentRoom, this);
-            ui.sayColor(`You've grabbed ${goldAmount} gold!`, ui.messageColors.yellow);
+            ui.sayColor(`You've grabbed ${this.amount} gold!`, ui.messageColors.yellow);
         }
     }),
     [RobotType.SILVER_LOCK]: Object.freeze({
