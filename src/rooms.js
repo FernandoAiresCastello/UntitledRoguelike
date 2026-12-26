@@ -22,14 +22,14 @@ rooms.debugForestWest = {
 		1,1,1,1,1,1,1,1,1,1,1
 	],
 	objects: [
-		ItemFactory.createItemObject(ItemType.LIGHT_ORB, 6, 2),
-		ItemFactory.createItemObject(ItemType.SHOVEL, 8, 2),
-		ItemFactory.createItemObject(ItemType.WOODEN_SWORD, 4, 2),
-		EnemyFactory.createEnemyObject(EnemyType.BLUE_SLIME, 7, 6),
-		EnemyFactory.createEnemyObject(EnemyType.GREEN_SLIME, 9, 6),
-		RobotFactory.createRobotObject(RobotType.DBG_WELCOME_SIGN, 4, 6),
-		RobotFactory.createRobotObject(RobotType.DBG_BURIED_GOLD, 2, 2),
-		RobotFactory.createRobotObject(RobotType.SILVER_LOCK, 10, 4),
+		new Item(ItemType.LIGHT_ORB, 6, 2),
+		new Item(ItemType.SHOVEL, 8, 2),
+		new Item(ItemType.WOODEN_SWORD, 4, 2),
+		new Enemy(EnemyType.BLUE_SLIME, 7, 6),
+		new Enemy(EnemyType.GREEN_SLIME, 9, 6),
+		new Robot(RobotType.DBG_WELCOME_SIGN, 4, 6),
+		new Robot(RobotType.DBG_BURIED_GOLD, 2, 2),
+		new Robot(RobotType.SILVER_LOCK, 10, 4),
 	]
 }
 
@@ -59,8 +59,8 @@ rooms.debugForestEast = {
 		1,1,1,1,1,1,1,1,1,1,1
 	],
 	objects: [
-		RobotFactory.createRobotObject(RobotType.DBG_WARP_1, 1, 1),
-		ItemFactory.createItemObject(ItemType.POTION, 2, 6)
+		new Robot(RobotType.DBG_WARP_1, 1, 1),
+		new Item(ItemType.POTION, 2, 6)
 	]
 }
 
@@ -135,7 +135,7 @@ rooms.wiseOldManHut = {
 		0,0,0,0,1,2,1,0,0,0,0
 	],
 	objects: [
-		RobotFactory.createRobotObject(RobotType.INFO_DUMP, 5, 5)
+		new Robot(RobotType.INFO_DUMP, 5, 5)
 	]
 }
 
@@ -162,21 +162,21 @@ rooms.goldVault = {
 		1,1,1,1,1,0,1,1,1,1,1
 	],
 	objects: [
-		RobotFactory.createRobotObject(RobotType.GOLD_VAULT_GUARD, 5, 5),
+		new Robot(RobotType.GOLD_VAULT_GUARD, 5, 5),
 
-		RobotFactory.createRobotObject(RobotType.GOLD_COINS, 1, 1),
-		RobotFactory.createRobotObject(RobotType.GOLD_COINS, 2, 1),
-		RobotFactory.createRobotObject(RobotType.GOLD_COINS, 3, 1),
-		RobotFactory.createRobotObject(RobotType.GOLD_COINS, 1, 2),
-		RobotFactory.createRobotObject(RobotType.GOLD_COINS, 2, 2),
-		RobotFactory.createRobotObject(RobotType.GOLD_COINS, 1, 3),
-		RobotFactory.createRobotObject(RobotType.GOLD_COINS, 5, 1),
-		RobotFactory.createRobotObject(RobotType.GOLD_COINS, 7, 1),
-		RobotFactory.createRobotObject(RobotType.GOLD_COINS, 8, 1),
-		RobotFactory.createRobotObject(RobotType.GOLD_COINS, 9, 1),
-		RobotFactory.createRobotObject(RobotType.GOLD_COINS, 9, 2),
-		RobotFactory.createRobotObject(RobotType.GOLD_COINS, 8, 2),
-		RobotFactory.createRobotObject(RobotType.GOLD_COINS, 6, 3),
+		new Robot(RobotType.GOLD_COINS, 1, 1),
+		new Robot(RobotType.GOLD_COINS, 2, 1),
+		new Robot(RobotType.GOLD_COINS, 3, 1),
+		new Robot(RobotType.GOLD_COINS, 1, 2),
+		new Robot(RobotType.GOLD_COINS, 2, 2),
+		new Robot(RobotType.GOLD_COINS, 1, 3),
+		new Robot(RobotType.GOLD_COINS, 5, 1),
+		new Robot(RobotType.GOLD_COINS, 7, 1),
+		new Robot(RobotType.GOLD_COINS, 8, 1),
+		new Robot(RobotType.GOLD_COINS, 9, 1),
+		new Robot(RobotType.GOLD_COINS, 9, 2),
+		new Robot(RobotType.GOLD_COINS, 8, 2),
+		new Robot(RobotType.GOLD_COINS, 6, 3),
 	]
 }
 
@@ -205,33 +205,33 @@ rooms.battleArena1 = {
 		1,1,1,1,1,0,1,1,1,1,1
 	],
 	objects: [
-		EnemyFactory.createEnemyObject(EnemyType.BLUE_SLIME, 2, 2),
-		EnemyFactory.createEnemyObject(EnemyType.GREEN_SLIME, 4, 2),
-		EnemyFactory.createEnemyObject(EnemyType.BLUE_SLIME, 6, 2),
-		EnemyFactory.createEnemyObject(EnemyType.GREEN_SLIME, 8, 2),
+		new Enemy(EnemyType.BLUE_SLIME, 2, 2),
+		new Enemy(EnemyType.GREEN_SLIME, 4, 2),
+		new Enemy(EnemyType.BLUE_SLIME, 6, 2),
+		new Enemy(EnemyType.GREEN_SLIME, 8, 2),
 
-		EnemyFactory.createEnemyObject(EnemyType.GREEN_SLIME, 2, 4),
-		EnemyFactory.createEnemyObject(EnemyType.BLUE_SLIME, 4, 4),
-		EnemyFactory.createEnemyObject(EnemyType.GREEN_SLIME, 6, 4),
-		EnemyFactory.createEnemyObject(EnemyType.BLUE_SLIME, 8, 4),
+		new Enemy(EnemyType.GREEN_SLIME, 2, 4),
+		new Enemy(EnemyType.BLUE_SLIME, 4, 4),
+		new Enemy(EnemyType.GREEN_SLIME, 6, 4),
+		new Enemy(EnemyType.BLUE_SLIME, 8, 4),
 
-		EnemyFactory.createEnemyObject(EnemyType.BLUE_SLIME, 2, 6),
-		EnemyFactory.createEnemyObject(EnemyType.GREEN_SLIME, 4, 6),
-		EnemyFactory.createEnemyObject(EnemyType.BLUE_SLIME, 6, 6),
-		EnemyFactory.createEnemyObject(EnemyType.GREEN_SLIME, 8, 6),
+		new Enemy(EnemyType.BLUE_SLIME, 2, 6),
+		new Enemy(EnemyType.GREEN_SLIME, 4, 6),
+		new Enemy(EnemyType.BLUE_SLIME, 6, 6),
+		new Enemy(EnemyType.GREEN_SLIME, 8, 6),
 
-		EnemyFactory.createEnemyObject(EnemyType.GREEN_SLIME, 2, 8),
-		EnemyFactory.createEnemyObject(EnemyType.BLUE_SLIME, 4, 8),
-		EnemyFactory.createEnemyObject(EnemyType.GREEN_SLIME, 6, 8),
-		EnemyFactory.createEnemyObject(EnemyType.BLUE_SLIME, 8, 8),
+		new Enemy(EnemyType.GREEN_SLIME, 2, 8),
+		new Enemy(EnemyType.BLUE_SLIME, 4, 8),
+		new Enemy(EnemyType.GREEN_SLIME, 6, 8),
+		new Enemy(EnemyType.BLUE_SLIME, 8, 8),
 
-		ItemFactory.createItemObject(ItemType.POTION, 1, 1),
-		ItemFactory.createItemObject(ItemType.POTION, 9, 1),
-		ItemFactory.createItemObject(ItemType.POTION, 1, 9),
-		ItemFactory.createItemObject(ItemType.POTION, 9, 9),
+		new Item(ItemType.POTION, 1, 1),
+		new Item(ItemType.POTION, 9, 1),
+		new Item(ItemType.POTION, 1, 9),
+		new Item(ItemType.POTION, 9, 9),
 
-		ItemFactory.createItemObject(ItemType.WOODEN_SWORD, 3, 9),
-		ItemFactory.createItemObject(ItemType.IRON_SWORD, 7, 9),
+		new Item(ItemType.WOODEN_SWORD, 3, 9),
+		new Item(ItemType.IRON_SWORD, 7, 9),
 	]
 }
 
@@ -260,18 +260,18 @@ rooms.battleArena2 = {
 		1,1,1,1,1,1,1,1,1,1,1
 	],
 	objects: [
-		EnemyFactory.createEnemyObject(EnemyType.GOBLIN, 2, 2),
-		EnemyFactory.createEnemyObject(EnemyType.BLACK_GOBLIN, 4, 2),
-		EnemyFactory.createEnemyObject(EnemyType.GOBLIN_GUARD, 6, 2),
-		EnemyFactory.createEnemyObject(EnemyType.GOBLIN, 8, 2),
+		new Enemy(EnemyType.GOBLIN, 2, 2),
+		new Enemy(EnemyType.BLACK_GOBLIN, 4, 2),
+		new Enemy(EnemyType.GOBLIN_GUARD, 6, 2),
+		new Enemy(EnemyType.GOBLIN, 8, 2),
 
-		ItemFactory.createItemObject(ItemType.POTION, 1, 1),
-		ItemFactory.createItemObject(ItemType.POTION, 9, 1),
-		ItemFactory.createItemObject(ItemType.MAX_TONIC, 1, 9),
-		ItemFactory.createItemObject(ItemType.MAX_TONIC, 9, 9),
+		new Item(ItemType.POTION, 1, 1),
+		new Item(ItemType.POTION, 9, 1),
+		new Item(ItemType.MAX_TONIC, 1, 9),
+		new Item(ItemType.MAX_TONIC, 9, 9),
 
-		ItemFactory.createItemObject(ItemType.WOODEN_SWORD, 3, 9),
-		ItemFactory.createItemObject(ItemType.IRON_SWORD, 7, 9),
+		new Item(ItemType.WOODEN_SWORD, 3, 9),
+		new Item(ItemType.IRON_SWORD, 7, 9),
 	]
 }
 

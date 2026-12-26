@@ -93,7 +93,7 @@ class Game {
 		if (!Array.isArray(room?.objects) || !enemy)
 			return false;
 
-		const item = ItemFactory.createItemObject(itemType, enemy.x, enemy.y);
+		const item = new Item(itemType, enemy.x, enemy.y);
 		room.objects.push(item);
 		ui.sayColor(`${enemy.name} dropped an item!`, ui.messageColors.yellow);
 		return true;

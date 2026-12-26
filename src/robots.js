@@ -1,20 +1,20 @@
-class RobotFactory {
-    static createRobotObject(robotType, x, y) {
+class Robot {
+    constructor(robotType, x, y, options = {}) {
         const template = RobotTemplates[robotType];
         if (!template)
             throw new Error(`Unknown robot type: ${robotType}`);
 
-        return {
-            ...template,
-            tile: {
-                frame0: { ...template.tile.frame0 },
-                ...(template.tile.frame1 ? { frame1: { ...template.tile.frame1 } } : {})
+        Object.assign(this,
+            template,
+            {
+                tile: {
+                    frame0: { ...template.tile.frame0 },
+                    ...(template.tile.frame1 ? { frame1: { ...template.tile.frame1 } } : {})
+                }
             },
-            type: ObjectType.ROBOT,
-            robotType,
-            x,
-            y
-        };
+            options,
+            { type: ObjectType.ROBOT, robotType, x, y }
+        );
     }
 }
 

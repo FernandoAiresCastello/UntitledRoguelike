@@ -1,21 +1,21 @@
-class EnemyFactory {
-    static createEnemyObject(enemyType, x, y, visible = false) {
+class Enemy {
+    constructor(enemyType, x, y, options = {}) {
         const template = EnemyTemplates[enemyType];
         if (!template)
             throw new Error(`Unknown enemy type: ${enemyType}`);
 
-        return {
-            ...template,
-            tile: {
-                frame0: { ...template.tile.frame0 },
-                ...(template.tile.frame1 ? { frame1: { ...template.tile.frame1 } } : {})
+        Object.assign(this,
+            template,
+            {
+                tile: {
+                    frame0: { ...template.tile.frame0 },
+                    ...(template.tile.frame1 ? { frame1: { ...template.tile.frame1 } } : {})
+                },
+                visible: false
             },
-            type: ObjectType.ENEMY,
-            enemyType,
-            x,
-            y,
-            visible
-        };
+            options,
+            { type: ObjectType.ENEMY, enemyType, x, y }
+        );
     }
 }
 
