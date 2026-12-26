@@ -29,73 +29,83 @@ const ItemType = Object.freeze({
 });
 
 const ItemTemplates = Object.freeze({
-    [ItemType.LIGHT_ORB]: Object.freeze({
-        name: "Light Orb",
-        tile: {
-            frame0: { gfx: "3874fafafa743800", fgc: "#ffffff" },
-            frame1: { gfx: "3874fafafa743800", fgc: "#d0d0d0" }
-        },
-        description: "A glowing crystal orb pulsates with a soft light."
-    }),
-    [ItemType.SHOVEL]: Object.freeze({
-        name: "Shovel",
-        tile: {
-            frame0: { gfx: "3c181818ffdb5a3c", fgc: "#ffa600" }
-        },
-        description: "A shovel for digging in soft dirt."
-    }),
-    [ItemType.POTION]: Object.freeze({
-        name: "Potion",
-        tile: {
-            frame0: { gfx: "003c183c7a7e3c00", fgc: "#00ffbf" }
-        },
-        description: "A potion that restores 10 health.",
-        onPlayerUse: function() {
-            player.removeFromInventory(this);
-            const restoredHealth = 10;
-            player.restoreHealth(restoredHealth);
-            ui.sayColor(`The potion restores ${restoredHealth} health.`, ui.messageColors.green);
-        }
-    }),
-    [ItemType.MAX_TONIC]: Object.freeze({
-        name: "Max Tonic",
-        tile: {
-            frame0: { gfx: "003c183c7a7e3c00", fgc: "#ff00d4" }
-        },
-        description: "A tonic that increases your maximum health by 100 and also restores you to full health.",
-        onPlayerUse: function() {
-            player.removeFromInventory(this);
-            const maxHealthIncreased = 100;
-            player.increaseMaxHealth(maxHealthIncreased);
-            player.restoreAllHealth();
-            ui.sayColor(`Your maximum health is increased by ${maxHealthIncreased}. Your health has been fully restored.`, ui.messageColors.green);
-        }
-    }),
-    [ItemType.SILVER_KEY]: Object.freeze({
-        name: "Silver Key",
-        tile: {
-            frame0: { gfx: "00386c3810181000", fgc: "#b3b1ad" }
-        },
-        description: "A silver key to unlock a silver door."
-    }),
-    [ItemType.WOODEN_SWORD]: Object.freeze({
-        name: "Wooden Sword",
-        tile: {
-            frame0: { gfx: "03070e1cb8706090", fgc: "#a35616" }
-        },
-        description: "A light but sturdy, sharp sword made of oak wood.",
-        onPlayerUse: function() {
-            player.setWeapon(this.name, [1, 2]);
-        }
-    }),
-    [ItemType.IRON_SWORD]: Object.freeze({
-        name: "Iron Sword",
-        tile: {
-            frame0: { gfx: "03070e1cb8706090", fgc: "#c7c7c7" }
-        },
-        description: "A broad sword made of iron.",
-        onPlayerUse: function() {
-            player.setWeapon(this.name, [3, 5]);
-        }
-    })
+
+//-----------------------------------------------------------------------------
+[ItemType.LIGHT_ORB]: Object.freeze({
+    name: "Light Orb",
+    tile: {
+        frame0: { gfx: "3874fafafa743800", fgc: "#ffffff" },
+        frame1: { gfx: "3874fafafa743800", fgc: "#d0d0d0" }
+    },
+    description: "A glowing crystal orb pulsates with a soft light."
+}),
+//-----------------------------------------------------------------------------
+[ItemType.SHOVEL]: Object.freeze({
+    name: "Shovel",
+    tile: {
+        frame0: { gfx: "3c181818ffdb5a3c", fgc: "#ffa600" }
+    },
+    description: "A shovel for digging in soft dirt."
+}),
+//-----------------------------------------------------------------------------
+[ItemType.POTION]: Object.freeze({
+    name: "Potion",
+    tile: {
+        frame0: { gfx: "003c183c7a7e3c00", fgc: "#00ffbf" }
+    },
+    description: "A potion that restores 10 health.",
+    onPlayerUse: function() {
+        player.removeFromInventory(this);
+        const restoredHealth = 10;
+        player.restoreHealth(restoredHealth);
+        ui.sayColor(`The potion restores ${restoredHealth} health.`, ui.messageColors.green);
+    }
+}),
+//-----------------------------------------------------------------------------
+[ItemType.MAX_TONIC]: Object.freeze({
+    name: "Max Tonic",
+    tile: {
+        frame0: { gfx: "003c183c7a7e3c00", fgc: "#ff00d4" }
+    },
+    description: "A tonic that increases your maximum health by 100 and also restores you to full health.",
+    onPlayerUse: function() {
+        player.removeFromInventory(this);
+        const maxHealthIncreased = 100;
+        player.increaseMaxHealth(maxHealthIncreased);
+        player.restoreAllHealth();
+        ui.sayColor(`Your maximum health is increased by ${maxHealthIncreased}. Your health has been fully restored.`, ui.messageColors.green);
+    }
+}),
+//-----------------------------------------------------------------------------
+[ItemType.SILVER_KEY]: Object.freeze({
+    name: "Silver Key",
+    tile: {
+        frame0: { gfx: "00386c3810181000", fgc: "#b3b1ad" }
+    },
+    description: "A silver key to unlock a silver door."
+}),
+//-----------------------------------------------------------------------------
+[ItemType.WOODEN_SWORD]: Object.freeze({
+    name: "Wooden Sword",
+    tile: {
+        frame0: { gfx: "03070e1cb8706090", fgc: "#a35616" }
+    },
+    description: "A light but sturdy, sharp sword made of oak wood.",
+    onPlayerUse: function() {
+        player.setWeapon(this.name, [1, 2]);
+    }
+}),
+//-----------------------------------------------------------------------------
+[ItemType.IRON_SWORD]: Object.freeze({
+    name: "Iron Sword",
+    tile: {
+        frame0: { gfx: "03070e1cb8706090", fgc: "#c7c7c7" }
+    },
+    description: "A broad sword made of iron.",
+    onPlayerUse: function() {
+        player.setWeapon(this.name, [3, 5]);
+    }
+}),
+//-----------------------------------------------------------------------------
+
 });

@@ -3,6 +3,7 @@
 <head>
 	<title>Text Adventure</title>
 	<link rel="stylesheet" href="styles.css">
+	<script src="src/error-handler.js"></script>
 	<script src="src/object-types.js" defer></script>
 	<script src="src/common-tiles.js" defer></script>
 	<script src="src/util.js" defer></script>
@@ -20,6 +21,10 @@
 </head>
 
 <body>
+	<aside id="errorPopup" role="alert" aria-live="assertive" hidden>
+		<h2>Error</h2>
+		<p id="errorPopupMessage">A script error occurred. Check the console for details.</p>
+	</aside>
 	<main id="gameUi">
 		<section id="gamePanel">
 			<canvas id="map" tabindex="0"></canvas>

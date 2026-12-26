@@ -28,89 +28,97 @@ const EnemyType = Object.freeze({
 });
 
 const EnemyTemplates = Object.freeze({
-    [EnemyType.BLUE_SLIME]: Object.freeze({
-        name: "Blue Slime",
-        tile: {
-            frame0: { gfx: "3c72f9fdfd7d7ffe", fgc: "#00ffff" }
-        },
-        health: 2,
-        gold: 2,
-        attacks: [
-            {
-                name: "Splash",
-                damage: [1, 3],
-            }
-        ]
-    }),
-    [EnemyType.GREEN_SLIME]: Object.freeze({
-        name: "Green Slime",
-        tile: {
-            frame0: { gfx: "3c72f9fdfd7d7ffe", fgc: "#00ff00" }
-        },
-        health: 3,
-        gold: 5,
-        attacks: [
-            {
-                name: "Acid Splash",
-                damage: [2, 4],
-            }
-        ]
-    }),
-    [EnemyType.GOBLIN]: Object.freeze({
-        name: "Goblin",
-        tile: {
-            frame0: { gfx: "3e7d54fe92ba2844", fgc: "#008346" }
-        },
-        health: 5,
-        gold: 10,
-        attacks: [
-            {
-                name: "Goblin Punch",
-                damage: [3, 5],
-            },
-            {
-                name: "Goblin Kick",
-                damage: [4, 6],
-            }
-        ]
-    }),
-    [EnemyType.BLACK_GOBLIN]: Object.freeze({
-        name: "Black Goblin",
-        tile: {
-            frame0: { gfx: "3e7d54fe92ba2844", fgc: "#5d30c7" }
-        },
-        health: 7,
-        gold: 12,
-        attacks: [
-            {
-                name: "Goblin Punch",
-                damage: [5, 7],
-            },
-            {
-                name: "Knife Slash",
-                damage: [8, 10],
-            }
-        ]
-    }),
-    [EnemyType.GOBLIN_GUARD]: Object.freeze({
-        name: "Goblin Guard",
-        tile: {
-            frame0: { gfx: "3e7d54fe92ba2844", fgc: "#e42f2f" }
-        },
-        health: 10,
-        gold: 15,
-        attacks: [
-            {
-                name: "Goblin Punch",
-                damage: [7, 9],
-            },
-            {
-                name: "Dagger Stab",
-                damage: [10, 15],
-            }
-        ],
-        onDefeated: function() {
-            game.enemyDropItem(this, ItemType.SILVER_KEY);
+    
+//-----------------------------------------------------------------------------
+[EnemyType.BLUE_SLIME]: Object.freeze({
+    name: "Blue Slime",
+    tile: {
+        frame0: { gfx: "3c72f9fdfd7d7ffe", fgc: "#00ffff" }
+    },
+    health: 2,
+    gold: 2,
+    attacks: [
+        {
+            name: "Splash",
+            damage: [1, 3],
         }
-    }),
+    ]
+}),
+//-----------------------------------------------------------------------------
+[EnemyType.GREEN_SLIME]: Object.freeze({
+    name: "Green Slime",
+    tile: {
+        frame0: { gfx: "3c72f9fdfd7d7ffe", fgc: "#00ff00" }
+    },
+    health: 3,
+    gold: 5,
+    attacks: [
+        {
+            name: "Acid Splash",
+            damage: [2, 4],
+        }
+    ]
+}),
+//-----------------------------------------------------------------------------
+[EnemyType.GOBLIN]: Object.freeze({
+    name: "Goblin",
+    tile: {
+        frame0: { gfx: "3e7d54fe92ba2844", fgc: "#008346" }
+    },
+    health: 5,
+    gold: 10,
+    attacks: [
+        {
+            name: "Goblin Punch",
+            damage: [3, 5],
+        },
+        {
+            name: "Goblin Kick",
+            damage: [4, 6],
+        }
+    ]
+}),
+//-----------------------------------------------------------------------------
+[EnemyType.BLACK_GOBLIN]: Object.freeze({
+    name: "Black Goblin",
+    tile: {
+        frame0: { gfx: "3e7d54fe92ba2844", fgc: "#5d30c7" }
+    },
+    health: 7,
+    gold: 12,
+    attacks: [
+        {
+            name: "Goblin Punch",
+            damage: [5, 7],
+        },
+        {
+            name: "Knife Slash",
+            damage: [8, 10],
+        }
+    ]
+}),
+//-----------------------------------------------------------------------------
+[EnemyType.GOBLIN_GUARD]: Object.freeze({
+    name: "Goblin Guard",
+    tile: {
+        frame0: { gfx: "3e7d54fe92ba2844", fgc: "#e42f2f" }
+    },
+    health: 10,
+    gold: 15,
+    attacks: [
+        {
+            name: "Goblin Punch",
+            damage: [7, 9],
+        },
+        {
+            name: "Dagger Stab",
+            damage: [10, 15],
+        }
+    ],
+    onDefeated: function() {
+        game.enemyDropItem(this, ItemType.SILVER_KEY);
+    }
+}),
+//-----------------------------------------------------------------------------
+
 });

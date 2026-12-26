@@ -151,3 +151,34 @@ canvas, #areaNameTd, #outputTd, #inventoryTitle, #inventoryList, #statusTitle, #
 	border-bottom: 2px solid var(--ui-accent-color);
 	padding: 1px 0;
 }
+
+#errorPopup {
+	position: fixed;
+	top: 16px;
+	right: 16px;
+	z-index: 10000;
+	box-sizing: border-box;
+	width: min(600px, calc(100vw - 32px));
+	max-height: calc(100vh - 32px);
+	overflow: auto;
+	padding: 16px;
+	border: 2px solid #fff;
+	background: #f00;
+	color: #fff;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
+}
+
+#errorPopup[hidden] {
+	display: none;
+}
+
+#errorPopup h2 {
+	margin: 0 0 8px;
+	font-size: 1.25rem;
+}
+
+#errorPopupMessage {
+	margin: 0;
+	overflow-wrap: anywhere;
+	user-select: text;
+}

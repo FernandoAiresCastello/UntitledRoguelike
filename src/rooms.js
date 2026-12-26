@@ -1,5 +1,5 @@
 const rooms = {};
-
+//-----------------------------------------------------------------------------
 rooms.debugForestWest = {
 	name: "Debug Forest - West",
 	description: "This forest is used for debugging purposes.",
@@ -41,7 +41,7 @@ rooms.debugForestWest = {
 		})
 	]
 }
-
+//-----------------------------------------------------------------------------
 rooms.debugForestEast = {
 	name: "Debug Forest - East",
 	description: "This forest is used for debugging purposes.",
@@ -75,7 +75,7 @@ rooms.debugForestEast = {
 		new Item(ItemType.POTION, 2, 6)
 	]
 }
-
+//-----------------------------------------------------------------------------
 rooms.darkVoid = {
 	name: "Void",
 	description: "You are in a dark, empty void.",
@@ -100,7 +100,7 @@ rooms.darkVoid = {
 	objects: [
 	]
 }
-
+//-----------------------------------------------------------------------------
 rooms.whiteVoid = {
 	name: "White Void",
 	description: "You are in a white, empty void.",
@@ -124,16 +124,13 @@ rooms.whiteVoid = {
 	objects: [
 	]
 }
-
+//-----------------------------------------------------------------------------
 rooms.wiseOldManHut = {
 	name: "Wise Old Man's Hut",
 	exits: {},
 	tiles: [
 		{ frame0: { gfx: "0000000000000000", fgc: "#ffffff", bgc: "#da8609" } },
-		{
-			solid: true,
-			frame0: { gfx: "ff81bdbdbdbd81ff", fgc: "#ff9900", bgc: "#a7811a" }
-		},
+		{ frame0: { gfx: "ff81bdbdbdbd81ff", fgc: "#ff9900", bgc: "#a7811a" }, solid: true },
 		{ frame0: { gfx: "8844221188442211", fgc: "#a02a2a", bgc: "#7c2121" } }
 	],
 	layout: [
@@ -153,16 +150,13 @@ rooms.wiseOldManHut = {
 		new Robot(RobotType.INFO_DUMP, 5, 5)
 	]
 }
-
+//-----------------------------------------------------------------------------
 rooms.goldVault = {
 	name: "Gold Vault",
 	exits: {},
 	tiles: [
 		{ frame0: { gfx: "fefffefffefffeab", fgc: "#b32cac", bgc: "#ba1bcf" } },
-		{
-			solid: true,
-			frame0: { gfx: "fffec0dcdcdcc080", fgc: "#fbff00", bgc: "#9c9e0d" }
-		}
+		{ frame0: { gfx: "fffec0dcdcdcc080", fgc: "#fbff00", bgc: "#9c9e0d", solid: true } }
 	],
 	layout: [
 		1,1,1,1,1,1,1,1,1,1,1,
@@ -198,7 +192,7 @@ rooms.goldVault = {
 		new Robot(RobotType.GOLD_COINS, 6, 3, { amount: 2 }),
 	]
 }
-
+//-----------------------------------------------------------------------------
 rooms.battleArena1 = {
 	name: "Battle Arena 1",
 	description: "",
@@ -208,10 +202,7 @@ rooms.battleArena1 = {
 	},
 	tiles: [
 		{ frame0: { gfx: "ff81bdbdbdbd81ff", fgc: "#212063", bgc: "#161246" } },
-		{
-			solid: true,
-			frame0: { gfx: "ff81bdbdbdbd81ff", fgc: "#1c1eaa", bgc: "#37bbf8" }
-		},
+		{ frame0: { gfx: "ff81bdbdbdbd81ff", fgc: "#1c1eaa", bgc: "#37bbf8" }, solid: true },
 		{ frame0: { gfx: "ff81bdbdbdbd81ff", fgc: "#292875", bgc: "#140e49" } }
 	],
 	layout: [
@@ -257,7 +248,7 @@ rooms.battleArena1 = {
 		new Item(ItemType.IRON_SWORD, 7, 9),
 	]
 }
-
+//-----------------------------------------------------------------------------
 rooms.battleArena2 = {
 	name: "Battle Arena 2",
 	description: "",
@@ -266,10 +257,7 @@ rooms.battleArena2 = {
 	},
 	tiles: [
 		{ frame0: { gfx: "ff81bdbdbdbd81ff", fgc: "#212063", bgc: "#161246" } },
-		{
-			solid: true,
-			frame0: { gfx: "ff81bdbdbdbd81ff", fgc: "#1c1eaa", bgc: "#37bbf8" }
-		},
+		{ frame0: { gfx: "ff81bdbdbdbd81ff", fgc: "#1c1eaa", bgc: "#37bbf8" }, solid: true },
 		{ frame0: { gfx: "ff81bdbdbdbd81ff", fgc: "#292875", bgc: "#140e49" } }
 	],
 	layout: [
@@ -300,3 +288,4 @@ rooms.battleArena2 = {
 		new Item(ItemType.IRON_SWORD, 7, 9),
 	]
 }
+//-----------------------------------------------------------------------------

@@ -33,81 +33,90 @@ const RobotType = Object.freeze({
 });
 
 const RobotTemplates = Object.freeze({
-    [RobotType.TEXT]: Object.freeze({
-        onPlayerTouch: function() {
-            ui.say(this.text);
-        }
-    }),
-    [RobotType.BURIED_GOLD]: Object.freeze({
-        tile: {
-            frame0: { gfx: "0008004000040000", fgc: "#a35616" }
-        },
-        onPlayerTouch: function() {
-            ui.say("The dirt seems unusually soft in this spot.");
-        },
-        onPlayerAction: function() {
-            ui.say("You could dig here using a shovel.");
-        },
-        onPlayerUseItem: async function(item) {
-            if (item.itemType === ItemType.SHOVEL) {
-                await ui.say("You dig into the soft dirt...");
-                player.earnGold(this.amount);
-                await ui.sayColor(`You've unearthed ${this.amount} gold!`, ui.messageColors.yellow);
-                game.removeObjectFromRoom(player.currentRoom, this);
-            }
-        }
-    }),
-    [RobotType.WARP]: Object.freeze({
-        solid: false,
-        tile: {
-            frame0: { gfx: "ff81bda5a5bd81ff", fgc: "#ff00ff", bgc: "#00ffff" },
-            frame1: { gfx: "ff81bda5a5bd81ff", fgc: "#00ffff", bgc: "#ff00ff" }
-        },
-        onPlayerTouch: async function() {
-            await ui.say("A shimmering portal transports you somewhere else...");
-            await util.pause(3000);
-            game.transitionToRoom(this.destRoom, this.destX, this.destY);
-        }
-    }),
-    [RobotType.INFO_DUMP]: Object.freeze({
-        solid: true,
-        tile: {
-            frame0: { gfx: "7effdbffffc3e77e", fgc: "#ffffff" },
-        },
-        onPlayerTouch: async function() {
-            const hours = Math.floor(performance.now() / 3600000);
-            const minutes = Math.floor(performance.now() / 60000);
-            const seconds = Math.floor(performance.now() / 1000);
 
-            await ui.say(`The wise old man says:\n\n` +
-                `You have walked ${player.steps} steps.\n` + 
-                `You have been in this universe for ${hours} hours, ${minutes} minutes and ${seconds} seconds.`);
-        }
-    }),
-    [RobotType.GOLD_COINS]: Object.freeze({
-        tile: {
-            frame0: { gfx: "60f0f0660f0f0600", fgc: "#ffff40" }
-        },
-        onPlayerAction: function() {
+//-----------------------------------------------------------------------------
+[RobotType.TEXT]: Object.freeze({
+    onPlayerTouch: function() {
+        ui.say(this.text);
+    }
+}),
+//-----------------------------------------------------------------------------
+[RobotType.BURIED_GOLD]: Object.freeze({
+    tile: {
+        frame0: { gfx: "0008004000040000", fgc: "#a35616" }
+    },
+    onPlayerTouch: function() {
+        ui.say("The dirt seems unusually soft in this spot.");
+    },
+    onPlayerAction: function() {
+        ui.say("You could dig here using a shovel.");
+    },
+    onPlayerUseItem: async function(item) {
+        if (item.itemType === ItemType.SHOVEL) {
+            await ui.say("You dig into the soft dirt...");
             player.earnGold(this.amount);
+            await ui.sayColor(`You've unearthed ${this.amount} gold!`, ui.messageColors.yellow);
             game.removeObjectFromRoom(player.currentRoom, this);
-            ui.sayColor(`You've grabbed ${this.amount} gold!`, ui.messageColors.yellow);
         }
-    }),
-    [RobotType.SILVER_LOCK]: Object.freeze({
-        solid: true,
-        tile: {
-            frame0: { gfx: "7ec793c7ede7efff", fgc: "#b3b1ad", bgc: "#000000" }
-        },
-        onPlayerTouch: function() {
-            ui.say("The silver door is locked.");
-        },
-        onPlayerUseItem: function(item) {
-            if (item.itemType === ItemType.SILVER_KEY) {
-                game.removeObjectFromRoom(player.currentRoom, this);
-                ui.say("You unlock the door.");
-                player.removeFromInventory(item);
-            }
+    }
+}),
+//-----------------------------------------------------------------------------
+[RobotType.WARP]: Object.freeze({
+    solid: false,
+    tile: {
+        frame0: { gfx: "ff81bda5a5bd81ff", fgc: "#ff00ff", bgc: "#00ffff" },
+        frame1: { gfx: "ff81bda5a5bd81ff", fgc: "#00ffff", bgc: "#ff00ff" }
+    },
+    onPlayerTouch: async function() {
+        await ui.say("A shimmering portal transports you somewhere else...");
+        await util.pause(3000);
+        game.transitionToRoom(this.destRoom, this.destX, this.destY);
+    }
+}),
+//-----------------------------------------------------------------------------
+[RobotType.INFO_DUMP]: Object.freeze({
+    solid: true,
+    tile: {
+        frame0: { gfx: "7effdbffffc3e77e", fgc: "#ffffff" },
+    },
+    onPlayerTouch: async function() {
+        const hours = Math.floor(performance.now() / 3600000);
+        const minutes = Math.floor(performance.now() / 60000);
+        const seconds = Math.floor(performance.now() / 1000);
+
+        await ui.say(`The wise old man says:\n\n` +
+            `You have walked ${player.steps} steps.\n` + 
+            `You have been in this universe for ${hours} hours, ${minutes} minutes and ${seconds} seconds.`);
+    }
+}),
+//-----------------------------------------------------------------------------
+[RobotType.GOLD_COINS]: Object.freeze({
+    tile: {
+        frame0: { gfx: "60f0f0660f0f0600", fgc: "#ffff40" }
+    },
+    onPlayerAction: function() {
+        player.earnGold(this.amount);
+        game.removeObjectFromRoom(player.currentRoom, this);
+        ui.sayColor(`You've grabbed ${this.amount} gold!`, ui.messageColors.yellow);
+    }
+}),
+//-----------------------------------------------------------------------------
+[RobotType.SILVER_LOCK]: Object.freeze({
+    solid: true,
+    tile: {
+        frame0: { gfx: "7ec793c7ede7efff", fgc: "#b3b1ad", bgc: "#000000" }
+    },
+    onPlayerTouch: function() {
+        ui.say("The silver door is locked.");
+    },
+    onPlayerUseItem: function(item) {
+        if (item.itemType === ItemType.SILVER_KEY) {
+            game.removeObjectFromRoom(player.currentRoom, this);
+            ui.say("You unlock the door.");
+            player.removeFromInventory(item);
         }
-    })
+    }
+}),
+//-----------------------------------------------------------------------------
+
 });
