@@ -82,15 +82,19 @@ const RobotTemplates = Object.freeze({
         frame0: { gfx: "7effdbffffc3e77e", fgc: "#ffffff" },
     },
     onPlayerTouch: async function() {
-        const hours = Math.floor(performance.now() / 3600000);
-        const minutes = Math.floor(performance.now() / 60000);
-        const seconds = Math.floor(performance.now() / 1000);
+        const totalSeconds = Math.floor(performance.now() / 1000);
+        const hours = Math.floor(totalSeconds / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+        const elapsedTime = `${hours} ${hours === 1 ? "hour" : "hours"}, ` +
+            `${minutes} ${minutes === 1 ? "minute" : "minutes"} and ` +
+            `${seconds} ${seconds === 1 ? "second" : "seconds"}`;
         const roomCount = Object.keys(rooms).length;
         const visitedRoomCount = Object.values(rooms).filter(room => room.visited).length;
 
         await ui.say(`The wise old man says:\n\n` +
             `You have walked ${player.steps} steps.\n` + 
-            `You have been in this universe for ${hours} hours, ${minutes} minutes and ${seconds} seconds.\n` +
+            `You have been playing for ${elapsedTime}.\n` +
             `You have visited ${visitedRoomCount} out of ${roomCount} locations.`
         );
     }

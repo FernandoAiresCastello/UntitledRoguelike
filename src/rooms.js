@@ -69,12 +69,8 @@ rooms.debugForestWest = {
 		east: "Debug Forest - East"
 	},
 	tiles: [
-		{
-			frame0: { gfx: "0008004000040000", fgc: "#338800", bgc: "#006611" }
-		},
-		{
-			solid: true,
-			frame0: { gfx: "3c7eff7e3c181800", fgc: "#338800", bgc: "#006611" } },
+		{ frame0: { gfx: "0008004000040000", fgc: "#338800", bgc: "#006611" } },
+		{ frame0: { gfx: "3c7eff7e3c181800", fgc: "#338800", bgc: "#006611" }, solid: true },
 		{
 			frame0: { gfx: "c0380601c0380601", fgc: "#0066dd", bgc: "#0044cc" },
 			frame1: { gfx: "0601c0380601c038", fgc: "#0066dd", bgc: "#0044cc" }
@@ -117,13 +113,8 @@ rooms.debugForestEast = {
 		west: "Debug Forest - West"
 	},
 	tiles: [
-		{
-			frame0: { gfx: "0008004000040000", fgc: "#338800", bgc: "#006611" }
-		},
-		{
-			frame0: { gfx: "3c7eff7e3c181800", fgc: "#338800", bgc: "#006611" },
-			solid: true
-		},
+		{ frame0: { gfx: "0008004000040000", fgc: "#338800", bgc: "#006611" } },
+		{ frame0: { gfx: "3c7eff7e3c181800", fgc: "#338800", bgc: "#006611" }, solid: true },
 		{
 			frame0: { gfx: "c0380601c0380601", fgc: "#0066dd", bgc: "#0044cc" },
 			frame1: { gfx: "0601c0380601c038", fgc: "#0066dd", bgc: "#0044cc" }
@@ -205,9 +196,15 @@ rooms.wiseOldManHut = {
 	name: "Wise Old Man's Hut",
 	exits: {},
 	tiles: [
-		{ frame0: { gfx: "0000000000000000", fgc: "#ffffff", bgc: "#0f0f0f" } },
-		{ frame0: { gfx: "ff81bdbdbdbd81ff", fgc: "#ff9900", bgc: "#a7811a" }, solid: true },
-		{ frame0: { gfx: "8844221188442211", fgc: "#a02a2a", bgc: "#7c2121" } }
+		{
+			frame0: { gfx: "0000000000000000", fgc: "#FFFFFF", bgc: "#0F0F0F" },
+		},
+		{
+			frame0: { gfx: "fc86b5b484fc4221", fgc: "#FF9900", bgc: "#A7811A" }, solid: true,
+		},
+		{
+			frame0: { gfx: "fc84fc009f909f00", fgc: "#A02A2A", bgc: "#7C2121" },
+		}
 	],
 	layout: [
 		0,0,0,0,0,0,0,0,0,0,0,
@@ -232,7 +229,7 @@ rooms.goldVault = {
 	exits: {},
 	tiles: [
 		{ frame0: { gfx: "fefffefffefffeab", fgc: "#b32cac", bgc: "#ba1bcf" } },
-		{ frame0: { gfx: "fffec0dcdcdcc080", fgc: "#fbff00", bgc: "#9c9e0d", solid: true } }
+		{ frame0: { gfx: "fffec0dcdcdcc080", fgc: "#fbff00", bgc: "#9c9e0d" }, solid: true }
 	],
 	layout: [
 		1,1,1,1,1,1,1,1,1,1,1,
