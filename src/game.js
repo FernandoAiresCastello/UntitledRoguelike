@@ -112,7 +112,7 @@ class Game {
 
 		const item = new Item(itemType, enemy.x, enemy.y);
 		room.objects.push(item);
-		ui.sayColor(`${enemy.name} dropped an item!`, ui.messageColors.yellow);
+		ui.say(`${enemy.name} dropped an item!`);
 		return true;
 	}
 

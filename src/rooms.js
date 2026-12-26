@@ -6,20 +6,27 @@ rooms.debugHub = {
 	description: "This place is a hub filled with portals that take you into various debug rooms.",
 	exits: {},
 	tiles: [
-		{ frame0: { gfx: "01010101010101ff", fgc: "#101010", bgc: "#000000" } }
+		{
+			frame0: { gfx: "01010101010101ff", fgc: "#2D57E9", bgc: "#3152C7" },
+			frame1: { gfx: "01010101010101ff", fgc: "#3152C7", bgc: "#2D57E9" },
+		},
+		{
+			frame0: { gfx: "fe82bababa82fe00", fgc: "#2D57E9", bgc: "#3152C7" },
+			frame1: { gfx: "fe82bababa82fe00", fgc: "#3152C7", bgc: "#2D57E9" },
+		}
 	],
 	layout: [
-		0,0,0,0,0,0,0,0,0,0,0,
-		0,0,0,0,0,0,0,0,0,0,0,
-		0,0,0,0,0,0,0,0,0,0,0,
-		0,0,0,0,0,0,0,0,0,0,0,
-		0,0,0,0,0,0,0,0,0,0,0,
-		0,0,0,0,0,0,0,0,0,0,0,
-		0,0,0,0,0,0,0,0,0,0,0,
-		0,0,0,0,0,0,0,0,0,0,0,
-		0,0,0,0,0,0,0,0,0,0,0,
-		0,0,0,0,0,0,0,0,0,0,0,
-		0,0,0,0,0,0,0,0,0,0,0
+		1,1,1,1,1,1,1,1,1,1,1,
+		1,0,0,0,0,0,0,0,0,0,1,
+		1,0,0,0,0,0,0,0,0,0,1,
+		1,0,0,0,0,0,0,0,0,0,1,
+		1,0,0,0,0,0,0,0,0,0,1,
+		1,0,0,0,0,0,0,0,0,0,1,
+		1,0,0,0,0,0,0,0,0,0,1,
+		1,0,0,0,0,0,0,0,0,0,1,
+		1,0,0,0,0,0,0,0,0,0,1,
+		1,0,0,0,0,0,0,0,0,0,1,
+		1,1,1,1,1,1,1,1,1,1,1
 	],
 	objects: [
 		new Robot(RobotType.WARP, 1, 1, { destRoom: "Debug Forest - West", destX: 5, destY: 9, instant: true }),
@@ -31,7 +38,7 @@ rooms.debugHub = {
 		new Robot(RobotType.WARP, 1, 3, { destRoom: "Gold Vault", destX: 5, destY: 10, instant: true }),
 		new Robot(RobotType.WARP, 3, 3, { destRoom: "Battle Arena 1", destX: 5, destY: 9, instant: true }),
 		new Robot(RobotType.WARP, 5, 3, { destRoom: "Battle Arena 2", destX: 5, destY: 9, instant: true }),
-		new Robot(RobotType.WARP, 7, 3, { destRoom: "", destX: 5, destY: 9, instant: true }),
+		new Robot(RobotType.WARP, 7, 3, { destRoom: "Island Test", destX: 5, destY: 9, instant: true }),
 		new Robot(RobotType.WARP, 9, 3, { destRoom: "", destX: 5, destY: 9, instant: true }),
 
 		new Robot(RobotType.WARP, 1, 5, { destRoom: "", destX: 5, destY: 9, instant: true }),
@@ -62,9 +69,16 @@ rooms.debugForestWest = {
 		east: "Debug Forest - East"
 	},
 	tiles: [
-		commonTiles.forestFloor,
-		commonTiles.forestTree,
-		commonTiles.shallowWater
+		{
+			frame0: { gfx: "0008004000040000", fgc: "#338800", bgc: "#006611" }
+		},
+		{
+			solid: true,
+			frame0: { gfx: "3c7eff7e3c181800", fgc: "#338800", bgc: "#006611" } },
+		{
+			frame0: { gfx: "c0380601c0380601", fgc: "#0066dd", bgc: "#0044cc" },
+			frame1: { gfx: "0601c0380601c038", fgc: "#0066dd", bgc: "#0044cc" }
+		}
 	],
 	layout: [
 		1,1,1,1,1,0,1,1,1,1,1,
@@ -103,11 +117,19 @@ rooms.debugForestEast = {
 		west: "Debug Forest - West"
 	},
 	tiles: [
-		commonTiles.forestFloor,
-		commonTiles.forestTree,
-		commonTiles.shallowWater,
 		{
-			frame0: { gfx: "10101038387c7c00", fgc: "#c9c9c9", bgc: "#061" },
+			frame0: { gfx: "0008004000040000", fgc: "#338800", bgc: "#006611" }
+		},
+		{
+			frame0: { gfx: "3c7eff7e3c181800", fgc: "#338800", bgc: "#006611" },
+			solid: true
+		},
+		{
+			frame0: { gfx: "c0380601c0380601", fgc: "#0066dd", bgc: "#0044cc" },
+			frame1: { gfx: "0601c0380601c038", fgc: "#0066dd", bgc: "#0044cc" }
+		},
+		{
+			frame0: { gfx: "10101038387c7c00", fgc: "#c9c9c9", bgc: "#006611" },
 			damage: { msg: "The spikes pierce your body!", amount: 5 }
 		}
 	],
@@ -183,7 +205,7 @@ rooms.wiseOldManHut = {
 	name: "Wise Old Man's Hut",
 	exits: {},
 	tiles: [
-		{ frame0: { gfx: "0000000000000000", fgc: "#ffffff", bgc: "#da8609" } },
+		{ frame0: { gfx: "0000000000000000", fgc: "#ffffff", bgc: "#0f0f0f" } },
 		{ frame0: { gfx: "ff81bdbdbdbd81ff", fgc: "#ff9900", bgc: "#a7811a" }, solid: true },
 		{ frame0: { gfx: "8844221188442211", fgc: "#a02a2a", bgc: "#7c2121" } }
 	],
@@ -340,6 +362,33 @@ rooms.battleArena2 = {
 
 		new Item(ItemType.WOODEN_SWORD, 3, 9),
 		new Item(ItemType.IRON_SWORD, 7, 9),
+	]
+}
+//-----------------------------------------------------------------------------
+rooms.islandTest = {
+	name: "Island Test",
+	exits: {},
+	tiles: [
+		{
+			frame0: { gfx: "0020500000040a00", fgc: "#253582", bgc: "#2745D7" },
+			frame1: { gfx: "0008140000018200", fgc: "#253582", bgc: "#2745D7" },
+		},
+		{
+			frame0: { gfx: "0008000040040000", fgc: "#7DD921", bgc: "#94F280" },
+		}
+	],
+	layout: [
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,1,1,1,0,0,0,0,
+		0,0,0,1,1,1,1,1,0,0,0,
+		0,0,0,1,1,1,1,1,0,0,0,
+		0,0,0,1,1,1,1,1,0,0,0,
+		0,0,0,0,1,1,1,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,0,0,0,0,0,0
 	]
 }
 //-----------------------------------------------------------------------------

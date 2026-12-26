@@ -1,8 +1,8 @@
 class Display {
 	ctx = null;
 	canvas = null;
-	pixelW = 6;
-	pixelH = 4;
+	pixelW = 5;
+	pixelH = 5;
 	tileW = 8;
 	tileH = 8;
 	tileSize = this.tileW * this.tileH;

@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binary Tile Painter</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #dfe5e8; --ink: #17232b; --line: #8a9aa5; --field: #f7f9fa; --focus: #1667d9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #131b21; --ink: #e3ebf0; --line: #5b6d79; --field: #1d2830; --focus: #6aa9ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, sans-serif; }
+  body { display: flex; flex-direction: column; }
+  #menu { display: flex; gap: 6px; padding: 6px 16px; background: var(--field); border-bottom: 1px solid color-mix(in srgb, var(--line) 50%, transparent); }
+  #menu button { padding: 3px 12px; border-color: transparent; }
+  #menu button:hover { border-color: var(--line); }
+  main { flex: 1; min-height: 0; display: grid; grid-template-columns: 220px 260px 257px calc(var(--room, 240px) + 17px); justify-content: center; gap: 16px; padding: 16px; }
+  section { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+  .side { overflow: auto; }
+  /* thin, dim dividers between panels */
+  section + section { border-left: 1px solid color-mix(in srgb, var(--line) 50%, transparent); padding-left: 16px; }
+  h2 { margin: 0; font-size: 1.05rem; }
+  p { margin: 0; }
+  label.field { display: grid; gap: 4px; }
+  input[type=text], textarea, button, select {
+    font: inherit; color: var(--ink); background: var(--field);
+    border: 1px solid var(--line); border-radius: 4px; padding: 7px;
+  }
+  input[type=text], textarea { width: 100%; font-family: ui-monospace, Consolas, monospace; }
+  textarea { resize: none; word-break: break-all; }
+  button { cursor: pointer; }
+  button:hover { border-color: var(--ink); }
+  #clear, #wipe, #remove-row, #remove-frame { background: color-mix(in srgb, #e0352b 14%, var(--field)); border-color: color-mix(in srgb, #e0352b 35%, var(--line)); }
+  #clear:hover, #wipe:hover, #remove-row:hover, #remove-frame:hover { border-color: var(--ink); }
+  /* help icon and its popup balloon */
+  .title { position: relative; display: flex; align-items: center; gap: 6px; }
+  .help {
+    width: 18px; height: 18px; border: 1px solid var(--line); border-radius: 50%;
+    display: inline-grid; place-items: center; font-size: 12px; cursor: help;
+  }
+  .tip {
+    display: none; position: absolute; top: calc(100% + 8px); left: 0; z-index: 20; width: 220px;
+    padding: 8px 10px; background: var(--field); border: 1px solid var(--line); border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  }
+  .help:hover + .tip, .help:focus + .tip { display: block; }
+  div.field { display: grid; gap: 4px; }
+  .caption { display: flex; align-items: center; gap: 6px; }
+  .copy { display: inline-grid; place-items: center; padding: 3px; border: 0; background: none; }
+  #presets { width: 100%; border-collapse: collapse; text-align: center; }
+  #presets th, #presets td { padding: 5px; border-bottom: 1px solid color-mix(in srgb, var(--line) 50%, transparent); }
+  #presets td.frame { cursor: pointer; }
+  #presets td.selected { background: color-mix(in srgb, var(--focus) 30%, transparent); box-shadow: inset 0 0 0 2px var(--focus); }
+  #presets canvas { display: block; margin: 0 auto; width: 32px; height: 32px; image-rendering: pixelated; border: 1px solid var(--line); box-sizing: content-box; }
+  button:disabled { opacity: 0.5; cursor: default; }
+  #room-tools { position: relative; justify-content: center; }
+  .group { display: grid; gap: 8px; margin: 0; padding: 4px 8px 8px; border: 1px solid color-mix(in srgb, var(--line) 50%, transparent); border-radius: 4px; }
+  .group legend { padding: 0 4px; font-size: 12px; opacity: 0.8; }
+  dialog { width: min(640px, 92vw); padding: 16px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
+  dialog[open] { display: grid; gap: 10px; }
+  dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
+  dialog textarea { height: 65vh; tab-size: 2; word-break: normal; }
+  .actions { display: flex; justify-content: flex-end; gap: 10px; }
+  .actions button, #export-close { padding: 6px 16px; }
+  #export-close { justify-self: end; }
+  #import-error { color: #d9362b; }
+  #import-error:empty { display: none; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  #grid {
+    display: grid; grid-template: repeat(8, 1fr) / repeat(8, 1fr); flex: none;
+    border: 1px solid var(--line); aspect-ratio: 1;
+    touch-action: none; user-select: none; cursor: crosshair;
+  }
+  .cell { background: #fff; position: relative; }
+  /* same 70% transparent lines as the canvas, drawn over the pixels */
+  .cell::after {
+    content: ""; position: absolute; inset: 0;
+    border-top: 1px solid rgba(128, 128, 128, 0.3); border-left: 1px solid rgba(128, 128, 128, 0.3);
+  }
+  .cell.on { background: #000; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .side .row button { flex: 1; }
+  .color { display: grid; grid-template-columns: 1fr 36px; gap: 6px; }
+  .color .caption { grid-column: 1 / -1; }
+  .color i { border: 1px solid var(--line); border-radius: 4px; }
+  #picker { display: grid; gap: 22px; padding-bottom: 6px; user-select: none; }
+  #sv, #hue { position: relative; touch-action: none; cursor: crosshair; }
+  #sv {
+    height: 180px;
+    background: linear-gradient(transparent, #000), linear-gradient(90deg, #fff, transparent), hsl(var(--h, 230) 100% 50%);
+  }
+  #hue { height: 14px; margin: 0 8px; cursor: pointer;
+    background: linear-gradient(90deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); }
+  #sv span, #hue span {
+    position: absolute; transform: translate(-50%, -50%); pointer-events: none;
+    border: 2px solid #fff; border-radius: 10px; box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+  }
+  #sv span { width: 18px; height: 18px; }
+  #hue span { width: 13px; height: 28px; top: 50%; }
+  #stage { flex: 1; min-height: 0; position: relative; margin: 1px; }
+  #canvas { position: absolute; top: 0; left: 0; right: 0; margin: 0 auto; outline: 1px solid var(--line); cursor: crosshair; touch-action: none; }
+  @media (max-width: 1100px) {
+    main > section:nth-child(3) { border-left: 0; padding-left: 0; }
+    main { flex: none; grid-template-columns: 1fr 1fr; }
+    .paint { grid-column: 1 / -1; height: 80vh; border-left: 0; padding-left: 0; border-top: 1px solid color-mix(in srgb, var(--line) 50%, transparent); padding-top: 16px; }
+    .side { overflow: visible; }
+  }
+  @media (max-width: 520px) {
+    main { grid-template-columns: 1fr; }
+    section + section { border-left: 0; padding: 16px 0 0; border-top: 1px solid color-mix(in srgb, var(--line) 50%, transparent); }
+  }
+</style>
+</head>
+<body>
+<header id="menu">
+  <button type="button" id="export">Export</button>
+  <button type="button" id="import">Import</button>
+</header>
+<main>
+  <section class="side">
+    <div class="title"><h2>Tile presets</h2><span class="help" tabindex="0" aria-label="Help" aria-describedby="tip-presets">?</span><span class="tip" role="tooltip" id="tip-presets">Click a frame to edit it, and click it again to stop editing.</span></div>
+    <fieldset class="group">
+      <legend>Tile</legend>
+      <div class="row">
+        <button type="button" id="add-row">Add tile</button>
+        <button type="button" id="remove-row">Remove tile</button>
+      </div>
+      <div class="row">
+        <button type="button" id="duplicate">Duplicate tile</button>
+      </div>
+    </fieldset>
+    <fieldset class="group">
+      <legend>Frames</legend>
+      <div class="row">
+        <button type="button" id="add-frame">Add F2</button>
+        <button type="button" id="remove-frame">Remove F2</button>
+      </div>
+      <div class="row">
+        <button type="button" id="copy-frame">Copy F1 to F2</button>
+      </div>
+    </fieldset>
+    <table id="presets">
+      <thead><tr><th>#</th><th>F1</th><th>F2</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="side">
+    <div class="title"><h2>Tile editor</h2><span class="help" tabindex="0" aria-label="Help" aria-describedby="tip-editor">?</span><span class="tip" role="tooltip" id="tip-editor">Left button paints black, right button paints white.</span></div>
+    <div id="grid" role="img" aria-label="8 by 8 tile"></div>
+    <div class="row">
+      <button type="button" id="fliph">Flip-H</button>
+      <button type="button" id="flipv">Flip-V</button>
+    </div>
+    <div class="row">
+      <button type="button" id="up">Shift up</button>
+      <button type="button" id="down">Shift down</button>
+    </div>
+    <div class="row">
+      <button type="button" id="left">Shift left</button>
+      <button type="button" id="right">Shift right</button>
+    </div>
+    <div class="row">
+      <button type="button" id="invert">Invert</button>
+      <button type="button" id="clear">Clear tile</button>
+    </div>
+    <div class="field">
+      <div class="caption"><label for="hex">Hexadecimal</label><button type="button" class="copy" data-copy="hex" title="Copy" aria-label="Copy hexadecimal"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1"/><path d="M10.5 3.5v-1h-8v8h1"/></svg></button></div>
+      <textarea id="hex" rows="1" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+    </div>
+    <div class="field">
+      <div class="caption"><label for="bin">Binary</label><button type="button" class="copy" data-copy="bin" title="Copy" aria-label="Copy binary"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1"/><path d="M10.5 3.5v-1h-8v8h1"/></svg></button></div>
+      <textarea id="bin" rows="3" spellcheck="false" inputmode="numeric" autocomplete="off"></textarea>
+    </div>
+  </section>
+
+  <section class="side">
+    <div class="title"><h2>Colors</h2><span class="help" tabindex="0" aria-label="Help" aria-describedby="tip-colors">?</span><span class="tip" role="tooltip" id="tip-colors">Left button sets the foreground, right button sets the background.</span></div>
+    <div class="field color">
+      <div class="caption"><label for="fg">Foreground (black pixels)</label><button type="button" class="copy" data-copy="fg" title="Copy" aria-label="Copy foreground color"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1"/><path d="M10.5 3.5v-1h-8v8h1"/></svg></button></div>
+      <input type="text" id="fg" value="#000000" spellcheck="false" autocomplete="off"><i></i>
+    </div>
+    <div class="field color">
+      <div class="caption"><label for="bg">Background (white pixels)</label><button type="button" class="copy" data-copy="bg" title="Copy" aria-label="Copy background color"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1"/><path d="M10.5 3.5v-1h-8v8h1"/></svg></button></div>
+      <input type="text" id="bg" value="#FFFFFF" spellcheck="false" autocomplete="off"><i></i>
+    </div>
+    <button type="button" id="swap">Swap colors</button>
+    <div id="picker">
+      <div id="sv" aria-label="Saturation and brightness"><span></span></div>
+      <div id="hue" aria-label="Hue"><span></span></div>
+    </div>
+  </section>
+
+  <section class="paint">
+    <div class="title"><h2>Room</h2><span class="help" tabindex="0" aria-label="Help" aria-describedby="tip-canvas">?</span><span class="tip" role="tooltip" id="tip-canvas">Left button places the selected tile, right button selects the tile under the cursor, middle button removes it.</span></div>
+    <div id="stage"><canvas id="canvas" aria-label="Tile canvas"></canvas></div>
+    <div class="row" id="room-tools">
+      <label><input type="checkbox" id="lines" checked> Grid lines</label>
+      <label><input type="checkbox" id="indices"> Show indices</label>
+      <button type="button" id="fill">Fill room</button>
+      <button type="button" id="wipe">Clear room</button>
+    </div>
+  </section>
+</main>
+<dialog id="export-window" aria-labelledby="export-title">
+  <h2 id="export-title">Export</h2>
+  <textarea id="export-text" readonly wrap="off" spellcheck="false"></textarea>
+  <button type="button" id="export-close">Close</button>
+</dialog>
+
+<dialog id="import-window" aria-labelledby="import-title">
+  <h2 id="import-title">Import</h2>
+  <textarea id="import-text" wrap="off" spellcheck="false" autocomplete="off" placeholder="Paste exported code here"></textarea>
+  <p id="import-error" role="alert"></p>
+  <div class="actions">
+    <button type="button" id="import-cancel">Cancel</button>
+    <button type="button" id="import-apply">Import</button>
+  </div>
+</dialog>
+
+<script>
+  const $ = id => document.getElementById(id);
+  const SIZE = 8;
+  let onEdit = () => {}; // called whenever the editor pixels or the colors change
+  const grid = $('grid'), hexField = $('hex'), binField = $('bin');
+
+  // ---------- Shared helpers ----------
+
+  // Keep the caret in place while removing characters a field does not accept
+  function sanitize(field, clean) {
+    const value = clean(field.value);
+    if (value !== field.value) {
+      const caret = Math.min(clean(field.value.slice(0, field.selectionStart)).length, value.length);
+      field.value = value;
+      field.setSelectionRange(caret, caret);
+    }
+    return value;
+  }
+
+  // Drag painting: calls plot() on every cell between two points, so no gaps
+  function dragPaint(element, cellAt, begin) {
+    let stroke = null;
+    element.addEventListener('pointerdown', e => {
+      if (stroke || e.button > 2 || e.button < 0) return; // left, middle, right
+      e.preventDefault();
+      const plot = begin(e.button, cellAt(e));
+      if (!plot) return;
+      stroke = { id: e.pointerId, plot, last: cellAt(e) };
+      element.setPointerCapture(e.pointerId);
+      plot(stroke.last);
+    });
+    element.addEventListener('pointermove', e => {
+      if (!stroke || e.pointerId !== stroke.id) return;
+      const to = cellAt(e), from = stroke.last;
+      const steps = Math.max(Math.abs(to.x - from.x), Math.abs(to.y - from.y), 1);
+      for (let s = 1; s <= steps; s++) {
+        stroke.plot({
+          x: Math.round(from.x + (to.x - from.x) * s / steps),
+          y: Math.round(from.y + (to.y - from.y) * s / steps)
+        });
+      }
+      stroke.last = to;
+    });
+    const end = e => { if (stroke && e.pointerId === stroke.id) stroke = null; };
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => element.addEventListener(t, end));
+    element.addEventListener('contextmenu', e => e.preventDefault());
+  }
+
+  // ---------- Tile editor ----------
+
+  const pixels = new Array(SIZE * SIZE).fill(0); // row-major, 1 = black
+  const cells = pixels.map(() => {
+    const cell = document.createElement('div');
+    cell.className = 'cell';
+    return grid.appendChild(cell);
+  });
+
+  // source is the field being typed in, which is left as it is
+  function render(source) {
+    onEdit();
+    cells.forEach((cell, i) => cell.classList.toggle('on', pixels[i] === 1));
+    const bits = pixels.join('');
+    if (source !== binField) binField.value = bits;
+    if (source !== hexField) {
+      // One byte per row, leftmost pixel is the most significant bit
+      hexField.value = bits.match(/.{8}/g)
+        .map(row => parseInt(row, 2).toString(16).padStart(2, '0')).join('');
+    }
+  }
+
+  // Missing digits count as white pixels
+  function load(bits, source) {
+    pixels.forEach((_, i) => pixels[i] = bits[i] === '1' ? 1 : 0);
+    render(source);
+  }
+
+  hexField.addEventListener('input', () => {
+    const hex = sanitize(hexField, t => t.toLowerCase().replace(/[^0-9a-f]/g, '').slice(0, 16));
+    load([...hex].map(d => parseInt(d, 16).toString(2).padStart(4, '0')).join(''), hexField);
+  });
+  binField.addEventListener('input', () => {
+    load(sanitize(binField, t => t.replace(/[^01]/g, '').slice(0, 64)), binField);
+  });
+  hexField.addEventListener('blur', () => render());
+  binField.addEventListener('blur', () => render());
+
+  dragPaint(grid, e => {
+    const r = grid.getBoundingClientRect();
+    return {
+      x: Math.floor((e.clientX - r.left) / r.width * SIZE),
+      y: Math.floor((e.clientY - r.top) / r.height * SIZE)
+    };
+  }, button => button !== 1 && (({ x, y }) => {
+    if (x < 0 || y < 0 || x >= SIZE || y >= SIZE) return;
+    pixels[y * SIZE + x] = button === 0 ? 1 : 0;
+    render();
+  }));
+
+  $('clear').addEventListener('click', () => { pixels.fill(0); render(); });
+  $('invert').addEventListener('click', () => {
+    pixels.forEach((p, i) => pixels[i] = p ^ 1);
+    render();
+  });
+
+  // Each entry gives the old position that the pixel at (x, y) comes from
+  const transforms = {
+    fliph: (x, y) => [SIZE - 1 - x, y],
+    flipv: (x, y) => [x, SIZE - 1 - y],
+    up:    (x, y) => [x, (y + 1) % SIZE],
+    down:  (x, y) => [x, (y + SIZE - 1) % SIZE],
+    left:  (x, y) => [(x + 1) % SIZE, y],
+    right: (x, y) => [(x + SIZE - 1) % SIZE, y]
+  };
+  Object.entries(transforms).forEach(([id, from]) => $(id).addEventListener('click', () => {
+    const old = pixels.slice();
+    pixels.forEach((_, i) => {
+      const [x, y] = from(i % SIZE, Math.floor(i / SIZE));
+      pixels[i] = old[y * SIZE + x];
+    });
+    render();
+  }));
+
+  // ---------- Copy to clipboard ----------
+
+  document.querySelectorAll('.copy').forEach(button => {
+    button.addEventListener('click', async () => {
+      const field = $(button.dataset.copy);
+      try {
+        await navigator.clipboard.writeText(field.value);
+      } catch {
+        // fallback for browsers that block the Clipboard API
+        field.select();
+        document.execCommand('copy');
+        button.focus();
+      }
+    });
+  });
+
+  // ---------- Colors ----------
+
+  const colorFields = [$('fg'), $('bg')];
+  const colors = { fg: '#000000', bg: '#FFFFFF' }; // last complete values
+
+  function setColor(field, value) {
+    colors[field.id] = value;
+    field.nextElementSibling.style.background = value;
+    onEdit();
+  }
+
+  colorFields.forEach(field => {
+    setColor(field, field.value);
+    field.addEventListener('input', () => {
+      const value = sanitize(field, t => {
+        const digits = t.replace(/[^0-9a-f]/gi, '').slice(0, 6).toUpperCase();
+        return t ? '#' + digits : '';
+      });
+      if (value.length === 7) setColor(field, value);
+    });
+    // An incomplete value reverts to the last valid color
+    field.addEventListener('blur', () => field.value = colors[field.id]);
+  });
+
+  $('swap').addEventListener('click', () => {
+    const values = [colors.bg, colors.fg];
+    colorFields.forEach((field, i) => {
+      field.value = values[i];
+      setColor(field, values[i]);
+    });
+  });
+
+  // Picker state: hue 0-360, saturation and value 0-1 (starts on black)
+  const sv = $('sv'), hue = $('hue');
+  const hsv = { h: 230, s: 0, v: 0 };
+
+  function hsvToHex({ h, s, v }) {
+    return '#' + [5, 3, 1].map(n => {
+      const k = (n + h / 60) % 6;
+      const channel = v - v * s * Math.max(0, Math.min(k, 4 - k, 1));
+      return Math.round(channel * 255).toString(16).padStart(2, '0');
+    }).join('').toUpperCase();
+  }
+
+  function showPicker() {
+    sv.style.setProperty('--h', hsv.h);
+    sv.firstElementChild.style.left = hsv.s * 100 + '%';
+    sv.firstElementChild.style.top = (1 - hsv.v) * 100 + '%';
+    hue.firstElementChild.style.left = hsv.h / 3.6 + '%';
+    hue.firstElementChild.style.background = `hsl(${hsv.h} 100% 50%)`;
+  }
+
+  // Left button sets the foreground, right button sets the background
+  function pickerArea(element, update) {
+    let field = null; // target of the drag in progress
+    const move = e => {
+      const r = element.getBoundingClientRect();
+      const clamp = n => Math.min(1, Math.max(0, n));
+      update(clamp((e.clientX - r.left) / r.width), clamp((e.clientY - r.top) / r.height));
+      showPicker();
+      if (element === hue) return; // the hue only changes what the square shows
+      field.value = hsvToHex(hsv);
+      setColor(field, field.value);
+    };
+    element.addEventListener('contextmenu', e => e.preventDefault());
+    element.addEventListener('pointerdown', e => {
+      if (field || (e.button !== 0 && e.button !== 2)) return;
+      field = $(e.button === 2 ? 'bg' : 'fg');
+      element.setPointerCapture(e.pointerId);
+      move(e);
+    });
+    element.addEventListener('pointermove', e => { if (field) move(e); });
+    ['pointerup', 'pointercancel', 'lostpointercapture']
+      .forEach(t => element.addEventListener(t, () => field = null));
+  }
+
+  pickerArea(sv, (x, y) => { hsv.s = x; hsv.v = 1 - y; });
+  pickerArea(hue, x => { hsv.h = x * 360; });
+  showPicker();
+
+  // ---------- Canvas ----------
+
+  const canvas = $('canvas'), ctx = canvas.getContext('2d');
+  const TILES = 11; // the grid is TILES x TILES
+  // Row-major cells, each holding an index into the tile presets, or null when empty
+  const map = new Array(TILES * TILES).fill(null);
+  const FRAME_MS = 500; // how long each animation frame is shown
+  let phase = 0; // animation frame currently on the canvas: 0 or 1
+  const bitmaps = new WeakMap(); // 8x8 rendering of each preset frame
+  let px = 1; // size of one tile pixel, in device pixels
+
+  function drawCell(x, y) {
+    const size = px * SIZE, left = x * size, top = y * size;
+    const index = map[y * TILES + x];
+    if (index === null) {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(left, top, size, size);
+    } else {
+      // editing a frame replaces its object, so a cached bitmap is never stale
+      const image = presets[index][phase] || presets[index][0]; // one frame: no animation
+      if (!bitmaps.has(image)) bitmaps.set(image, thumbnail(image));
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(bitmaps.get(image), left, top, size, size);
+    }
+    drawLines(x, y, left, top, size);
+    if (index !== null && $('indices').checked) drawIndex(index, left + size / 2, top + size / 2, size);
+  }
+
+  // Semi-transparent white digits with a dark outline, readable on any tile color
+  function drawIndex(index, cx, cy, size) {
+    ctx.save();
+    ctx.globalAlpha = 0.6;
+    ctx.font = `bold ${Math.round(size * 0.45)}px system-ui, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.lineWidth = Math.max(2, size / 14);
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = '#000';
+    ctx.strokeText(index, cx, cy, size);
+    ctx.fillStyle = '#fff';
+    ctx.fillText(index, cx, cy, size);
+    ctx.restore();
+  }
+
+  // Each cell owns its top and left edges, so no line is painted twice
+  function drawLines(x, y, left, top, size) {
+    if (!$('lines').checked) return;
+    ctx.fillStyle = 'rgba(128, 128, 128, 0.3)'; // 70% transparent
+    ctx.fillRect(left, top, size, 1);
+    ctx.fillRect(left, top + 1, 1, size - 1);
+  }
+
+  function redraw() {
+    for (let y = 0; y < TILES; y++)
+      for (let x = 0; x < TILES; x++) drawCell(x, y);
+  }
+
+  // Use the largest whole number of screen pixels per tile pixel that fits, and
+  // make the room column just as wide, so the panels are centered as a group
+  const stage = $('stage'), main = document.querySelector('main');
+  const wide = matchMedia('(min-width: 1101px)'); // all four panels side by side
+  function layout() {
+    let width = stage.clientWidth;
+    if (wide.matches) {
+      // what is left after the other panels, 3 gaps, page padding and the 17px above
+      const others = [...main.children].slice(0, 3).reduce((sum, el) => sum + el.offsetWidth, 0);
+      width = main.clientWidth - others - 3 * 16 - 2 * 16 - 17 - 2;
+    }
+    const room = Math.min(width, stage.clientHeight) * devicePixelRatio;
+    px = Math.max(1, Math.floor(room / (TILES * SIZE)));
+    canvas.width = canvas.height = TILES * SIZE * px;
+    const shown = canvas.width / devicePixelRatio;
+    canvas.style.width = canvas.style.height = shown + 'px';
+    main.style.setProperty('--room', Math.max(240, shown + 2) + 'px');
+    // pull the controls up so they sit right under the canvas, without resizing the stage
+    $('room-tools').style.top = shown - stage.clientHeight + 'px';
+    redraw();
+  }
+  const observer = new ResizeObserver(layout);
+  observer.observe(stage);
+  observer.observe(main);
+
+  dragPaint(canvas, e => {
+    const r = canvas.getBoundingClientRect();
+    return {
+      x: Math.floor((e.clientX - r.left) * canvas.width / r.width / (px * SIZE)),
+      y: Math.floor((e.clientY - r.top) * canvas.height / r.height / (px * SIZE))
+    };
+  }, (button, cell) => {
+    if (button === 2) { // select the preset used by the cell under the cursor
+      const index = map[cell.y * TILES + cell.x];
+      if (Number.isInteger(index)) {
+        editFrame(index, selectedFrame);
+        presetBody.rows[index].scrollIntoView({ block: 'nearest' });
+      }
+      return null;
+    }
+    return ({ x, y }) => {
+      if (x < 0 || y < 0 || x >= TILES || y >= TILES) return;
+      if (button === 0 && selected < 0) return; // no preset to place
+      map[y * TILES + x] = button === 1 ? null : selected;
+      drawCell(x, y);
+    };
+  });
+
+  setInterval(() => { phase ^= 1; redraw(); }, FRAME_MS);
+
+  // stops the browser's middle-click autoscroll
+  canvas.addEventListener('mousedown', e => { if (e.button === 1) e.preventDefault(); });
+  $('lines').addEventListener('change', redraw);
+  $('indices').addEventListener('change', redraw);
+  $('fill').addEventListener('click', () => { map.fill(selected); redraw(); });
+  $('wipe').addEventListener('click', () => { map.fill(null); redraw(); });
+
+  // ---------- Tile presets ----------
+
+  // hex uses the same format as the Hexadecimal field; fg paints 1s, bg paints 0s
+  const blankImage = () => ({ hex: '0000000000000000', fg: '#000000', bg: '#FFFFFF' });
+  const blankRow = () => [blankImage()];
+  const presets = [blankRow()];
+  let selected = -1; // tile (row) index of the selected frame, -1 for none
+  let selectedFrame = 0; // 0 or 1 within that tile
+  const presetBody = $('presets').tBodies[0];
+
+  function thumbnail({ hex, fg, bg }) {
+    const image = document.createElement('canvas');
+    image.width = image.height = SIZE;
+    const out = image.getContext('2d');
+    for (let y = 0; y < SIZE; y++) {
+      const byte = parseInt(hex.slice(y * 2, y * 2 + 2), 16);
+      for (let x = 0; x < SIZE; x++) {
+        out.fillStyle = byte & (0x80 >> x) ? fg : bg;
+        out.fillRect(x, y, 1, 1);
+      }
+    }
+    return image;
+  }
+
+  function selectFrame(index, frame) {
+    selected = index;
+    selectedFrame = frame;
+    [...presetBody.rows].forEach((row, i) => {
+      [...row.cells].slice(1).forEach((cell, f) => {
+        const on = i === index && f === frame;
+        cell.classList.toggle('selected', on);
+        cell.setAttribute('aria-pressed', on);
+      });
+    });
+    $('remove-row').disabled = index < 0 || presets.length === 1; // always keep one tile
+    const frames = index < 0 ? 0 : presets[index].length;
+    $('add-frame').disabled = frames !== 1;
+    $('copy-frame').disabled = frames === 0;
+    $('duplicate').disabled = frames === 0;
+    $('fill').disabled = frames === 0;
+    $('remove-frame').disabled = frames !== 2; // Frame 1 is never removed
+  }
+
+  // Show a frame in the editor and color fields, then link them to it
+  function editFrame(index, frame) {
+    if (!presets[index][frame]) frame = 0; // this tile has no Frame 2
+    const image = presets[index][frame];
+    selected = -1; // nothing is written back while loading
+    load([...image.hex].map(d => parseInt(d, 16).toString(2).padStart(4, '0')).join(''));
+    colorFields.forEach(field => {
+      field.value = image[field.id];
+      setColor(field, field.value);
+    });
+    selectFrame(index, frame);
+  }
+
+  function toggleFrame(index, frame) {
+    if (index === selected && frame === selectedFrame) selectFrame(-1, 0);
+    else editFrame(index, frame);
+  }
+
+  onEdit = () => {
+    if (selected < 0) return;
+    const hex = pixels.join('').match(/.{8}/g)
+      .map(row => parseInt(row, 2).toString(16).padStart(2, '0')).join('');
+    const image = { hex, fg: colors.fg, bg: colors.bg };
+    presets[selected][selectedFrame] = image;
+    presetBody.rows[selected].cells[selectedFrame + 1].replaceChildren(thumbnail(image));
+    redraw();
+  };
+
+  function showPresets() {
+    presetBody.replaceChildren();
+    presets.forEach((images, index) => {
+      const row = presetBody.insertRow();
+      row.insertCell().textContent = index;
+      [0, 1].forEach(frame => {
+        const cell = row.insertCell();
+        const image = images[frame];
+        if (!image) return; // leave the cell of a missing frame empty
+        cell.className = 'frame';
+        cell.tabIndex = 0;
+        cell.setAttribute('role', 'button');
+        cell.setAttribute('aria-label', `Tile ${index}, frame ${frame + 1}`);
+        cell.appendChild(thumbnail(image));
+        cell.addEventListener('click', () => toggleFrame(index, frame));
+        cell.addEventListener('keydown', e => {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          e.preventDefault();
+          toggleFrame(index, frame);
+        });
+      });
+    });
+    selectFrame(selected, selectedFrame);
+  }
+
+  // Rebuild the table after a frame change, then edit the given frame
+  function refreshFrames(frame) {
+    const index = selected;
+    selected = -1;
+    showPresets();
+    editFrame(index, frame);
+    redraw();
+  }
+  $('add-frame').addEventListener('click', () => {
+    presets[selected].push(blankImage());
+    refreshFrames(1);
+  });
+  $('remove-frame').addEventListener('click', () => {
+    presets[selected].length = 1;
+    refreshFrames(0);
+  });
+
+  // adds F2 if the tile does not have it, otherwise overwrites it
+  $('copy-frame').addEventListener('click', () => {
+    presets[selected][1] = { ...presets[selected][0] };
+    refreshFrames(1);
+  });
+
+  // appends a copy of the selected tile and selects it
+  $('duplicate').addEventListener('click', () => {
+    presets.push(presets[selected].map(image => ({ ...image })));
+    selected = presets.length - 1;
+    refreshFrames(selectedFrame);
+    presetBody.rows[selected].scrollIntoView({ block: 'nearest' });
+  });
+
+  $('add-row').addEventListener('click', () => {
+    presets.push(blankRow());
+    showPresets();
+  });
+  $('remove-row').addEventListener('click', () => {
+    presets.splice(selected, 1);
+    // empty the cells that used this tile and renumber the ones after it
+    map.forEach((index, i) => {
+      if (index === selected) map[i] = null;
+      else if (index > selected) map[i] = index - 1;
+    });
+    const next = Math.min(selected, presets.length - 1);
+    selected = -1;
+    showPresets();
+    editFrame(next, selectedFrame);
+    redraw();
+  });
+
+  // ---------- Export ----------
+
+  // Builds the object literal; a tile without F2 has only frame0, an empty cell is -1
+  function exportText() {
+    const tileText = frames => '\t\t{\n' + frames.map((f, i) =>
+      `\t\t\tframe${i}: { gfx: "${f.hex}", fgc: "${f.fg}", bgc: "${f.bg}" },\n`).join('') + '\t\t}';
+    const rows = [];
+    for (let y = 0; y < TILES; y++) {
+      rows.push('\t\t' + map.slice(y * TILES, (y + 1) * TILES).map(i => i === null ? -1 : i).join(','));
+    }
+    return `\ttiles: [\n${presets.map(tileText).join(',\n')}\n\t],\n\tlayout: [\n${rows.join(',\n')}\n\t]`;
+  }
+
+  $('export').addEventListener('click', () => {
+    const text = $('export-text');
+    text.value = exportText();
+    $('export-window').showModal();
+    text.focus();
+    text.select();
+    text.scrollTop = 0;
+  });
+  $('export-close').addEventListener('click', () => $('export-window').close());
+
+  // ---------- Import ----------
+
+  // Reads the exported syntax by turning it into JSON, so pasted code is never run
+  function parseImport(source) {
+    let body = source.trim().replace(/[,;]\s*$/, '');
+    if (body.startsWith('{')) body = body.slice(1, -1); // outer braces are optional
+    const json = `{${body}}`
+      .replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '') // comments
+      .replace(/'/g, '"')
+      .replace(/([{,]\s*)([A-Za-z_]\w*)\s*:/g, '$1"$2":') // quote the keys
+      .replace(/,(\s*[}\]])/g, '$1'); // trailing commas
+    let data;
+    try {
+      data = JSON.parse(json);
+    } catch {
+      throw new Error('The code could not be read. Check its brackets, commas and quotes.');
+    }
+
+    const check = (ok, message) => { if (!ok) throw new Error(message); };
+    check(Array.isArray(data.tiles) && data.tiles.length, '"tiles" must be a list with at least one tile.');
+    const color = /^#[0-9a-f]{6}$/i;
+    const tiles = data.tiles.map((tile, i) => ['frame0', 'frame1']
+      .filter(name => name === 'frame0' || tile?.[name] !== undefined)
+      .map(name => {
+        const f = tile?.[name];
+        check(/^[0-9a-f]{16}$/i.test(f?.gfx) && color.test(f.fgc) && color.test(f.bgc),
+          `Tile ${i}, ${name}: needs gfx (16 hex digits), fgc and bgc ("#RRGGBB").`);
+        return { hex: f.gfx.toLowerCase(), fg: f.fgc.toUpperCase(), bg: f.bgc.toUpperCase() };
+      }));
+    check(Array.isArray(data.layout) && data.layout.length === TILES * TILES,
+      `"layout" must have ${TILES * TILES} entries.`);
+    check(data.layout.every(n => Number.isInteger(n) && n >= -1 && n < tiles.length),
+      `"layout" entries must be -1 (empty) or a tile index from 0 to ${tiles.length - 1}.`);
+    return { tiles, layout: data.layout };
+  }
+
+  $('import').addEventListener('click', () => {
+    $('import-text').value = '';
+    $('import-error').textContent = '';
+    $('import-window').showModal();
+    $('import-text').focus();
+  });
+  $('import-cancel').addEventListener('click', () => $('import-window').close());
+  $('import-apply').addEventListener('click', () => {
+    let data;
+    try {
+      data = parseImport($('import-text').value);
+    } catch (error) {
+      $('import-error').textContent = error.message; // nothing has been changed
+      return;
+    }
+    selected = -1;
+    presets.splice(0, presets.length, ...data.tiles);
+    data.layout.forEach((n, i) => map[i] = n < 0 ? null : n);
+    showPresets();
+    editFrame(0, 0);
+    redraw();
+    $('import-window').close();
+  });
+
+  showPresets();
+  render();
+  editFrame(0, 0); // start with a frame selected, ready to place
+</script>
+</body>
+</html>
