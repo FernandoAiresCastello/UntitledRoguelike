@@ -80,7 +80,7 @@ class Display {
 		for (let y = 0; y < this.rows; y++) {
 			for (let x = 0; x < this.cols; x++) {
 				let tileIndex = room.layout[y * this.cols + x];
-				let tileData = room["tile" + tileIndex];
+				let tileData = room.tiles[tileIndex];
 				const frame = frameIndex === 1 && tileData.frame1
 					? tileData.frame1 : tileData.frame0;
 				this.drawTile(frame.gfx, x, y, frame.fgc, frame.bgc);

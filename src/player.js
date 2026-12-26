@@ -215,7 +215,7 @@ class Player {
             return null;
 
         const tileIndex = this.currentRoom.layout[y * display.cols + x];
-        return this.currentRoom["tile" + tileIndex] ?? null;
+        return this.currentRoom.tiles[tileIndex] ?? null;
     }
 
     getTileTypeAt(x, y) {
