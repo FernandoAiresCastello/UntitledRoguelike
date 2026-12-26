@@ -1,8 +1,8 @@
 -------------------------------------------------------------------------------
 Basic:
 -------------------------------------------------------------------------------
-- Replace the text in most buttons with material design icons or similar icon set, with tooltips containing the text
 - Add a button to the main menu to restore the editor to a default state, just like refreshing the page
+- Replace the text in most buttons with material design icons or similar icon set, with tooltips containing the text
 
 -------------------------------------------------------------------------------
 Medium:

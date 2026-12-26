@@ -94,8 +94,8 @@ const RobotTemplates = Object.freeze({
 
         await ui.say(`The wise old man says:\n\n` +
             `You have walked ${player.steps} steps.\n` + 
-            `You have been playing for ${elapsedTime}.\n` +
-            `You have visited ${visitedRoomCount} out of ${roomCount} locations.`
+            `You have visited ${visitedRoomCount} out of ${roomCount} locations.\n` +
+            `You have been playing for ${elapsedTime}.`
         );
     }
 }),

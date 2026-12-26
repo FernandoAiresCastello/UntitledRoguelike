@@ -268,7 +268,7 @@ rooms.goldVault = {
 //-----------------------------------------------------------------------------
 rooms.battleArena1 = {
 	name: "Battle Arena 1",
-	description: "",
+	description: "Test your might in this enemy-filled arena.",
 	exits: {
 		east: "Battle Arena 2",
 		south: "Debug Forest - West"
@@ -324,7 +324,7 @@ rooms.battleArena1 = {
 //-----------------------------------------------------------------------------
 rooms.battleArena2 = {
 	name: "Battle Arena 2",
-	description: "",
+	description: "Test your might in this enemy-filled arena.",
 	exits: {
 		west: "Battle Arena 1"
 	},
