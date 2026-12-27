@@ -16,7 +16,8 @@ function main() {
 		player.setWeapon("Debug Sword", [50, 50], false);
 		player.setMaxHealthAndRestoreFull(100);
 		player.setGold(1000);
-		player.addToInventory(new Item(ItemType.SCROLL_OF_ARES));
+		player.addToInventory(new Item(ItemType.ENEMY_REVEAL));
+		player.addToInventory(new Item(ItemType.ENEMY_RESPAWN));
 	} else {
 		player.setWeapon("Bare hands", [0, 1], false);
 	}

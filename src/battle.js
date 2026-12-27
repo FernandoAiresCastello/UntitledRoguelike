@@ -6,6 +6,9 @@ class Battle {
     enemyMissRate = 15;
 
     async engageEnemy(enemy) {
+        if (enemy.defeated)
+            return;
+
         if (enemy.visible !== true) {
             enemy.visible = true;
 
@@ -74,15 +77,15 @@ class Battle {
     }
 
     async onEnemyDefeated(enemy) {
+        
+        enemy.defeated = true;
+        enemy.visible = false;
+        player.enemiesDefeated++;
+
         if (enemy.defeatMessage) {
             await ui.say(enemy.defeatMessage);
         } else {
             await ui.say(`${enemy.name} is defeated!`);
-        }
-
-        if (!game.removeObjectFromRoom(player.currentRoom, enemy)) {
-            await ui.say(`${enemy.name} is no longer in this room.`);
-            return;
         }
 
         if (enemy.gold) {

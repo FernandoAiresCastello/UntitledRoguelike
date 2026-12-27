@@ -25,6 +25,9 @@ class Player {
     }
     status = PlayerStatus.NORMAL;
     color = "#ffffb0";
+    
+    enemiesDefeated = 0;
+    deathCount = 0;
 
     draw() {
         let tile;
@@ -188,7 +191,7 @@ class Player {
             }
         }
 
-        if ((!object || !object.solid) && object?.type !== ObjectType.ENEMY) {
+        if (object?.type === ObjectType.ENEMY ? object.defeated === true : (!object || !object.solid)) {
             this.x = nextX;
             this.y = nextY;
             this.steps++;
@@ -313,6 +316,9 @@ class Player {
     }
 
     async die() {
+        
+        this.deathCount++;
+
         await ui.sayColor("R.I.P. You have died...", ui.messageColors.red);
         await util.pause(5000);
 

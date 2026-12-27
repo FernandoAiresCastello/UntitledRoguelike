@@ -26,7 +26,8 @@ const ItemType = Object.freeze({
     WOODEN_SWORD: "wooden_sword",
     IRON_SWORD: "iron_sword",
     MAX_TONIC: "max_tonic",
-    SCROLL_OF_ARES: "scroll_of_ares"
+    ENEMY_REVEAL: "enemy_reveal",
+    ENEMY_RESPAWN: "enemy_respawn",
 });
 
 const ItemTemplates = Object.freeze({
@@ -78,15 +79,27 @@ const ItemTemplates = Object.freeze({
     }
 }),
 //-----------------------------------------------------------------------------
-[ItemType.SCROLL_OF_ARES]: Object.freeze({
-    name: "Scroll Of Ares",
+[ItemType.ENEMY_REVEAL]: Object.freeze({
+    name: "Enemy Reveal",
     tile: {
         frame0: { gfx: "3f627e427e46fc00", fgc: "#f0d540" }
     },
     description: "A magic scroll that reveals all enemies in the current location.",
     onPlayerUse: function() {
         game.revealAllEnemies(player.currentRoom);
-        ui.say("All enemies have been revealed!");
+        ui.say("All enemies in the this location have been revealed!");
+    }
+}),
+//-----------------------------------------------------------------------------
+[ItemType.ENEMY_RESPAWN]: Object.freeze({
+    name: "Enemy Respawn",
+    tile: {
+        frame0: { gfx: "3f627e427e46fc00", fgc: "#f0d540" }
+    },
+    description: "A magic scroll that respawns all defeated enemies back with full health.",
+    onPlayerUse: function() {
+        game.respawnAllEnemies(player.currentRoom);
+        ui.say("All enemies in this location have respawned!");
     }
 }),
 //-----------------------------------------------------------------------------

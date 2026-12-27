@@ -122,8 +122,22 @@ class Game {
 			return;
 
 		for (const object of room.objects) {
-			if (object.type === ObjectType.ENEMY)
+			if (object.type === ObjectType.ENEMY && !object.defeated) {
 				object.visible = true;
+			}
+		}
+	}
+
+	respawnAllEnemies(room) {
+		if (!Array.isArray(room?.objects))
+			return;
+
+		for (const object of room.objects) {
+			if (object.type === ObjectType.ENEMY && object.defeated) {
+				object.visible = true;
+				object.defeated = false;
+				object.health = object.initialHealth;
+			}
 		}
 	}
 }

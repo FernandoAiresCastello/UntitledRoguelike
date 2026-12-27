@@ -16,6 +16,7 @@ class Enemy {
             options,
             { type: ObjectType.ENEMY, enemyType, x, y }
         );
+        this.initialHealth = this.health;
     }
 }
 //-----------------------------------------------------------------------------
