@@ -364,20 +364,20 @@ rooms.battleArena2 = {
 //-----------------------------------------------------------------------------
 rooms.strangeIsland = {
 	name: "Strange Island",
-	description: undefined,
-	exits: { north: undefined, east: undefined, south: undefined, west: undefined },
+	description: null,
+	exits: { north: null, east: null, south: null, west: null },
 	tiles: [
 		{
 			frame0: { gfx: "1c7482838141311f", fgc: "#0324C6", bgc: "#1F3393" },
 			frame1: { gfx: "70d10a0e0605c47c", fgc: "#0324C6", bgc: "#1F3393" },
 			solid: false,
-			damage: undefined
+			damage: null
 		},
 		{
 			frame0: { gfx: "c1472c38303ec381", fgc: "#5B1753", bgc: "#471641" },
-			frame1: undefined,
+			frame1: null,
 			solid: false,
-			damage: undefined
+			damage: null
 		}
 	],
 	layout: [
@@ -393,7 +393,7 @@ rooms.strangeIsland = {
 		0,0,1,1,1,0,0,0,0,0,0,
 		0,0,0,0,0,0,0,0,0,0,0
 	],
-	roomDamage: undefined,
+	roomDamage: null,
 	objects: []
 }
 //-----------------------------------------------------------------------------

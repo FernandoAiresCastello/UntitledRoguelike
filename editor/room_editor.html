@@ -580,14 +580,15 @@
 
   // hex uses the same format as the Hexadecimal field; fg paints 1s, bg paints 0s
   const blankImage = () => ({ hex: '0000000000000000', fg: '#000000', bg: '#FFFFFF' });
-  const blankRow = () => [blankImage()];
+  const blankRow = () => Object.assign([blankImage()], { extra: { damage: null } });
   const presets = [blankRow()];
   let selected = -1; // tile (row) index of the selected frame, -1 for none
   let selectedFrame = 0; // 0 or 1 within that tile
   const presetBody = $('presets').tBodies[0];
 
   const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-  function toHex(color = '#FFFFFF') {
+  function toHex(color) {
+    color ??= '#FFFFFF';
     probe.clearRect(0, 0, 1, 1);
     probe.fillStyle = color;
     probe.fillRect(0, 0, 1, 1);
@@ -595,7 +596,8 @@
     return '#' + rgb.map(n => n.toString(16).padStart(2, '0')).join('').toUpperCase();
   }
 
-  function thumbnail({ hex, fg, bg = '#FFFFFF' }) {
+  function thumbnail({ hex, fg, bg }) {
+    bg ??= '#FFFFFF';
     const image = document.createElement('canvas');
     image.width = image.height = SIZE;
     const out = image.getContext('2d');
@@ -764,7 +766,8 @@
   // ---------- Export ----------
 
   // Room fields the app does not edit, kept from the last import
-  let room = {};
+  // a new room starts with null in the fields the app cannot edit
+  let room = { description: null, exits: { north: null, east: null, south: null, west: null }, roomDamage: null };
   $('room-name').addEventListener('input', e => room.name = e.target.value || undefined);
 
   // the exported key: rooms.id, or rooms["id"] when the id is not a plain identifier
@@ -775,6 +778,7 @@
 
   // Writes a value as a JavaScript literal; flat objects stay on one line
   function literal(value, indent) {
+    if (value === undefined) return 'null'; // the export never contains undefined
     if (value instanceof Code) return value.text;
     if (typeof value === 'string') return JSON.stringify(value);
     if (value === null || typeof value !== 'object') return String(value);
@@ -798,9 +802,9 @@
   function exportText() {
     const { name, description, exits, objects = [], roomDamage, visited, ...others } = room; // visited is dropped
     const tiles = presets.map(frames => {
-      const { solid = false, damage, ...rest } = frames.extra ?? {};
+      const { solid = false, damage, frame1: noFrame1, ...rest } = frames.extra ?? {};
       return {
-        frame0: frameOf(frames[0]), frame1: frameOf(frames[1]),
+        frame0: frameOf(frames[0]), frame1: frameOf(frames[1]) ?? noFrame1,
         solid, damage: damageOf(damage, ['msg', 'amount']), ...rest
       };
     });
@@ -810,7 +814,7 @@
     }
     const fields = {
       name, description,
-      exits: { north: undefined, east: undefined, south: undefined, west: undefined, ...exits },
+      exits: exits === null ? null : { north: undefined, east: undefined, south: undefined, west: undefined, ...exits },
       tiles, layout: null,
       roomDamage: damageOf(roomDamage, ['msg', 'amount', 'steps']), objects, ...others
     };
@@ -925,13 +929,13 @@
     const color = c => typeof c === 'string' && CSS.supports('color', c);
     const parsed = tiles.map((tile, i) => {
       const { frame0, frame1, ...extra } = tile ?? {};
-      const frames = (frame1 === undefined ? [frame0] : [frame0, frame1]).map((f, n) => {
+      const frames = (frame1 === undefined || frame1 === null ? [frame0] : [frame0, frame1]).map((f, n) => {
         const { gfx, fgc, bgc, ...rest } = f ?? {};
-        check(/^[0-9a-f]{16}$/i.test(gfx) && color(fgc) && (bgc === undefined || color(bgc)),
+        check(/^[0-9a-f]{16}$/i.test(gfx) && color(fgc) && (bgc === undefined || bgc === null || color(bgc)),
           `Tile ${i}, frame${n}: needs gfx (16 hex digits), fgc (a CSS color) and, optionally, bgc.`);
         return { hex: gfx, fg: fgc, bg: bgc, extra: rest };
       });
-      frames.extra = extra;
+      frames.extra = frame1 === null ? { ...extra, frame1 } : extra;
       return frames;
     });
     const cellsIn = layout ?? new Array(TILES * TILES).fill(undefined);

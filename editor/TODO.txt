@@ -1,8 +1,6 @@
 -------------------------------------------------------------------------------
 High priority:
 -------------------------------------------------------------------------------
-- Allow editing room description, exits and room damage
-- Allow editing tile properties (solid, damage)
 
 -------------------------------------------------------------------------------
 Medium priority:
@@ -12,6 +10,6 @@ Medium priority:
 -------------------------------------------------------------------------------
 Low priority:
 -------------------------------------------------------------------------------
-- Make the "Tile editor" and "Colors" panels hidden by default, and show them only when double clicking a tile preset
-
+- Allow editing room description, exits and room damage
+- Allow editing tile properties (solid, damage)
 - Add a new "mode" to the editor to allow me to edit and place objects into the room
