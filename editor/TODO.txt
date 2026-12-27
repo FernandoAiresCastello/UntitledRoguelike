@@ -1,7 +1,6 @@
 -------------------------------------------------------------------------------
 High priority:
 -------------------------------------------------------------------------------
-- Display an indicator to the side of each tile in the tileset to show if it's solid or not, and if it has damage data or not
 
 -------------------------------------------------------------------------------
 Medium priority:

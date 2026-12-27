@@ -57,12 +57,12 @@
   .copy { display: inline-grid; place-items: center; padding: 3px; border: 0; background: none; }
   #presets { width: 100%; border-collapse: collapse; text-align: center; border: 1px solid color-mix(in srgb, var(--line) 50%, transparent); }
   #presets th, #presets td { padding: 5px; border-bottom: 1px solid color-mix(in srgb, var(--line) 50%, transparent); }
-  /* vertical lines after "#" and before the properties column, none between F1 and F2 */
-  #presets tr > :nth-child(2), #presets tr > :nth-child(4) { border-left: 1px solid color-mix(in srgb, var(--line) 50%, transparent); }
+  /* vertical lines after "#", F2, S, and before the properties column */
+  #presets tr > :nth-child(2), #presets tr > :nth-child(4), #presets tr > :nth-child(5), #presets tr > :nth-child(6) { border-left: 1px solid color-mix(in srgb, var(--line) 50%, transparent); }
   #presets tr > :nth-child(2), #presets tr > :nth-child(3) { width: 64px; } /* F1 and F2 */
   #presets td.frame, #presets td.index { cursor: pointer; }
   /* Properties column hidden for now: delete this rule to show it again */
-  #presets tr > :nth-child(4) { display: none; }
+  #presets tr > :nth-child(6) { display: none; }
   #presets td.selected { background: color-mix(in srgb, var(--focus) 30%, transparent); box-shadow: inset 0 0 0 2px var(--focus); }
   #presets canvas { display: block; margin: 0 auto; width: 32px; height: 32px; image-rendering: pixelated; border: 1px solid var(--line); box-sizing: content-box; }
   button:disabled { opacity: 0.5; cursor: default; }
@@ -159,7 +159,7 @@
       <button type="button" id="remove-frame" title="Remove F2" aria-label="Remove F2"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="1.5"/><path d="M6 3v14M14 3v14M3 7h3M3 10h3M3 13h3M14 7h3M14 10h3M14 13h3"/><path d="M8 10h4"/></svg></button>
     </div>
     <table id="presets">
-      <thead><tr><th>#</th><th>F1</th><th>F2</th><th aria-label="Properties"></th></tr></thead>
+      <thead><tr><th>#</th><th>F1</th><th>F2</th><th title="Solid">S</th><th title="Damage">D</th><th aria-label="Properties"></th></tr></thead>
       <tbody></tbody>
     </table>
   </section>
@@ -580,7 +580,7 @@
 
   // hex uses the same format as the Hexadecimal field; fg paints 1s, bg paints 0s
   const blankImage = () => ({ hex: '0000000000000000', fg: '#000000', bg: '#FFFFFF' });
-  const blankRow = () => Object.assign([blankImage()], { extra: { damage: null } });
+  const blankRow = () => Object.assign([blankImage()], { extra: { solid: false, damage: null } });
   const presets = [blankRow()];
   let selected = -1; // tile (row) index of the selected frame, -1 for none
   let selectedFrame = 0; // 0 or 1 within that tile
@@ -699,7 +699,24 @@
           if (e.key === 'Enter') showEditor(true);
         });
       });
-      // no action yet: will edit tile properties such as solid and damage
+      const solidCell = row.insertCell();
+      const solid = document.createElement('input');
+      solid.type = 'checkbox';
+      solid.checked = images.extra.solid;
+      solid.title = 'Solid';
+      solid.setAttribute('aria-label', `Tile ${index} is solid`);
+      solid.addEventListener('change', () => { images.extra.solid = solid.checked; });
+      solidCell.appendChild(solid);
+
+      const damageCell = row.insertCell();
+      const damage = document.createElement('input');
+      damage.type = 'checkbox';
+      damage.checked = images.extra.damage !== null && images.extra.damage !== undefined;
+      damage.disabled = true;
+      damage.title = 'Damage';
+      damage.setAttribute('aria-label', `Tile ${index} has damage`);
+      damageCell.appendChild(damage);
+
       const properties = document.createElement('button');
       properties.type = 'button';
       properties.className = 'properties';
@@ -929,13 +946,14 @@
     const color = c => typeof c === 'string' && CSS.supports('color', c);
     const parsed = tiles.map((tile, i) => {
       const { frame0, frame1, ...extra } = tile ?? {};
+      check(extra.solid === undefined || typeof extra.solid === 'boolean', `Tile ${i}: "solid" must be true or false.`);
       const frames = (frame1 === undefined || frame1 === null ? [frame0] : [frame0, frame1]).map((f, n) => {
         const { gfx, fgc, bgc, ...rest } = f ?? {};
         check(/^[0-9a-f]{16}$/i.test(gfx) && color(fgc) && (bgc === undefined || bgc === null || color(bgc)),
           `Tile ${i}, frame${n}: needs gfx (16 hex digits), fgc (a CSS color) and, optionally, bgc.`);
         return { hex: gfx, fg: fgc, bg: bgc, extra: rest };
       });
-      frames.extra = frame1 === null ? { ...extra, frame1 } : extra;
+      frames.extra = { ...extra, solid: extra.solid ?? false, ...(frame1 === null ? { frame1 } : {}) };
       return frames;
     });
     const cellsIn = layout ?? new Array(TILES * TILES).fill(undefined);
