@@ -41,7 +41,7 @@ rooms.debugHub = {
 		new Robot(RobotType.WARP, 7, 3, { destRoom: "Strange Island", destX: 5, destY: 9, instant: true }),
 		new Robot(RobotType.WARP, 9, 3, { destRoom: "Spider Lair", destX: 5, destY: 10, instant: true }),
 
-		new Robot(RobotType.WARP, 1, 5, { destRoom: "", destX: 5, destY: 9, instant: true }),
+		new Robot(RobotType.WARP, 1, 5, { destRoom: "Lost Woods", destX: 5, destY: 5, instant: true }),
 		new Robot(RobotType.WARP, 3, 5, { destRoom: "", destX: 5, destY: 9, instant: true }),
 		new Robot(RobotType.WARP, 5, 5, { destRoom: "", destX: 5, destY: 9, instant: true }),
 		new Robot(RobotType.WARP, 7, 5, { destRoom: "", destX: 5, destY: 9, instant: true }),
@@ -154,6 +154,53 @@ rooms.debugForestEast = {
 	]
 }
 //-----------------------------------------------------------------------------
+rooms.lostWoods = {
+	name: "Lost Woods",
+	exits: { north: "Lost Woods", east: "Lost Woods", south: "Lost Woods", west: "Lost Woods" },
+	tiles: [
+		{
+			frame0: { gfx: "0008004000040000", fgc: "#338800", bgc: "#006611" },
+			frame1: null,
+			solid: false,
+			damage: null
+		},
+		{
+			frame0: { gfx: "3c7eff7e3c181800", fgc: "#338800", bgc: "#006611" },
+			frame1: null,
+			solid: true,
+			damage: null
+		},
+		{
+			frame0: { gfx: "c0380601c0380601", fgc: "#0066dd", bgc: "#0044cc" },
+			frame1: { gfx: "0601c0380601c038", fgc: "#0066dd", bgc: "#0044cc" },
+			solid: false,
+			damage: null
+		},
+		{
+			frame0: { gfx: "0060f060060f0600", fgc: "#936075", bgc: "#006611" },
+			frame1: { gfx: "60f060000c1e0c00", fgc: "#936075", bgc: "#006611" },
+			solid: false,
+			damage: null
+		}
+	],
+	layout: [
+		1,1,1,1,1,0,1,1,1,1,1,
+		1,1,1,1,3,0,0,1,1,1,1,
+		1,1,1,1,3,0,3,1,1,1,1,
+		1,1,1,1,0,0,0,1,1,1,1,
+		1,3,3,3,0,0,0,0,0,0,1,
+		0,0,0,0,0,0,0,0,0,0,0,
+		1,0,0,0,0,0,0,0,3,3,1,
+		1,1,1,1,3,0,0,1,1,1,1,
+		1,1,1,1,3,0,3,1,1,1,1,
+		1,1,1,1,0,0,3,1,1,1,1,
+		1,1,1,1,1,0,1,1,1,1,1
+	],
+	roomDamage: null,
+	objects: [
+	]
+}
+//-----------------------------------------------------------------------------
 rooms.darkVoid = {
 	name: "Void",
 	description: "You are in a dark, empty void.",
@@ -208,7 +255,7 @@ rooms.wiseOldManHut = {
 	exits: {},
 	tiles: [
 		{
-			frame0: { gfx: "0000000000000000", fgc: "#FFFFFF", bgc: "#0F0F0F" },
+			frame0: { gfx: "0000000000000000", fgc: "#FFFFFF", bgc: "#0084ff" },
 		},
 		{
 			frame0: { gfx: "fc86b5b484fc4221", fgc: "#FF9900", bgc: "#A7811A" }, solid: true,

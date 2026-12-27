@@ -1,4 +1,3 @@
-- Spider Lair: a labyrinth filled with spider enemies
 - Pillars: a room filled with solid pillars and enemies between them
 - Fool's Cache: a room filled with fake light orbs, where only one is a real light orb
 - Ox Bel Ha: a winding, branching underwater passage filled with algae, treasure and enemies. the player loses oxygen as he moves around
