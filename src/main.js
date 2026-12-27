@@ -12,14 +12,17 @@ game.debugMode = true;
 
 function main() {
 
+	player.setWeapon("Bare hands", [0, 1], false);
+
 	if (game.debugMode) {
-		player.setWeapon("Debug Sword", [50, 50], false);
 		player.setMaxHealthAndRestoreFull(100);
 		player.setGold(1000);
+		player.addToInventory(new Item(ItemType.DEBUG_SWORD));
+		player.addToInventory(new Item(ItemType.WOODEN_SWORD));
+		player.addToInventory(new Item(ItemType.IRON_SWORD));
 		player.addToInventory(new Item(ItemType.ENEMY_REVEAL));
 		player.addToInventory(new Item(ItemType.ENEMY_RESPAWN));
 	} else {
-		player.setWeapon("Bare hands", [0, 1], false);
 	}
 	
 	ui.updateInventory(player.inventory);

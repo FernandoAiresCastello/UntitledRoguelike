@@ -23,6 +23,7 @@ const ItemType = Object.freeze({
     SHOVEL: "shovel",
     POTION: "potion",
     SILVER_KEY: "silver_key",
+    DEBUG_SWORD: "debug_sword",
     WOODEN_SWORD: "wooden_sword",
     IRON_SWORD: "iron_sword",
     MAX_TONIC: "max_tonic",
@@ -109,6 +110,17 @@ const ItemTemplates = Object.freeze({
         frame0: { gfx: "00386c3810181000", fgc: "#b3b1ad" }
     },
     description: "A silver key to unlock a silver door."
+}),
+//-----------------------------------------------------------------------------
+[ItemType.DEBUG_SWORD]: Object.freeze({
+    name: "Debug Sword",
+    tile: {
+        frame0: { gfx: "03070e1cb8706090", fgc: "#ffffff" }
+    },
+    description: "A sword for debugging purposes.",
+    onPlayerUse: function() {
+        player.setWeapon(this.name, [50, 50]);
+    }
 }),
 //-----------------------------------------------------------------------------
 [ItemType.WOODEN_SWORD]: Object.freeze({

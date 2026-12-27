@@ -26,7 +26,8 @@ const EnemyType = Object.freeze({
     GOBLIN: "goblin",
     BLACK_GOBLIN: "black_goblin",
     GOBLIN_GUARD: "goblin_guard",
-    GIANT_SPIDER: "giant_spider"
+    GIANT_SPIDER: "giant_spider",
+    GIANT_SPIDER_QUEEN: "spider_queen"
 });
 
 const EnemyTemplates = Object.freeze({
@@ -37,7 +38,7 @@ const EnemyTemplates = Object.freeze({
     tile: {
         frame0: { gfx: "3c72f9fdfd7d7ffe", fgc: "#00ffff" }
     },
-    health: 2,
+    health: 1,
     gold: 2,
     attacks: [
         { name: "Splash", damage: [1, 3] }
@@ -49,7 +50,7 @@ const EnemyTemplates = Object.freeze({
     tile: {
         frame0: { gfx: "3c72f9fdfd7d7ffe", fgc: "#00ff00" }
     },
-    health: 3,
+    health: 2,
     gold: 5,
     attacks: [
         { name: "Acid Splash", damage: [2, 4] }
@@ -66,6 +67,19 @@ const EnemyTemplates = Object.freeze({
     attacks: [
         { name: "Bite", damage: [4, 7] },
         { name: "Silk Web", damage: [1, 3] }
+    ]
+}),
+//-----------------------------------------------------------------------------
+[EnemyType.GIANT_SPIDER_QUEEN]: Object.freeze({
+    name: "Giant Spider Queen",
+    tile: {
+        frame0: { gfx: "42a5187ebd182400", fgc: "#400000" }
+    },
+    health: 20,
+    gold: 50,
+    attacks: [
+        { name: "Venom Bite", damage: [15, 25] },
+        { name: "Queen Spider's Embrace", damage: [25, 30] }
     ]
 }),
 //-----------------------------------------------------------------------------
