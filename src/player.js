@@ -34,7 +34,7 @@ class Player {
 
     draw() {
         let tile;
-        if (this.status === PlayerStatus.NORMAL && this.health > 0) {
+        if (this.status === PlayerStatus.NORMAL && this.health > 0 && this.oxygen > 0) {
             tile = "3c7edbffdbe77e3c";
         } else {
             tile = "3c7edbffe7db7e3c";
@@ -405,6 +405,7 @@ class Player {
 
         // restore max health
         this.health = this.maxHealth;
+        this.oxygen = this.maxOxygen;
         ui.updateStatus(this);
         await ui.say("Your guardian angel brings you back from the dead in a familiar location.");
 
