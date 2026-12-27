@@ -19,6 +19,8 @@ class Player {
     gold = 0;
     health = 10;
     maxHealth = 10;
+    oxygen = 10;
+    maxOxygen = 10;
     weapon = {
         name: "Nothing",
         damage: [0, 0]
@@ -28,6 +30,7 @@ class Player {
     
     enemiesDefeated = 0;
     deathCount = 0;
+
 
     draw() {
         let tile;
@@ -150,6 +153,36 @@ class Player {
         }
 
         return false;
+    }
+
+    async loseOxygen(amount) {
+        if (this.oxygen <= 0)
+            return false;
+
+        this.oxygen = Math.max(0, this.oxygen - amount);
+        ui.updateStatus(this);
+
+        if (this.oxygen <= 0) {
+            await this.die();
+            return true;
+        }
+
+        return false;
+    }
+
+    restoreOxygen(amount) {
+        this.oxygen = Math.min(this.oxygen + amount, this.maxOxygen);
+        ui.updateStatus(this);
+    }
+
+    restoreAllOxygen() {
+        this.oxygen = this.maxOxygen;
+        ui.updateStatus(this);
+    }
+
+    increaseMaxOxygen(amount) {
+        this.maxOxygen += amount;
+        ui.updateStatus(this);
     }
 
     move(dx, dy) {
@@ -288,9 +321,20 @@ class Player {
             || roomDamage.steps <= 0 || this.steps % roomDamage.steps !== 0)
             return;
 
-        await ui.say(roomDamage.msg);
-        await ui.sayColor(`You receive ${roomDamage.amount} damage.`, ui.messageColors.red);
-        await this.receiveDamage(roomDamage.amount);
+        if (roomDamage.type !== "health" && roomDamage.type !== "oxygen")
+            throw new Error(`Invalid room damage type: ${roomDamage.type}`);
+
+        if (roomDamage.msg) {
+            await ui.say(roomDamage.msg);
+        }
+
+        if (roomDamage.type === "health") {
+            await ui.sayColor(`You receive ${roomDamage.amount} damage.`, ui.messageColors.red);
+            await this.receiveDamage(roomDamage.amount);
+        } else {
+            await ui.sayColor(`You lose ${roomDamage.amount} oxygen.`, ui.messageColors.red);
+            await this.loseOxygen(roomDamage.amount);
+        }
     }
 
     useItem(item) {

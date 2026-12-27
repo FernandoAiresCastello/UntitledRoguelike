@@ -4,6 +4,7 @@ class Ui {
 	areaNameBox = null;
 	inventoryList = null;
 	statusHealth = null;
+	statusOxygen = null;
 	statusGold = null;
 	statusWeapon = null;
 	statusStatus = null;
@@ -26,6 +27,7 @@ class Ui {
 		this.areaNameBox = document.querySelector("#areaNameTd");
 		this.inventoryList = document.querySelector("#inventoryList");
 		this.statusHealth = document.querySelector("#statusHealth");
+		this.statusOxygen = document.querySelector("#statusOxygen");
 		this.statusGold = document.querySelector("#statusGold");
 		this.statusWeapon = document.querySelector("#statusWeapon");
 		this.statusStatus = document.querySelector("#statusStatus");
@@ -55,6 +57,7 @@ class Ui {
 
 	updateStatus(player) {
 		this.statusHealth.textContent = `Health: ${player.health}/${player.maxHealth}`;
+		this.statusOxygen.textContent = `Oxygen: ${player.oxygen}/${player.maxOxygen}`;
 		this.statusGold.textContent = `Gold: ${player.gold}`;
 		this.statusWeapon.textContent = `Weapon: ${player.weapon.name}`;
 		this.statusStatus.textContent = `Status: ${player.status}`;

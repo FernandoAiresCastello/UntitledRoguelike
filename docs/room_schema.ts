@@ -39,6 +39,7 @@ export class RoomDamage {
 	declare msg: string; // Required message displayed when periodic room damage occurs.
 	declare amount: number; // Required amount of damage dealt.
 	declare steps: number; // Required positive integer interval measured in player steps.
+	declare type: "health" | "oxygen"; // Required resource affected by periodic room damage.
 }
 
 export class RoomObject {

@@ -42,7 +42,7 @@ rooms.debugHub = {
 		new Robot(RobotType.WARP, 9, 3, { destRoom: "Spider Lair", destX: 5, destY: 10, instant: true }),
 
 		new Robot(RobotType.WARP, 1, 5, { destRoom: "Lost Woods", destX: 5, destY: 5, instant: true }),
-		new Robot(RobotType.WARP, 3, 5, { destRoom: "", destX: 5, destY: 9, instant: true }),
+		new Robot(RobotType.WARP, 3, 5, { destRoom: "Ox Bel Ha", destX: 5, destY: 5, instant: true }),
 		new Robot(RobotType.WARP, 5, 5, { destRoom: "", destX: 5, destY: 9, instant: true }),
 		new Robot(RobotType.WARP, 7, 5, { destRoom: "", destX: 5, destY: 9, instant: true }),
 		new Robot(RobotType.WARP, 9, 5, { destRoom: "", destX: 5, destY: 9, instant: true }),
@@ -227,7 +227,7 @@ rooms.darkVoid = {
 		0,0,0,0,0,0,0,0,0,0,0,
 		0,0,0,0,0,0,0,0,0,0,0
 	],
-	roomDamage: { msg: "The darkness consumes your soul...", amount: 1, steps: 3 },
+	roomDamage: { msg: "The darkness consumes your soul...", amount: 1, steps: 3, type: "health" },
 	objects: [
 	]
 }
@@ -524,6 +524,48 @@ rooms.spiderLair = {
 		new Enemy(EnemyType.GIANT_SPIDER, 2, 9),
 		new Enemy(EnemyType.GIANT_SPIDER, 8, 9),
 		new Robot(RobotType.TREASURE_CHEST, 5, 5, { item: new Item(ItemType.POTION) })
+	]
+}
+//-----------------------------------------------------------------------------
+rooms.oxBelHa = {
+	name: "Ox Bel Ha",
+	description: "You swim deep under the sparkling blue waters.",
+	exits: { north: null, east: null, south: null, west: null },
+	tiles: [
+		{
+			frame0: { gfx: "0018184200060620", fgc: "#66C4DA", bgc: "#39ABCF" },
+			frame1: { gfx: "0060680002003030", fgc: "#66C4DA", bgc: "#39ABCF" },
+			solid: false,
+			damage: null
+		},
+		{
+			frame0: { gfx: "0004486c26624624", fgc: "#36E193", bgc: "#39ABCF" },
+			frame1: { gfx: "0020123664466224", fgc: "#36E193", bgc: "#39ABCF" },
+			solid: true,
+			damage: null
+		},
+		{
+			frame0: { gfx: "c0380601c0380601", fgc: "#3DC6F2", bgc: "#39ABCF" },
+			frame1: { gfx: "01c0380601c03806", fgc: "#3DC6F2", bgc: "#39ABCF" },
+			solid: false,
+			damage: null
+		}
+	],
+	layout: [
+		1,1,1,1,1,0,1,1,1,1,1,
+		1,0,2,2,2,2,2,2,2,0,1,
+		1,2,1,1,1,1,1,1,1,1,1,
+		1,2,1,2,2,2,2,2,2,0,1,
+		2,2,1,2,1,1,1,1,1,2,2,
+		1,2,2,2,1,0,2,2,1,2,1,
+		1,2,1,2,1,1,1,2,1,2,1,
+		1,2,1,0,2,2,1,2,1,2,1,
+		1,2,1,1,1,1,1,2,1,2,1,
+		1,0,2,2,2,2,2,2,2,0,1,
+		1,1,1,1,1,1,1,1,1,1,1
+	],
+	roomDamage: { amount: 3, steps: 5, type: "oxygen" },
+	objects: [
 	]
 }
 //-----------------------------------------------------------------------------
