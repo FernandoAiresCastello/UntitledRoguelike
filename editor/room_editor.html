@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Binary Tile Painter</title>
+<title>Untitled Roguelike - Room Editor</title>
 <style>
   :root {
     color-scheme: light;
@@ -61,9 +61,8 @@
   #presets td.selected { background: color-mix(in srgb, var(--focus) 30%, transparent); box-shadow: inset 0 0 0 2px var(--focus); }
   #presets canvas { display: block; margin: 0 auto; width: 32px; height: 32px; image-rendering: pixelated; border: 1px solid var(--line); box-sizing: content-box; }
   button:disabled { opacity: 0.5; cursor: default; }
-  #room-tools { position: relative; justify-content: center; }
-  .group { display: grid; gap: 8px; margin: 0; padding: 4px 8px 8px; border: 1px solid color-mix(in srgb, var(--line) 50%, transparent); border-radius: 4px; }
-  .group legend { padding: 0 4px; font-size: 12px; opacity: 0.8; }
+  /* buttons at the left edge of the canvas, checkboxes at the right edge */
+  #room-tools { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin: 0 auto; }
   dialog { width: min(640px, 92vw); padding: 16px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
   dialog[open] { display: grid; gap: 10px; }
   dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
@@ -73,6 +72,12 @@
   #export-close { justify-self: end; }
   #import-error { color: #d9362b; }
   #import-error:empty { display: none; }
+  .icon { display: block; margin: 0 auto; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  /* icon-only buttons: just big enough for the icon, centered under the grid */
+  .row button:has(.icon), .side .row button:has(.icon) { flex: none; padding: 2px; }
+  .row.icons { justify-content: center; gap: 4px; }
+  .row.labeled { justify-content: flex-start; }
+  .row.labeled span { width: 48px; }
   :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   #grid {
     display: grid; grid-template: repeat(8, 1fr) / repeat(8, 1fr); flex: none;
@@ -121,32 +126,25 @@
 </head>
 <body>
 <header id="menu">
+  <button type="button" id="new">New</button>
   <button type="button" id="export">Export</button>
   <button type="button" id="import">Import</button>
 </header>
 <main>
   <section class="side">
-    <div class="title"><h2>Tile presets</h2><span class="help" tabindex="0" aria-label="Help" aria-describedby="tip-presets">?</span><span class="tip" role="tooltip" id="tip-presets">Click a frame to edit it, and click it again to stop editing.</span></div>
-    <fieldset class="group">
-      <legend>Tile</legend>
-      <div class="row">
-        <button type="button" id="add-row">Add tile</button>
-        <button type="button" id="remove-row">Remove tile</button>
-      </div>
-      <div class="row">
-        <button type="button" id="duplicate">Duplicate tile</button>
-      </div>
-    </fieldset>
-    <fieldset class="group">
-      <legend>Frames</legend>
-      <div class="row">
-        <button type="button" id="add-frame">Add F2</button>
-        <button type="button" id="remove-frame">Remove F2</button>
-      </div>
-      <div class="row">
-        <button type="button" id="copy-frame">Copy F1 to F2</button>
-      </div>
-    </fieldset>
+    <div class="title"><h2>Tileset</h2><span class="help" tabindex="0" aria-label="Help" aria-describedby="tip-presets">?</span><span class="tip" role="tooltip" id="tip-presets">Click a frame to edit it, and click it again to stop editing.</span></div>
+    <div class="row icons labeled" role="group" aria-label="Tiles">
+      <span>Tiles</span>
+        <button type="button" id="add-row" title="Add tile" aria-label="Add tile"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="1.5"/><path d="M10 7v6M7 10h6"/></svg></button>
+        <button type="button" id="duplicate" title="Duplicate tile" aria-label="Duplicate tile"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="11" height="11" rx="1.5"/><path d="M4 13H3V3a1 1 0 0 1 1-1h9v2"/></svg></button>
+        <button type="button" id="remove-row" title="Remove tile" aria-label="Remove tile"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="1.5"/><path d="M7 10h6"/></svg></button>
+    </div>
+    <div class="row icons labeled" role="group" aria-label="Frames">
+      <span>Frames</span>
+        <button type="button" id="add-frame" title="Add F2" aria-label="Add F2"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="1.5"/><path d="M6 3v14M14 3v14M3 7h3M3 10h3M3 13h3M14 7h3M14 10h3M14 13h3"/><path d="M10 8v4M8 10h4"/></svg></button>
+        <button type="button" id="copy-frame" title="Copy F1 to F2" aria-label="Copy F1 to F2"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="6.5" width="6" height="7"/><rect x="12.5" y="6.5" width="6" height="7" stroke-dasharray="2 1.5"/><path d="M8 10h3.5M10 8l2 2-2 2"/></svg></button>
+        <button type="button" id="remove-frame" title="Remove F2" aria-label="Remove F2"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="1.5"/><path d="M6 3v14M14 3v14M3 7h3M3 10h3M3 13h3M14 7h3M14 10h3M14 13h3"/><path d="M8 10h4"/></svg></button>
+    </div>
     <table id="presets">
       <thead><tr><th>#</th><th>F1</th><th>F2</th></tr></thead>
       <tbody></tbody>
@@ -156,21 +154,15 @@
   <section class="side">
     <div class="title"><h2>Tile editor</h2><span class="help" tabindex="0" aria-label="Help" aria-describedby="tip-editor">?</span><span class="tip" role="tooltip" id="tip-editor">Left button paints black, right button paints white.</span></div>
     <div id="grid" role="img" aria-label="8 by 8 tile"></div>
-    <div class="row">
-      <button type="button" id="fliph">Flip-H</button>
-      <button type="button" id="flipv">Flip-V</button>
-    </div>
-    <div class="row">
-      <button type="button" id="up">Shift up</button>
-      <button type="button" id="down">Shift down</button>
-    </div>
-    <div class="row">
-      <button type="button" id="left">Shift left</button>
-      <button type="button" id="right">Shift right</button>
-    </div>
-    <div class="row">
-      <button type="button" id="invert">Invert</button>
-      <button type="button" id="clear">Clear tile</button>
+    <div class="row icons">
+      <button type="button" id="fliph" title="Flip-H" aria-label="Flip-H"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v16"/><path d="M7 5v10H2z"/><path d="M13 5v10h5z" fill="currentColor"/></svg></button>
+      <button type="button" id="flipv" title="Flip-V" aria-label="Flip-V"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h16"/><path d="M5 7h10V2z"/><path d="M5 13h10v5z" fill="currentColor"/></svg></button>
+      <button type="button" id="up" title="Shift up" aria-label="Shift up"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17V4M5 9l5-5 5 5"/></svg></button>
+      <button type="button" id="down" title="Shift down" aria-label="Shift down"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13M5 11l5 5 5-5"/></svg></button>
+      <button type="button" id="left" title="Shift left" aria-label="Shift left"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H4M9 5l-5 5 5 5"/></svg></button>
+      <button type="button" id="right" title="Shift right" aria-label="Shift right"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5"/></svg></button>
+      <button type="button" id="invert" title="Invert" aria-label="Invert"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+      <button type="button" id="clear" title="Clear tile" aria-label="Clear tile"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M8 5V3h4v2M5 5l1 12h8l1-12M8 8v6M12 8v6"/></svg></button>
     </div>
     <div class="field">
       <div class="caption"><label for="hex">Hexadecimal</label><button type="button" class="copy" data-copy="hex" title="Copy" aria-label="Copy hexadecimal"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1"/><path d="M10.5 3.5v-1h-8v8h1"/></svg></button></div>
@@ -185,11 +177,11 @@
   <section class="side">
     <div class="title"><h2>Colors</h2><span class="help" tabindex="0" aria-label="Help" aria-describedby="tip-colors">?</span><span class="tip" role="tooltip" id="tip-colors">Left button sets the foreground, right button sets the background.</span></div>
     <div class="field color">
-      <div class="caption"><label for="fg">Foreground (black pixels)</label><button type="button" class="copy" data-copy="fg" title="Copy" aria-label="Copy foreground color"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1"/><path d="M10.5 3.5v-1h-8v8h1"/></svg></button></div>
+      <div class="caption"><label for="fg">Foreground</label><button type="button" class="copy" data-copy="fg" title="Copy" aria-label="Copy foreground color"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1"/><path d="M10.5 3.5v-1h-8v8h1"/></svg></button></div>
       <input type="text" id="fg" value="#000000" spellcheck="false" autocomplete="off"><i></i>
     </div>
     <div class="field color">
-      <div class="caption"><label for="bg">Background (white pixels)</label><button type="button" class="copy" data-copy="bg" title="Copy" aria-label="Copy background color"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1"/><path d="M10.5 3.5v-1h-8v8h1"/></svg></button></div>
+      <div class="caption"><label for="bg">Background</label><button type="button" class="copy" data-copy="bg" title="Copy" aria-label="Copy background color"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1"/><path d="M10.5 3.5v-1h-8v8h1"/></svg></button></div>
       <input type="text" id="bg" value="#FFFFFF" spellcheck="false" autocomplete="off"><i></i>
     </div>
     <button type="button" id="swap">Swap colors</button>
@@ -200,13 +192,17 @@
   </section>
 
   <section class="paint">
-    <div class="title"><h2>Room</h2><span class="help" tabindex="0" aria-label="Help" aria-describedby="tip-canvas">?</span><span class="tip" role="tooltip" id="tip-canvas">Left button places the selected tile, right button selects the tile under the cursor, middle button removes it.</span></div>
+    <div class="title"><h2>Room</h2><span class="help" tabindex="0" aria-label="Help" aria-describedby="tip-canvas">?</span><span class="tip" role="tooltip" id="tip-canvas">Left button places the selected tile, right button selects the tile under the cursor, middle button sets it back to tile 0.</span></div>
     <div id="stage"><canvas id="canvas" aria-label="Tile canvas"></canvas></div>
-    <div class="row" id="room-tools">
-      <label><input type="checkbox" id="lines" checked> Grid lines</label>
-      <label><input type="checkbox" id="indices"> Show indices</label>
-      <button type="button" id="fill">Fill room</button>
-      <button type="button" id="wipe">Clear room</button>
+    <div id="room-tools">
+      <div class="row">
+        <button type="button" id="fill" title="Fill room" aria-label="Fill room"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3l7 7-6 6a1 1 0 0 1-1.4 0L2 10.4A1 1 0 0 1 2 9l6-6zM2.5 10h12M8 3L6 1"/><path d="M17 12s1.8 2.4 1.8 3.6a1.8 1.8 0 0 1-3.6 0C15.2 14.400 17 12 17 12z" fill="currentColor"/></svg></button>
+        <button type="button" id="wipe" title="Clear room" aria-label="Clear room"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M8 5V3h4v2M5 5l1 12h8l1-12M8 8v6M12 8v6"/></svg></button>
+      </div>
+      <div class="row">
+        <label><input type="checkbox" id="lines" checked autocomplete="off"> Grid</label>
+        <label><input type="checkbox" id="indices" autocomplete="off"> Indices</label>
+      </div>
     </div>
   </section>
 </main>
@@ -448,8 +444,8 @@
 
   const canvas = $('canvas'), ctx = canvas.getContext('2d');
   const TILES = 11; // the grid is TILES x TILES
-  // Row-major cells, each holding an index into the tile presets, or null when empty
-  const map = new Array(TILES * TILES).fill(null);
+  // Row-major cells, each holding an index into the tile presets; never empty
+  const map = new Array(TILES * TILES).fill(0);
   const FRAME_MS = 500; // how long each animation frame is shown
   let phase = 0; // animation frame currently on the canvas: 0 or 1
   const bitmaps = new WeakMap(); // 8x8 rendering of each preset frame
@@ -465,6 +461,8 @@
       // editing a frame replaces its object, so a cached bitmap is never stale
       const image = presets[index][phase] || presets[index][0]; // one frame: no animation
       if (!bitmaps.has(image)) bitmaps.set(image, thumbnail(image));
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(left, top, size, size);
       ctx.imageSmoothingEnabled = false;
       ctx.drawImage(bitmaps.get(image), left, top, size, size);
     }
@@ -519,6 +517,7 @@
     canvas.style.width = canvas.style.height = shown + 'px';
     main.style.setProperty('--room', Math.max(240, shown + 2) + 'px');
     // pull the controls up so they sit right under the canvas, without resizing the stage
+    $('room-tools').style.width = Math.max(240, shown) + 'px';
     $('room-tools').style.top = shown - stage.clientHeight + 'px';
     redraw();
   }
@@ -544,7 +543,7 @@
     return ({ x, y }) => {
       if (x < 0 || y < 0 || x >= TILES || y >= TILES) return;
       if (button === 0 && selected < 0) return; // no preset to place
-      map[y * TILES + x] = button === 1 ? null : selected;
+      map[y * TILES + x] = button === 1 ? 0 : selected;
       drawCell(x, y);
     };
   });
@@ -556,7 +555,7 @@
   $('lines').addEventListener('change', redraw);
   $('indices').addEventListener('change', redraw);
   $('fill').addEventListener('click', () => { map.fill(selected); redraw(); });
-  $('wipe').addEventListener('click', () => { map.fill(null); redraw(); });
+  $('wipe').addEventListener('click', () => { map.fill(0); redraw(); });
 
   // ---------- Tile presets ----------
 
@@ -568,7 +567,16 @@
   let selectedFrame = 0; // 0 or 1 within that tile
   const presetBody = $('presets').tBodies[0];
 
-  function thumbnail({ hex, fg, bg }) {
+  const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  function toHex(color = '#FFFFFF') {
+    probe.clearRect(0, 0, 1, 1);
+    probe.fillStyle = color;
+    probe.fillRect(0, 0, 1, 1);
+    const rgb = [...probe.getImageData(0, 0, 1, 1).data.slice(0, 3)];
+    return '#' + rgb.map(n => n.toString(16).padStart(2, '0')).join('').toUpperCase();
+  }
+
+  function thumbnail({ hex, fg, bg = '#FFFFFF' }) {
     const image = document.createElement('canvas');
     image.width = image.height = SIZE;
     const out = image.getContext('2d');
@@ -608,7 +616,7 @@
     selected = -1; // nothing is written back while loading
     load([...image.hex].map(d => parseInt(d, 16).toString(2).padStart(4, '0')).join(''));
     colorFields.forEach(field => {
-      field.value = image[field.id];
+      field.value = toHex(image[field.id]);
       setColor(field, field.value);
     });
     selectFrame(index, frame);
@@ -623,7 +631,14 @@
     if (selected < 0) return;
     const hex = pixels.join('').match(/.{8}/g)
       .map(row => parseInt(row, 2).toString(16).padStart(2, '0')).join('');
-    const image = { hex, fg: colors.fg, bg: colors.bg };
+    // values that were not edited are kept exactly as imported (or missing)
+    const old = presets[selected][selectedFrame];
+    const image = {
+      ...old,
+      hex: old.hex.toLowerCase() === hex ? old.hex : hex,
+      fg: toHex(old.fg) === colors.fg ? old.fg : colors.fg,
+      bg: toHex(old.bg) === colors.bg ? old.bg : colors.bg
+    };
     presets[selected][selectedFrame] = image;
     presetBody.rows[selected].cells[selectedFrame + 1].replaceChildren(thumbnail(image));
     redraw();
@@ -679,7 +694,7 @@
 
   // appends a copy of the selected tile and selects it
   $('duplicate').addEventListener('click', () => {
-    presets.push(presets[selected].map(image => ({ ...image })));
+    presets.push(structuredClone(presets[selected])); // includes solid, damage, etc.
     selected = presets.length - 1;
     refreshFrames(selectedFrame);
     presetBody.rows[selected].scrollIntoView({ block: 'nearest' });
@@ -691,9 +706,9 @@
   });
   $('remove-row').addEventListener('click', () => {
     presets.splice(selected, 1);
-    // empty the cells that used this tile and renumber the ones after it
+    // cells that used this tile fall back to tile 0; renumber the ones after it
     map.forEach((index, i) => {
-      if (index === selected) map[i] = null;
+      if (index === selected) map[i] = 0;
       else if (index > selected) map[i] = index - 1;
     });
     const next = Math.min(selected, presets.length - 1);
@@ -705,17 +720,59 @@
 
   // ---------- Export ----------
 
-  // Builds the object literal; a tile without F2 has only frame0, an empty cell is -1
-  function exportText() {
-    const tileText = frames => '\t\t{\n' + frames.map((f, i) =>
-      `\t\t\tframe${i}: { gfx: "${f.hex}", fgc: "${f.fg}", bgc: "${f.bg}" },\n`).join('') + '\t\t}';
-    const rows = [];
-    for (let y = 0; y < TILES; y++) {
-      rows.push('\t\t' + map.slice(y * TILES, (y + 1) * TILES).map(i => i === null ? -1 : i).join(','));
+  // Room fields the app does not edit, kept from the last import
+  let room = {};
+  let roomKey = '.XXX'; // what follows "rooms": .name or ["name"]
+
+  // Writes a value as a JavaScript literal; flat objects stay on one line
+  function literal(value, indent) {
+    if (value instanceof Code) return value.text;
+    if (typeof value === 'string') return JSON.stringify(value);
+    if (value === null || typeof value !== 'object') return String(value);
+    const array = Array.isArray(value);
+    const items = array
+      ? Array.from(value, v => literal(v, indent + '\t'))
+      : Object.entries(value).map(([key, v]) =>
+          `${/^[A-Za-z_$][\w$]*$/.test(key) ? key : JSON.stringify(key)}: ${literal(v, indent + '\t')}`);
+    const [open, close] = array ? '[]' : '{}';
+    if (!items.length) return open + close;
+    if (!array && Object.values(value).every(v => v === null || typeof v !== 'object')) {
+      return `{ ${items.join(', ')} }`;
     }
-    return `\ttiles: [\n${presets.map(tileText).join(',\n')}\n\t],\n\tlayout: [\n${rows.join(',\n')}\n\t]`;
+    return `${open}\n${items.map(item => indent + '\t' + item).join(',\n')}\n${indent}${close}`;
   }
 
+  // Lists every field, so missing ones show up as undefined or as their default
+  const damageOf = (d, keys) => d && { ...Object.fromEntries(keys.map(k => [k, undefined])), ...d };
+  const frameOf = f => f && { gfx: f.hex, fgc: f.fg, bgc: f.bg, ...f.extra };
+
+  function exportText() {
+    const { name, description, exits, objects = [], roomDamage, visited, ...others } = room; // visited is dropped
+    const tiles = presets.map(frames => {
+      const { solid = false, damage, ...rest } = frames.extra ?? {};
+      return {
+        frame0: frameOf(frames[0]), frame1: frameOf(frames[1]),
+        solid, damage: damageOf(damage, ['msg', 'amount']), ...rest
+      };
+    });
+    const rows = [];
+    for (let y = 0; y < TILES; y++) {
+      rows.push('\t\t' + map.slice(y * TILES, (y + 1) * TILES).join(','));
+    }
+    const fields = {
+      name, description,
+      exits: { north: undefined, east: undefined, south: undefined, west: undefined, ...exits },
+      tiles, layout: null,
+      roomDamage: damageOf(roomDamage, ['msg', 'amount', 'steps']), objects, ...others
+    };
+    const body = Object.entries(fields).map(([key, value]) => {
+      const text = key === 'layout' ? `[\n${rows.join(',\n')}\n\t]` : literal(value, '\t');
+      return `\t${/^[A-Za-z_$][\w$]*$/.test(key) ? key : JSON.stringify(key)}: ${text}`;
+    }).join(',\n');
+    return `rooms${roomKey} = {\n${body}\n}`;
+  }
+
+  $('new').addEventListener('click', () => location.reload());
   $('export').addEventListener('click', () => {
     const text = $('export-text');
     text.value = exportText();
@@ -728,38 +785,108 @@
 
   // ---------- Import ----------
 
-  // Reads the exported syntax by turning it into JSON, so pasted code is never run
+  // Source code kept as text (entries in "objects"), written back as it was
+  class Code { constructor(text) { this.text = text; } }
+
+  // A small reader for JavaScript literals, so pasted code is never run
+  function readLiteral(source) {
+    const token = /\s+|\/\/[^\n]*|\/\*[\s\S]*?\*\/|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`)|([{}\[\]:,()])|([^\s{}\[\]:,()"'`\/]+)/y;
+    const tokens = [];
+    while (token.lastIndex < source.length) {
+      const at = token.lastIndex, m = token.exec(source);
+      if (!m) throw new Error(`Unexpected text on line ${source.slice(0, at).split('\n').length}.`);
+      const span = { start: at, end: token.lastIndex };
+      if (m[1]) tokens.push({ string: unquote(m[1]), ...span });
+      else if (m[2] || m[3]) tokens.push({ mark: m[2], word: m[3], ...span });
+    }
+    let i = 0;
+    const fail = () => { throw new Error('The code could not be read. Check its brackets, commas and quotes.'); };
+    const eat = mark => tokens[i]?.mark === mark && ++i > 0;
+    // Takes an expression such as new Enemy(EnemyType.GOBLIN, 2, 2) up to the next , ] or }
+    function code(first) {
+      let depth = 0, last = first;
+      for (i--; i < tokens.length; i++) {
+        const { mark } = tokens[i];
+        if (!depth && (mark === ',' || mark === ']' || mark === '}')) break;
+        if (mark === '(' || mark === '[' || mark === '{') depth++;
+        if (mark === ')' || mark === ']' || mark === '}') depth--;
+        if (depth < 0) fail();
+        last = tokens[i];
+      }
+      if (depth) fail();
+      return new Code(source.slice(first.start, last.end));
+    }
+    // allowCode is true only inside "objects"
+    function value(allowCode, level = 0) {
+      const t = tokens[i++];
+      if (!t) fail();
+      if (t.string !== undefined) return t.string;
+      if (t.mark === '[') {
+        const list = [];
+        while (!eat(']')) {
+          list.push(value(allowCode, level + 1));
+          if (!eat(',') && tokens[i]?.mark !== ']') fail();
+        }
+        return list;
+      }
+      if (t.mark === '{') {
+        const entries = [];
+        while (!eat('}')) {
+          const key = tokens[i++];
+          const name = key?.string ?? key?.word;
+          if (name === undefined || !eat(':')) fail();
+          entries.push([name, value(allowCode || (level === 0 && name === 'objects'), level + 1)]);
+          if (!eat(',') && tokens[i]?.mark !== '}') fail();
+        }
+        return Object.fromEntries(entries);
+      }
+      const words = { true: true, false: false, null: null, undefined: undefined };
+      if (Object.hasOwn(words, t.word ?? '')) return words[t.word];
+      if (allowCode && /^[A-Za-z_$]/.test(t.word ?? '')) return code(t);
+      if (t.word === undefined || Number.isNaN(Number(t.word))) fail();
+      return Number(t.word);
+    }
+    const result = value();
+    if (i < tokens.length) fail();
+    return result;
+  }
+
+  function unquote(text) {
+    const escapes = { n: '\n', t: '\t', r: '\r', b: '\b', f: '\f', v: '\v', 0: '\0' };
+    return text.slice(1, -1).replace(/\\(u\{[0-9a-f]+\}|u[0-9a-f]{4}|x[0-9a-f]{2}|\r?\n|[\s\S])/gi, (_, e) => {
+      if (e.length > 1 && /^[ux]/i.test(e)) return String.fromCodePoint(parseInt(e.replace(/[ux{}]/gi, ''), 16));
+      return /^\r?\n$/.test(e) ? '' : escapes[e] ?? e;
+    });
+  }
+
   function parseImport(source) {
     let body = source.trim().replace(/[,;]\s*$/, '');
-    if (body.startsWith('{')) body = body.slice(1, -1); // outer braces are optional
-    const json = `{${body}}`
-      .replace(/\/\*[\s\S]*?\*\/|\/\/.*$/gm, '') // comments
-      .replace(/'/g, '"')
-      .replace(/([{,]\s*)([A-Za-z_]\w*)\s*:/g, '$1"$2":') // quote the keys
-      .replace(/,(\s*[}\]])/g, '$1'); // trailing commas
-    let data;
-    try {
-      data = JSON.parse(json);
-    } catch {
-      throw new Error('The code could not be read. Check its brackets, commas and quotes.');
-    }
-
+    // optional "rooms.name =" in front; the name is kept for the next export
+    const head = body.match(/^(?:\s|\/\/[^\n]*\n|\/\*[\s\S]*?\*\/)*rooms\s*(\.\s*[A-Za-z_$][\w$]*|\[\s*(?:"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')\s*\])\s*=\s*/);
+    if (head) body = body.slice(head[0].length);
+    if (!body.startsWith('{')) body = `{${body}\n}`; // outer braces are optional
+    const { tiles, layout, ...others } = readLiteral(body);
     const check = (ok, message) => { if (!ok) throw new Error(message); };
-    check(Array.isArray(data.tiles) && data.tiles.length, '"tiles" must be a list with at least one tile.');
-    const color = /^#[0-9a-f]{6}$/i;
-    const tiles = data.tiles.map((tile, i) => ['frame0', 'frame1']
-      .filter(name => name === 'frame0' || tile?.[name] !== undefined)
-      .map(name => {
-        const f = tile?.[name];
-        check(/^[0-9a-f]{16}$/i.test(f?.gfx) && color.test(f.fgc) && color.test(f.bgc),
-          `Tile ${i}, ${name}: needs gfx (16 hex digits), fgc and bgc ("#RRGGBB").`);
-        return { hex: f.gfx.toLowerCase(), fg: f.fgc.toUpperCase(), bg: f.bgc.toUpperCase() };
-      }));
-    check(Array.isArray(data.layout) && data.layout.length === TILES * TILES,
-      `"layout" must have ${TILES * TILES} entries.`);
-    check(data.layout.every(n => Number.isInteger(n) && n >= -1 && n < tiles.length),
-      `"layout" entries must be -1 (empty) or a tile index from 0 to ${tiles.length - 1}.`);
-    return { tiles, layout: data.layout };
+    check(Array.isArray(tiles) && tiles.length, '"tiles" must be a list with at least one tile.');
+    const color = c => typeof c === 'string' && CSS.supports('color', c);
+    const parsed = tiles.map((tile, i) => {
+      const { frame0, frame1, ...extra } = tile ?? {};
+      const frames = (frame1 === undefined ? [frame0] : [frame0, frame1]).map((f, n) => {
+        const { gfx, fgc, bgc, ...rest } = f ?? {};
+        check(/^[0-9a-f]{16}$/i.test(gfx) && color(fgc) && (bgc === undefined || color(bgc)),
+          `Tile ${i}, frame${n}: needs gfx (16 hex digits), fgc (a CSS color) and, optionally, bgc.`);
+        return { hex: gfx, fg: fgc, bg: bgc, extra: rest };
+      });
+      frames.extra = extra;
+      return frames;
+    });
+    const cellsIn = layout ?? new Array(TILES * TILES).fill(undefined);
+    check(Array.isArray(cellsIn) && cellsIn.length === TILES * TILES, `"layout" must have ${TILES * TILES} entries.`);
+    // cells without a tile (-1, undefined or null) become tile 0
+    const indexes = cellsIn.map(n => (n === -1 || n === null || n === undefined ? 0 : n));
+    check(indexes.every(n => Number.isInteger(n) && n >= 0 && n < parsed.length),
+      `"layout" entries must be a tile index from 0 to ${parsed.length - 1}.`);
+    return { tiles: parsed, layout: indexes, others, key: head ? head[1] : '.XXX' };
   }
 
   $('import').addEventListener('click', () => {
@@ -779,7 +906,9 @@
     }
     selected = -1;
     presets.splice(0, presets.length, ...data.tiles);
-    data.layout.forEach((n, i) => map[i] = n < 0 ? null : n);
+    data.layout.forEach((n, i) => map[i] = n);
+    room = data.others;
+    roomKey = data.key;
     showPresets();
     editFrame(0, 0);
     redraw();

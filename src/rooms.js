@@ -38,7 +38,7 @@ rooms.debugHub = {
 		new Robot(RobotType.WARP, 1, 3, { destRoom: "Gold Vault", destX: 5, destY: 10, instant: true }),
 		new Robot(RobotType.WARP, 3, 3, { destRoom: "Battle Arena 1", destX: 5, destY: 9, instant: true }),
 		new Robot(RobotType.WARP, 5, 3, { destRoom: "Battle Arena 2", destX: 5, destY: 9, instant: true }),
-		new Robot(RobotType.WARP, 7, 3, { destRoom: "Island Test", destX: 5, destY: 9, instant: true }),
+		new Robot(RobotType.WARP, 7, 3, { destRoom: "Strange Island", destX: 5, destY: 9, instant: true }),
 		new Robot(RobotType.WARP, 9, 3, { destRoom: "", destX: 5, destY: 9, instant: true }),
 
 		new Robot(RobotType.WARP, 1, 5, { destRoom: "", destX: 5, destY: 9, instant: true }),
@@ -362,30 +362,38 @@ rooms.battleArena2 = {
 	]
 }
 //-----------------------------------------------------------------------------
-rooms.islandTest = {
-	name: "Island Test",
-	exits: {},
+rooms.strangeIsland = {
+	name: "Strange Island",
+	description: undefined,
+	exits: { north: undefined, east: undefined, south: undefined, west: undefined },
 	tiles: [
 		{
-			frame0: { gfx: "0020500000040a00", fgc: "#253582", bgc: "#2745D7" },
-			frame1: { gfx: "0008140000018200", fgc: "#253582", bgc: "#2745D7" },
+			frame0: { gfx: "1c7482838141311f", fgc: "#0324C6", bgc: "#1F3393" },
+			frame1: { gfx: "70d10a0e0605c47c", fgc: "#0324C6", bgc: "#1F3393" },
+			solid: false,
+			damage: undefined
 		},
 		{
-			frame0: { gfx: "0008000040040000", fgc: "#7DD921", bgc: "#94F280" },
+			frame0: { gfx: "c1472c38303ec381", fgc: "#5B1753", bgc: "#471641" },
+			frame1: undefined,
+			solid: false,
+			damage: undefined
 		}
 	],
 	layout: [
 		0,0,0,0,0,0,0,0,0,0,0,
-		0,0,0,0,0,0,0,0,0,0,0,
-		0,0,0,0,0,0,0,0,0,0,0,
-		0,0,0,0,1,1,1,0,0,0,0,
-		0,0,0,1,1,1,1,1,0,0,0,
-		0,0,0,1,1,1,1,1,0,0,0,
-		0,0,0,1,1,1,1,1,0,0,0,
-		0,0,0,0,1,1,1,0,0,0,0,
-		0,0,0,0,0,0,0,0,0,0,0,
-		0,0,0,0,0,0,0,0,0,0,0,
+		0,0,0,0,0,1,1,1,1,0,0,
+		0,0,0,0,1,1,1,1,1,1,0,
+		0,0,0,1,1,1,1,1,1,1,0,
+		0,0,1,1,1,1,1,1,1,1,0,
+		0,0,1,1,1,1,1,1,1,0,0,
+		0,1,1,1,1,1,1,1,1,0,0,
+		0,1,1,1,1,1,0,0,0,0,0,
+		0,1,1,1,1,0,0,0,0,0,0,
+		0,0,1,1,1,0,0,0,0,0,0,
 		0,0,0,0,0,0,0,0,0,0,0
-	]
+	],
+	roomDamage: undefined,
+	objects: []
 }
 //-----------------------------------------------------------------------------

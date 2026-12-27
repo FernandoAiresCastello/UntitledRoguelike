@@ -1,14 +1,10 @@
 -------------------------------------------------------------------------------
 Basic:
 -------------------------------------------------------------------------------
-- Add a button to the main menu to restore the editor to a default state, just like refreshing the page
-- Replace the text in most buttons with material design icons or similar icon set, with tooltips containing the text
 
 -------------------------------------------------------------------------------
 Medium:
 -------------------------------------------------------------------------------
-- When importing a room, keep the entire room structure, including objects and optional properties
-- When exporting a room, export the entire room structure, including objects and optional properties
 
 -------------------------------------------------------------------------------
 Complex:
