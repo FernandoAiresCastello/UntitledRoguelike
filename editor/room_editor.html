@@ -22,7 +22,7 @@
   #menu { display: flex; gap: 6px; padding: 6px 16px; background: var(--field); border-bottom: 1px solid color-mix(in srgb, var(--line) 50%, transparent); }
   #menu button { padding: 3px 12px; border-color: transparent; }
   #menu button:hover { border-color: var(--line); }
-  main { flex: 1; min-height: 0; display: grid; grid-template-columns: 220px 260px 257px calc(var(--room, 240px) + 17px); justify-content: center; gap: 16px; padding: 16px; }
+  main { flex: 1; min-height: 0; display: grid; grid-template-columns: 220px 260px 257px calc(var(--room, 180px) + 17px) 240px; justify-content: center; gap: 16px; padding: 16px; }
   section { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
   .side { overflow: auto; }
   /* thin, dim dividers between panels */
@@ -55,9 +55,14 @@
   div.field { display: grid; gap: 4px; }
   .caption { display: flex; align-items: center; gap: 6px; }
   .copy { display: inline-grid; place-items: center; padding: 3px; border: 0; background: none; }
-  #presets { width: 100%; border-collapse: collapse; text-align: center; }
+  #presets { width: 100%; border-collapse: collapse; text-align: center; border: 1px solid color-mix(in srgb, var(--line) 50%, transparent); }
   #presets th, #presets td { padding: 5px; border-bottom: 1px solid color-mix(in srgb, var(--line) 50%, transparent); }
-  #presets td.frame { cursor: pointer; }
+  /* vertical lines after "#" and before the properties column, none between F1 and F2 */
+  #presets tr > :nth-child(2), #presets tr > :nth-child(4) { border-left: 1px solid color-mix(in srgb, var(--line) 50%, transparent); }
+  #presets tr > :nth-child(2), #presets tr > :nth-child(3) { width: 64px; } /* F1 and F2 */
+  #presets td.frame, #presets td.index { cursor: pointer; }
+  /* Properties column hidden for now: delete this rule to show it again */
+  #presets tr > :nth-child(4) { display: none; }
   #presets td.selected { background: color-mix(in srgb, var(--focus) 30%, transparent); box-shadow: inset 0 0 0 2px var(--focus); }
   #presets canvas { display: block; margin: 0 auto; width: 32px; height: 32px; image-rendering: pixelated; border: 1px solid var(--line); box-sizing: content-box; }
   button:disabled { opacity: 0.5; cursor: default; }
@@ -76,12 +81,18 @@
   /* icon-only buttons: just big enough for the icon, centered under the grid */
   .row button:has(.icon), .side .row button:has(.icon) { flex: none; padding: 2px; }
   .row.icons { justify-content: center; gap: 4px; }
-  .row.labeled { justify-content: flex-start; }
-  .row.labeled span { width: 48px; }
-  #room-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; padding: 8px 16px; border-bottom: 1px solid color-mix(in srgb, var(--line) 50%, transparent); }
-  #room-bar label { display: flex; align-items: center; gap: 8px; }
-  #room-bar input { width: 260px; padding: 4px 7px; font-family: inherit; }
+  #add-frame { margin-left: 12px; } /* gap between the tile and frame buttons */
+  #room-info label { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 8px; }
+  #room-info input { min-width: 0; padding: 4px 7px; font-family: inherit; }
   #presets .properties { display: block; margin: 0 auto; padding: 2px; }
+  /* the tile editor and colors panels are shown and hidden together */
+  main.editors-hidden > .editor { display: none; }
+  @media (min-width: 1280px) {
+    main.editors-hidden { grid-template-columns: 220px calc(var(--room, 180px) + 17px) 240px; }
+    main.info-hidden { grid-template-columns: 220px 260px 257px calc(var(--room, 180px) + 17px); }
+    main.editors-hidden.info-hidden { grid-template-columns: 220px calc(var(--room, 180px) + 17px); }
+  }
+  main.info-hidden > #room-info { display: none; }
   :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   #grid {
     display: grid; grid-template: repeat(8, 1fr) / repeat(8, 1fr); flex: none;
@@ -116,8 +127,8 @@
   #hue span { width: 13px; height: 28px; top: 50%; }
   #stage { flex: 1; min-height: 0; position: relative; margin: 1px; }
   #canvas { position: absolute; top: 0; left: 0; right: 0; margin: 0 auto; outline: 1px solid var(--line); cursor: crosshair; touch-action: none; }
-  @media (max-width: 1100px) {
-    main > section:nth-child(3) { border-left: 0; padding-left: 0; }
+  @media (max-width: 1279px) {
+    main > section:nth-child(3), main > #room-info { border-left: 0; padding-left: 0; }
     main { flex: none; grid-template-columns: 1fr 1fr; }
     .paint { grid-column: 1 / -1; height: 80vh; border-left: 0; padding-left: 0; border-top: 1px solid color-mix(in srgb, var(--line) 50%, transparent); padding-top: 16px; }
     .side { overflow: visible; }
@@ -131,27 +142,21 @@
 <body>
 <header id="menu">
   <button type="button" id="new">New</button>
+  <button type="button" id="toggle-editor" aria-pressed="false">Tile editor</button>
+  <button type="button" id="toggle-info" aria-pressed="false">Room info</button>
   <button type="button" id="export">Export</button>
   <button type="button" id="import">Import</button>
 </header>
-<div id="room-bar">
-  <label>Room ID <input type="text" id="room-id" placeholder="XXX" spellcheck="false" autocapitalize="off" autocomplete="off"></label>
-  <label>Name <input type="text" id="room-name" autocomplete="off"></label>
-</div>
-<main>
+<main class="editors-hidden info-hidden">
   <section class="side">
-    <div class="title"><h2>Tileset</h2><span class="help" tabindex="0" aria-label="Help" aria-describedby="tip-presets">?</span><span class="tip" role="tooltip" id="tip-presets">Click a frame to edit it, and click it again to stop editing.</span></div>
-    <div class="row icons labeled" role="group" aria-label="Tiles">
-      <span>Tiles</span>
-        <button type="button" id="add-row" title="Add tile" aria-label="Add tile"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="1.5"/><path d="M10 7v6M7 10h6"/></svg></button>
-        <button type="button" id="duplicate" title="Duplicate tile" aria-label="Duplicate tile"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="11" height="11" rx="1.5"/><path d="M4 13H3V3a1 1 0 0 1 1-1h9v2"/></svg></button>
-        <button type="button" id="remove-row" title="Remove tile" aria-label="Remove tile"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="1.5"/><path d="M7 10h6"/></svg></button>
-    </div>
-    <div class="row icons labeled" role="group" aria-label="Frames">
-      <span>Frames</span>
-        <button type="button" id="add-frame" title="Add F2" aria-label="Add F2"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="1.5"/><path d="M6 3v14M14 3v14M3 7h3M3 10h3M3 13h3M14 7h3M14 10h3M14 13h3"/><path d="M10 8v4M8 10h4"/></svg></button>
-        <button type="button" id="copy-frame" title="Copy F1 to F2" aria-label="Copy F1 to F2"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="6.5" width="6" height="7"/><rect x="12.5" y="6.5" width="6" height="7" stroke-dasharray="2 1.5"/><path d="M8 10h3.5M10 8l2 2-2 2"/></svg></button>
-        <button type="button" id="remove-frame" title="Remove F2" aria-label="Remove F2"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="1.5"/><path d="M6 3v14M14 3v14M3 7h3M3 10h3M3 13h3M14 7h3M14 10h3M14 13h3"/><path d="M8 10h4"/></svg></button>
+    <div class="title"><h2>Tileset</h2><span class="help" tabindex="0" aria-label="Help" aria-describedby="tip-presets">?</span><span class="tip" role="tooltip" id="tip-presets">Click a frame to select it, double-click it to open the editor.</span></div>
+    <div class="row icons">
+      <button type="button" id="add-row" title="Add tile" aria-label="Add tile"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="1.5"/><path d="M10 7v6M7 10h6"/></svg></button>
+      <button type="button" id="duplicate" title="Duplicate tile" aria-label="Duplicate tile"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="7" width="11" height="11" rx="1.5"/><path d="M4 13H3V3a1 1 0 0 1 1-1h9v2"/></svg></button>
+      <button type="button" id="remove-row" title="Remove tile" aria-label="Remove tile"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="1.5"/><path d="M7 10h6"/></svg></button>
+      <button type="button" id="add-frame" title="Add F2" aria-label="Add F2"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="1.5"/><path d="M6 3v14M14 3v14M3 7h3M3 10h3M3 13h3M14 7h3M14 10h3M14 13h3"/><path d="M10 8v4M8 10h4"/></svg></button>
+      <button type="button" id="copy-frame" title="Copy F1 to F2" aria-label="Copy F1 to F2"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="6.5" width="6" height="7"/><rect x="12.5" y="6.5" width="6" height="7" stroke-dasharray="2 1.5"/><path d="M8 10h3.5M10 8l2 2-2 2"/></svg></button>
+      <button type="button" id="remove-frame" title="Remove F2" aria-label="Remove F2"><svg class="icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="14" height="14" rx="1.5"/><path d="M6 3v14M14 3v14M3 7h3M3 10h3M3 13h3M14 7h3M14 10h3M14 13h3"/><path d="M8 10h4"/></svg></button>
     </div>
     <table id="presets">
       <thead><tr><th>#</th><th>F1</th><th>F2</th><th aria-label="Properties"></th></tr></thead>
@@ -159,7 +164,7 @@
     </table>
   </section>
 
-  <section class="side">
+  <section class="side editor">
     <div class="title"><h2>Tile editor</h2><span class="help" tabindex="0" aria-label="Help" aria-describedby="tip-editor">?</span><span class="tip" role="tooltip" id="tip-editor">Left button paints black, right button paints white.</span></div>
     <div id="grid" role="img" aria-label="8 by 8 tile"></div>
     <div class="row icons">
@@ -182,7 +187,7 @@
     </div>
   </section>
 
-  <section class="side">
+  <section class="side editor">
     <div class="title"><h2>Colors</h2><span class="help" tabindex="0" aria-label="Help" aria-describedby="tip-colors">?</span><span class="tip" role="tooltip" id="tip-colors">Left button sets the foreground, right button sets the background.</span></div>
     <div class="field color">
       <div class="caption"><label for="fg">Foreground</label><button type="button" class="copy" data-copy="fg" title="Copy" aria-label="Copy foreground color"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1"/><path d="M10.5 3.5v-1h-8v8h1"/></svg></button></div>
@@ -212,6 +217,11 @@
         <label><input type="checkbox" id="indices" autocomplete="off"> Indices</label>
       </div>
     </div>
+  </section>
+  <section class="side" id="room-info">
+    <div class="title"><h2>Room info</h2></div>
+    <label>ID <input type="text" id="room-id" spellcheck="false" autocapitalize="off" autocomplete="off"></label>
+    <label>Name <input type="text" id="room-name" autocomplete="off"></label>
   </section>
 </main>
 <dialog id="export-window" aria-labelledby="export-title">
@@ -510,22 +520,23 @@
   // Use the largest whole number of screen pixels per tile pixel that fits, and
   // make the room column just as wide, so the panels are centered as a group
   const stage = $('stage'), main = document.querySelector('main');
-  const wide = matchMedia('(min-width: 1101px)'); // all four panels side by side
+  const wide = matchMedia('(min-width: 1280px)'); // all four panels side by side
   function layout() {
     let width = stage.clientWidth;
     if (wide.matches) {
       // what is left after the other panels, 3 gaps, page padding and the 17px above
-      const others = [...main.children].slice(0, 3).reduce((sum, el) => sum + el.offsetWidth, 0);
-      width = main.clientWidth - others - 3 * 16 - 2 * 16 - 17 - 2;
+      const others = [...main.children].filter(el => el !== stage.parentElement && el.offsetWidth);
+      const used = others.reduce((sum, el) => sum + el.offsetWidth + 16, 0);
+      width = main.clientWidth - used - 2 * 16 - 17 - 2;
     }
-    const room = Math.min(width, stage.clientHeight) * devicePixelRatio;
+    const room = Math.min(width, stage.clientHeight, 450) * devicePixelRatio; // at most about 450px
     px = Math.max(1, Math.floor(room / (TILES * SIZE)));
     canvas.width = canvas.height = TILES * SIZE * px;
     const shown = canvas.width / devicePixelRatio;
     canvas.style.width = canvas.style.height = shown + 'px';
-    main.style.setProperty('--room', Math.max(240, shown + 2) + 'px');
+    main.style.setProperty('--room', Math.max(180, shown + 2) + 'px');
     // pull the controls up so they sit right under the canvas, without resizing the stage
-    $('room-tools').style.width = Math.max(240, shown) + 'px';
+    $('room-tools').style.width = Math.max(180, shown) + 'px';
     $('room-tools').style.top = shown - stage.clientHeight + 'px';
     redraw();
   }
@@ -611,10 +622,10 @@
     $('remove-row').disabled = index < 0 || presets.length === 1; // always keep one tile
     const frames = index < 0 ? 0 : presets[index].length;
     $('add-frame').disabled = frames !== 1;
+    $('remove-frame').disabled = frames !== 2; // Frame 1 is never removed
     $('copy-frame').disabled = frames === 0;
     $('duplicate').disabled = frames === 0;
     $('fill').disabled = frames === 0;
-    $('remove-frame').disabled = frames !== 2; // Frame 1 is never removed
   }
 
   // Show a frame in the editor and color fields, then link them to it
@@ -628,11 +639,6 @@
       setColor(field, field.value);
     });
     selectFrame(index, frame);
-  }
-
-  function toggleFrame(index, frame) {
-    if (index === selected && frame === selectedFrame) selectFrame(-1, 0);
-    else editFrame(index, frame);
   }
 
   onEdit = () => {
@@ -652,11 +658,27 @@
     redraw();
   };
 
+  function showEditor(visible) {
+    main.classList.toggle('editors-hidden', !visible);
+    $('toggle-editor').setAttribute('aria-pressed', visible);
+    layout(); // the room gets the space the panels leave
+  }
+  $('toggle-editor').addEventListener('click', () => showEditor(main.classList.contains('editors-hidden')));
+
+  $('toggle-info').addEventListener('click', () => {
+    const hidden = main.classList.toggle('info-hidden');
+    $('toggle-info').setAttribute('aria-pressed', !hidden);
+    layout();
+  });
+
   function showPresets() {
     presetBody.replaceChildren();
     presets.forEach((images, index) => {
       const row = presetBody.insertRow();
-      row.insertCell().textContent = index;
+      const number = row.insertCell();
+      number.textContent = index;
+      number.className = 'index';
+      number.addEventListener('click', () => editFrame(index, 0)); // selects F1
       [0, 1].forEach(frame => {
         const cell = row.insertCell();
         const image = images[frame];
@@ -666,11 +688,13 @@
         cell.setAttribute('role', 'button');
         cell.setAttribute('aria-label', `Tile ${index}, frame ${frame + 1}`);
         cell.appendChild(thumbnail(image));
-        cell.addEventListener('click', () => toggleFrame(index, frame));
+        cell.addEventListener('click', () => editFrame(index, frame));
+        cell.addEventListener('dblclick', () => showEditor(true));
         cell.addEventListener('keydown', e => {
           if (e.key !== 'Enter' && e.key !== ' ') return;
           e.preventDefault();
-          toggleFrame(index, frame);
+          editFrame(index, frame);
+          if (e.key === 'Enter') showEditor(true);
         });
       });
       // no action yet: will edit tile properties such as solid and damage
@@ -693,6 +717,8 @@
     editFrame(index, frame);
     redraw();
   }
+
+
   $('add-frame').addEventListener('click', () => {
     presets[selected].push(blankImage());
     refreshFrames(1);
@@ -701,7 +727,6 @@
     presets[selected].length = 1;
     refreshFrames(0);
   });
-
   // adds F2 if the tile does not have it, otherwise overwrites it
   $('copy-frame').addEventListener('click', () => {
     presets[selected][1] = { ...presets[selected][0] };

@@ -1,14 +1,17 @@
 -------------------------------------------------------------------------------
-Basic:
+High priority:
 -------------------------------------------------------------------------------
 - Allow editing room description, exits and room damage
 - Allow editing tile properties (solid, damage)
 
 -------------------------------------------------------------------------------
-Medium:
+Medium priority:
 -------------------------------------------------------------------------------
+- Add a "Room selector" panel or window, to allow listing all rooms and selecting any room to load in the editor; exporting data from the app will then export (download) the entire rooms.js file, and importing data will require uploading the rooms.js file.
 
 -------------------------------------------------------------------------------
-Complex:
+Low priority:
 -------------------------------------------------------------------------------
+- Make the "Tile editor" and "Colors" panels hidden by default, and show them only when double clicking a tile preset
+
 - Add a new "mode" to the editor to allow me to edit and place objects into the room
