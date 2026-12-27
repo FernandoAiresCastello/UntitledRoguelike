@@ -1,5 +1,6 @@
 class Game {
 	
+	debugMode = false;
 	roomTransition = null;
 	roomFadeDuration = 400;
 

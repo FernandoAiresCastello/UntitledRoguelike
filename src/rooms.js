@@ -36,10 +36,10 @@ rooms.debugHub = {
 		new Robot(RobotType.WARP, 9, 1, { destRoom: "Wise Old Man's Hut", destX: 5, destY: 10, instant: true }),
 
 		new Robot(RobotType.WARP, 1, 3, { destRoom: "Gold Vault", destX: 5, destY: 10, instant: true }),
-		new Robot(RobotType.WARP, 3, 3, { destRoom: "Battle Arena 1", destX: 5, destY: 9, instant: true }),
+		new Robot(RobotType.WARP, 3, 3, { destRoom: "Battle Arena 1", destX: 5, destY: 10, instant: true }),
 		new Robot(RobotType.WARP, 5, 3, { destRoom: "Battle Arena 2", destX: 5, destY: 9, instant: true }),
 		new Robot(RobotType.WARP, 7, 3, { destRoom: "Strange Island", destX: 5, destY: 9, instant: true }),
-		new Robot(RobotType.WARP, 9, 3, { destRoom: "", destX: 5, destY: 9, instant: true }),
+		new Robot(RobotType.WARP, 9, 3, { destRoom: "Spider Lair", destX: 5, destY: 10, instant: true }),
 
 		new Robot(RobotType.WARP, 1, 5, { destRoom: "", destX: 5, destY: 9, instant: true }),
 		new Robot(RobotType.WARP, 3, 5, { destRoom: "", destX: 5, destY: 9, instant: true }),
@@ -92,8 +92,6 @@ rooms.debugForestWest = {
 	objects: [
 		new Item(ItemType.LIGHT_ORB, 6, 2),
 		new Item(ItemType.SHOVEL, 8, 2),
-		new Enemy(EnemyType.BLUE_SLIME, 7, 6),
-		new Enemy(EnemyType.GREEN_SLIME, 9, 6),
 		new Robot(RobotType.BURIED_GOLD, 2, 2, { amount: 5 }),
 		new Robot(RobotType.BURIED_GOLD, 3, 2, { amount: 10 }),
 		new Robot(RobotType.SILVER_LOCK, 10, 4),
@@ -109,18 +107,30 @@ rooms.debugForestWest = {
 rooms.debugForestEast = {
 	name: "Debug Forest - East",
 	description: "This forest is used for debugging purposes.",
-	exits: {
-		west: "Debug Forest - West"
-	},
+	exits: { north: null, east: null, south: null, west: "Debug Forest - West" },
 	tiles: [
-		{ frame0: { gfx: "0008004000040000", fgc: "#338800", bgc: "#006611" } },
-		{ frame0: { gfx: "3c7eff7e3c181800", fgc: "#338800", bgc: "#006611" }, solid: true },
 		{
-			frame0: { gfx: "c0380601c0380601", fgc: "#0066dd", bgc: "#0044cc" },
-			frame1: { gfx: "0601c0380601c038", fgc: "#0066dd", bgc: "#0044cc" }
+			frame0: { gfx: "0008004000040000", fgc: "#338800", bgc: "#006611" },
+			frame1: null,
+			solid: false,
+			damage: null
 		},
 		{
-			frame0: { gfx: "10101038387c7c00", fgc: "#c9c9c9", bgc: "#006611" },
+			frame0: { gfx: "3c7eff7e3c181800", fgc: "#338800", bgc: "#006611" },
+			frame1: null,
+			solid: true,
+			damage: null
+		},
+		{
+			frame0: { gfx: "c0380601c0380601", fgc: "#0066dd", bgc: "#0044cc" },
+			frame1: { gfx: "0601c0380601c038", fgc: "#0066dd", bgc: "#0044cc" },
+			solid: false,
+			damage: null
+		},
+		{
+			frame0: { gfx: "2222223333777700", fgc: "#c9c9c9", bgc: "#006611" },
+			frame1: null,
+			solid: false,
 			damage: { msg: "The spikes pierce your body!", amount: 5 }
 		}
 	],
@@ -137,6 +147,7 @@ rooms.debugForestEast = {
 		1,0,0,0,0,0,0,0,0,0,1,
 		1,1,1,1,1,1,1,1,1,1,1
 	],
+	roomDamage: null,
 	objects: [
 		new Robot(RobotType.WARP, 1, 1, { destRoom: "Debug Forest - West", destX: 1, destY: 1 }),
 		new Item(ItemType.POTION, 2, 6)
@@ -395,5 +406,59 @@ rooms.strangeIsland = {
 	],
 	roomDamage: null,
 	objects: []
+}
+//-----------------------------------------------------------------------------
+rooms.spiderLair = {
+	name: "Spider Lair",
+	description: null,
+	exits: { north: null, east: null, south: null, west: null },
+	tiles: [
+		{
+			frame0: { gfx: "0000080000200400", fgc: "#3D2016", bgc: "#522413" },
+			frame1: null,
+			solid: false,
+			damage: null
+		},
+		{
+			frame0: { gfx: "00aad4aad4aad4fe", fgc: "#511C09", bgc: "#30170D" },
+			frame1: null,
+			solid: true,
+			damage: null
+		},
+		{
+			frame0: { gfx: "a55aa55a5aa55aa5", fgc: "#5D5D5D", bgc: "#522413" },
+			frame1: null,
+			solid: false,
+			damage: { msg: "You get tangled in the thick spider web!", amount: 1 }
+		}
+	],
+	layout: [
+		1,1,1,1,1,1,1,1,1,1,1,
+		1,2,0,0,0,0,0,0,0,2,1,
+		1,0,1,1,1,0,1,1,1,0,1,
+		1,0,1,2,0,0,0,2,1,0,1,
+		1,0,1,0,1,0,1,0,1,0,1,
+		1,0,0,0,1,0,1,0,0,0,1,
+		1,0,1,0,1,1,1,0,1,0,1,
+		1,0,1,2,0,0,0,2,1,0,1,
+		1,0,1,1,1,0,1,1,1,0,1,
+		1,2,0,0,0,0,0,0,0,2,1,
+		1,1,1,1,1,0,1,1,1,1,1
+	],
+	roomDamage: null,
+	objects: [
+		new Enemy(EnemyType.GIANT_SPIDER, 1, 1), 
+		new Enemy(EnemyType.GIANT_SPIDER, 9, 1), 
+		new Enemy(EnemyType.GIANT_SPIDER, 5, 2), 
+		new Enemy(EnemyType.GIANT_SPIDER, 5, 4), 
+		new Enemy(EnemyType.GIANT_SPIDER, 5, 7), 
+		new Enemy(EnemyType.GIANT_SPIDER, 1, 5), 
+		new Enemy(EnemyType.GIANT_SPIDER, 3, 5), 
+		new Enemy(EnemyType.GIANT_SPIDER, 7, 5), 
+		new Enemy(EnemyType.GIANT_SPIDER, 9, 5), 
+		new Enemy(EnemyType.GIANT_SPIDER, 3, 9), 
+		new Enemy(EnemyType.GIANT_SPIDER, 7, 9), 
+		new Robot(RobotType.TREASURE_CHEST, 5, 5, { item: new Item(ItemType.POTION) })
+	]
 }
 //-----------------------------------------------------------------------------

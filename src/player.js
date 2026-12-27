@@ -90,7 +90,7 @@ class Player {
         }
 
         this.addToInventory(item);
-        ui.say(`You take the ${item.name}.`);
+        ui.sayColor(`You take the ${item.name}.`, ui.messageColors.cyan);
     }
 
     earnGold(amount) {
@@ -100,6 +100,11 @@ class Player {
 
     loseGold(amount) {
         player.gold -= amount;
+        ui.updateStatus(player);
+    }
+
+    setGold(gold) {
+        player.gold = gold;
         ui.updateStatus(player);
     }
 
@@ -115,6 +120,12 @@ class Player {
 
     increaseMaxHealth(amount) {
         this.maxHealth += amount;
+        ui.updateStatus(this);
+    }
+
+    setMaxHealthAndRestoreFull(maxHealth) {
+        this.maxHealth = maxHealth;
+        this.health = maxHealth;
         ui.updateStatus(this);
     }
 

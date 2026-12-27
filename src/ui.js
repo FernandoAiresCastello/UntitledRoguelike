@@ -14,6 +14,7 @@ class Ui {
 	    red: "#ff5050",
 	    yellow: "#ffff50",
 		green: "#50ff50",
+		cyan: "#50ffff"
 	};
 	
 	constructor() {

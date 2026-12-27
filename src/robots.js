@@ -29,6 +29,7 @@ const RobotType = Object.freeze({
     WARP: "warp",
     BURIED_GOLD: "buried_gold",
     GOLD_COINS: "gold_coins",
+    TREASURE_CHEST: "treasure_chest",
     SILVER_LOCK: "silver_lock"
 });
 
@@ -108,6 +109,21 @@ const RobotTemplates = Object.freeze({
         player.earnGold(this.amount);
         game.removeObjectFromRoom(player.currentRoom, this);
         ui.sayColor(`You've grabbed ${this.amount} gold!`, ui.messageColors.yellow);
+    }
+}),
+//-----------------------------------------------------------------------------
+[RobotType.TREASURE_CHEST]: Object.freeze({
+    tile: {
+        frame0: { gfx: "fe82b2e2fee6fe00", fgc: "#d0d010", bgc: "#909010" }
+    },
+    onPlayerTouch: function() {
+        ui.say("There's a treasure chest here.");
+    },
+    onPlayerAction: async function() {
+        await ui.say("You open the treasure chest...");
+        await ui.sayColor(`You found ${this.item.name} inside!`, ui.messageColors.cyan);
+        player.addToInventory(this.item);
+        game.removeObjectFromRoom(player.currentRoom, this);
     }
 }),
 //-----------------------------------------------------------------------------

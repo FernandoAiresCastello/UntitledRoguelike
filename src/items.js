@@ -26,6 +26,7 @@ const ItemType = Object.freeze({
     WOODEN_SWORD: "wooden_sword",
     IRON_SWORD: "iron_sword",
     MAX_TONIC: "max_tonic",
+    SCROLL_OF_ARES: "scroll_of_ares"
 });
 
 const ItemTemplates = Object.freeze({
@@ -74,6 +75,18 @@ const ItemTemplates = Object.freeze({
         player.increaseMaxHealth(maxHealthIncreased);
         player.restoreAllHealth();
         ui.sayColor(`Your maximum health is increased by ${maxHealthIncreased}. Your health has been fully restored.`, ui.messageColors.green);
+    }
+}),
+//-----------------------------------------------------------------------------
+[ItemType.SCROLL_OF_ARES]: Object.freeze({
+    name: "Scroll Of Ares",
+    tile: {
+        frame0: { gfx: "3f627e427e46fc00", fgc: "#f0d540" }
+    },
+    description: "A magic scroll that reveals all enemies in the current location.",
+    onPlayerUse: function() {
+        game.revealAllEnemies(player.currentRoom);
+        ui.say("All enemies have been revealed!");
     }
 }),
 //-----------------------------------------------------------------------------

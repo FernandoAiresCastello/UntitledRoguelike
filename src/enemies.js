@@ -25,6 +25,7 @@ const EnemyType = Object.freeze({
     GOBLIN: "goblin",
     BLACK_GOBLIN: "black_goblin",
     GOBLIN_GUARD: "goblin_guard",
+    GIANT_SPIDER: "giant_spider"
 });
 
 const EnemyTemplates = Object.freeze({
@@ -38,10 +39,7 @@ const EnemyTemplates = Object.freeze({
     health: 2,
     gold: 2,
     attacks: [
-        {
-            name: "Splash",
-            damage: [1, 3],
-        }
+        { name: "Splash", damage: [1, 3] }
     ]
 }),
 //-----------------------------------------------------------------------------
@@ -53,10 +51,20 @@ const EnemyTemplates = Object.freeze({
     health: 3,
     gold: 5,
     attacks: [
-        {
-            name: "Acid Splash",
-            damage: [2, 4],
-        }
+        { name: "Acid Splash", damage: [2, 4] }
+    ]
+}),
+//-----------------------------------------------------------------------------
+[EnemyType.GIANT_SPIDER]: Object.freeze({
+    name: "Giant Spider",
+    tile: {
+        frame0: { gfx: "42a5187ebd182400", fgc: "#000000" }
+    },
+    health: 5,
+    gold: 10,
+    attacks: [
+        { name: "Bite", damage: [4, 7] },
+        { name: "Silk Web", damage: [1, 3] }
     ]
 }),
 //-----------------------------------------------------------------------------
@@ -68,14 +76,8 @@ const EnemyTemplates = Object.freeze({
     health: 5,
     gold: 10,
     attacks: [
-        {
-            name: "Goblin Punch",
-            damage: [3, 5],
-        },
-        {
-            name: "Goblin Kick",
-            damage: [4, 6],
-        }
+        { name: "Goblin Punch", damage: [3, 5] },
+        { name: "Goblin Kick", damage: [4, 6] }
     ]
 }),
 //-----------------------------------------------------------------------------
@@ -87,14 +89,8 @@ const EnemyTemplates = Object.freeze({
     health: 7,
     gold: 12,
     attacks: [
-        {
-            name: "Goblin Punch",
-            damage: [5, 7],
-        },
-        {
-            name: "Knife Slash",
-            damage: [8, 10],
-        }
+        { name: "Goblin Punch", damage: [5, 7] },
+        { name: "Knife Slash", damage: [8, 10] }
     ]
 }),
 //-----------------------------------------------------------------------------
@@ -106,14 +102,8 @@ const EnemyTemplates = Object.freeze({
     health: 10,
     gold: 15,
     attacks: [
-        {
-            name: "Goblin Punch",
-            damage: [7, 9],
-        },
-        {
-            name: "Dagger Stab",
-            damage: [10, 15],
-        }
+        { name: "Goblin Punch", damage: [7, 9] },
+        { name: "Dagger Stab", damage: [10, 15] }
     ],
     onDefeated: function() {
         game.enemyDropItem(this, ItemType.SILVER_KEY);

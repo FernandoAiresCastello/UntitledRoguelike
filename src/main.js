@@ -8,15 +8,22 @@ const input = new Input();
 const battle = new Battle();
 const game = new Game();
 
-function main() {
-	
-	player.setWeapon("Bare hands", [0, 1], false);
+game.debugMode = true;
 
+function main() {
+
+	if (game.debugMode) {
+		player.setWeapon("Debug Sword", [50, 50], false);
+		player.setMaxHealthAndRestoreFull(100);
+		player.setGold(1000);
+		player.addToInventory(new Item(ItemType.SCROLL_OF_ARES));
+	} else {
+		player.setWeapon("Bare hands", [0, 1], false);
+	}
+	
 	ui.updateInventory(player.inventory);
 	ui.updateStatus(player);
-
 	game.enterRoom("Debug Hub", 0, 0);
-	//game.revealAllEnemies(player.currentRoom);
-
+	
 	requestAnimationFrame(game.drawFrame.bind(game));
 }
