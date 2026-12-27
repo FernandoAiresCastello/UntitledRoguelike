@@ -72,6 +72,7 @@ class Game {
 			if (this.roomTransition.phase === "out") {
 				visibleProgress = 1 - progress;
 				if (progress >= 1) {
+					player.transformTileOnLeave(player.currentRoom, player.x, player.y);
 					this.enterRoom(this.roomTransition.roomName);
 					player.moveTo(this.roomTransition.x, this.roomTransition.y);
 					this.roomTransition.phase = "in";

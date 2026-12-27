@@ -192,11 +192,29 @@ class Player {
         }
 
         if (object?.type === ObjectType.ENEMY ? object.defeated === true : (!object || !object.solid)) {
+            const room = this.currentRoom;
+            const previousX = this.x;
+            const previousY = this.y;
             this.x = nextX;
             this.y = nextY;
+            this.transformTileOnLeave(room, previousX, previousY);
             this.steps++;
             this.applyMovementDamage(tile);
         }
+    }
+
+    transformTileOnLeave(room, x, y) {
+        const cellIndex = y * display.cols + x;
+        const tileIndex = room.layout[cellIndex];
+        const tile = room.tiles[tileIndex];
+        const replacement = tile?.transformOnLeave;
+        if (replacement === null || replacement === undefined)
+            return;
+        if (typeof replacement !== "object" || !replacement.frame0)
+            throw new Error(`Tile ${tileIndex} has an invalid transformOnLeave tile.`);
+
+        const replacementIndex = room.tiles.push(structuredClone(replacement)) - 1;
+        room.layout[cellIndex] = replacementIndex;
     }
 
     handleRoomTransition(direction, nextX, nextY) {

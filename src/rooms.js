@@ -477,6 +477,19 @@ rooms.spiderLair = {
 			frame1: null,
 			solid: false,
 			damage: { msg: "You get tangled in the thick spider web!", amount: 1 }
+		},
+		{
+			frame0: { gfx: "93f26e336ac4cf79", fgc: "#3E1B0C", bgc: "#522413" },
+			frame1: null,
+			solid: false,
+			damage: null,
+			transformOnLeave:
+			{
+				frame0: { gfx: "2222223333777700", fgc: "#646464", bgc: "#472215" },
+				frame1: null,
+				solid: false,
+				damage: { msg: "The spikes pierce your body!", amount: 5 }
+			}
 		}
 	],
 	layout: [
@@ -489,7 +502,7 @@ rooms.spiderLair = {
 		1,0,1,0,1,1,1,0,1,0,1,
 		1,0,1,2,0,0,0,2,1,0,1,
 		1,0,1,1,1,1,1,1,1,0,1,
-		1,2,0,0,0,0,0,0,0,2,1,
+		1,2,0,3,3,3,3,3,0,2,1,
 		1,1,1,1,1,0,1,1,1,1,1
 	],
 	roomDamage: null,
@@ -503,8 +516,8 @@ rooms.spiderLair = {
 		new Enemy(EnemyType.GIANT_SPIDER, 3, 5),
 		new Enemy(EnemyType.GIANT_SPIDER, 7, 5),
 		new Enemy(EnemyType.GIANT_SPIDER, 9, 5),
-		new Enemy(EnemyType.GIANT_SPIDER, 3, 9),
-		new Enemy(EnemyType.GIANT_SPIDER, 7, 9),
+		new Enemy(EnemyType.GIANT_SPIDER, 2, 9),
+		new Enemy(EnemyType.GIANT_SPIDER, 8, 9),
 		new Robot(RobotType.TREASURE_CHEST, 5, 5, { item: new Item(ItemType.POTION) })
 	]
 }
