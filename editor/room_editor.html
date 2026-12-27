@@ -18,11 +18,11 @@
   * { box-sizing: border-box; }
   html, body { height: 100%; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.4 system-ui, sans-serif; }
-  body { display: flex; flex-direction: column; }
+  body { display: flex; flex-direction: column; overflow-x: auto; }
   #menu { display: flex; gap: 6px; padding: 6px 16px; background: var(--field); border-bottom: 1px solid color-mix(in srgb, var(--line) 50%, transparent); }
   #menu button { padding: 3px 12px; border-color: transparent; }
   #menu button:hover { border-color: var(--line); }
-  main { flex: 1; min-height: 0; display: grid; grid-template-columns: 220px 260px 257px calc(var(--room, 180px) + 17px) 240px; justify-content: center; gap: 16px; padding: 16px; }
+  main { flex: 1; min-height: 0; width: max-content; min-width: 100%; display: grid; grid-template-columns: 220px 260px 257px calc(var(--room, 180px) + 17px) 240px; justify-content: center; gap: 16px; padding: 16px; }
   section { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
   .side { overflow: auto; }
   /* thin, dim dividers between panels */
@@ -87,11 +87,9 @@
   #presets .properties { display: block; margin: 0 auto; padding: 2px; }
   /* the tile editor and colors panels are shown and hidden together */
   main.editors-hidden > .editor { display: none; }
-  @media (min-width: 1280px) {
-    main.editors-hidden { grid-template-columns: 220px calc(var(--room, 180px) + 17px) 240px; }
-    main.info-hidden { grid-template-columns: 220px 260px 257px calc(var(--room, 180px) + 17px); }
-    main.editors-hidden.info-hidden { grid-template-columns: 220px calc(var(--room, 180px) + 17px); }
-  }
+  main.editors-hidden { grid-template-columns: 220px calc(var(--room, 180px) + 17px) 240px; }
+  main.info-hidden { grid-template-columns: 220px 260px 257px calc(var(--room, 180px) + 17px); }
+  main.editors-hidden.info-hidden { grid-template-columns: 220px calc(var(--room, 180px) + 17px); }
   main.info-hidden > #room-info { display: none; }
   :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
   #grid {
@@ -127,6 +125,7 @@
   #hue span { width: 13px; height: 28px; top: 50%; }
   #stage { flex: 1; min-height: 0; position: relative; margin: 1px; }
   #canvas { position: absolute; top: 0; left: 0; right: 0; margin: 0 auto; outline: 1px solid var(--line); cursor: crosshair; touch-action: none; }
+  /*
   @media (max-width: 1279px) {
     main > section:nth-child(3), main > #room-info { border-left: 0; padding-left: 0; }
     main { flex: none; grid-template-columns: 1fr 1fr; }
@@ -137,6 +136,7 @@
     main { grid-template-columns: 1fr; }
     section + section { border-left: 0; padding: 16px 0 0; border-top: 1px solid color-mix(in srgb, var(--line) 50%, transparent); }
   }
+  */
 </style>
 </head>
 <body>
@@ -462,12 +462,12 @@
 
   const canvas = $('canvas'), ctx = canvas.getContext('2d');
   const TILES = 11; // the grid is TILES x TILES
+  const px = Math.max(1, Math.floor(450 * devicePixelRatio / (TILES * SIZE)));
   // Row-major cells, each holding an index into the tile presets; never empty
   const map = new Array(TILES * TILES).fill(0);
   const FRAME_MS = 500; // how long each animation frame is shown
   let phase = 0; // animation frame currently on the canvas: 0 or 1
   const bitmaps = new WeakMap(); // 8x8 rendering of each preset frame
-  let px = 1; // size of one tile pixel, in device pixels
 
   function drawCell(x, y) {
     const size = px * SIZE, left = x * size, top = y * size;
@@ -517,20 +517,9 @@
       for (let x = 0; x < TILES; x++) drawCell(x, y);
   }
 
-  // Use the largest whole number of screen pixels per tile pixel that fits, and
-  // make the room column just as wide, so the panels are centered as a group
+  // Keep the room canvas at its fixed size; the observer only repositions its controls.
   const stage = $('stage'), main = document.querySelector('main');
-  const wide = matchMedia('(min-width: 1280px)'); // all four panels side by side
   function layout() {
-    let width = stage.clientWidth;
-    if (wide.matches) {
-      // what is left after the other panels, 3 gaps, page padding and the 17px above
-      const others = [...main.children].filter(el => el !== stage.parentElement && el.offsetWidth);
-      const used = others.reduce((sum, el) => sum + el.offsetWidth + 16, 0);
-      width = main.clientWidth - used - 2 * 16 - 17 - 2;
-    }
-    const room = Math.min(width, stage.clientHeight, 450) * devicePixelRatio; // at most about 450px
-    px = Math.max(1, Math.floor(room / (TILES * SIZE)));
     canvas.width = canvas.height = TILES * SIZE * px;
     const shown = canvas.width / devicePixelRatio;
     canvas.style.width = canvas.style.height = shown + 'px';
@@ -540,9 +529,20 @@
     $('room-tools').style.top = shown - stage.clientHeight + 'px';
     redraw();
   }
-  const observer = new ResizeObserver(layout);
+  function centerPanels() {
+    requestAnimationFrame(() => {
+      const scroller = document.scrollingElement;
+      scroller.scrollLeft = (scroller.scrollWidth - scroller.clientWidth) / 2;
+    });
+  }
+  const observer = new ResizeObserver(() => {
+    layout();
+    centerPanels();
+  });
   observer.observe(stage);
   observer.observe(main);
+  window.addEventListener('resize', centerPanels);
+  centerPanels();
 
   dragPaint(canvas, e => {
     const r = canvas.getBoundingClientRect();
