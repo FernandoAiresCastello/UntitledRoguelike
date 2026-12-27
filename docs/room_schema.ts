@@ -21,6 +21,7 @@ export class RoomTile {
 	declare frame1: TileFrame; // Optional alternate appearance used for animation.
 	declare solid: boolean; // Optional collision flag; true blocks player movement.
 	declare damage: TileDamage; // Optional damage dealt when this tile is triggered.
+	declare oneWay: "north" | "south" | "east" | "west"; // Optional allowed direction of entry.
 }
 
 export class TileFrame {

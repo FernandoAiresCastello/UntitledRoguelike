@@ -132,6 +132,13 @@ rooms.debugForestEast = {
 			frame1: null,
 			solid: false,
 			damage: { msg: "The spikes pierce your body!", amount: 5 }
+		},
+		{
+			frame0: { gfx: "d86c361b366cd800", fgc: "#627516", bgc: "#006611" },
+			frame1: null,
+			solid: false,
+			damage: null,
+			oneWay: "east"
 		}
 	],
 	layout: [
@@ -142,15 +149,14 @@ rooms.debugForestEast = {
 		2,2,2,2,2,2,2,2,2,0,1,
 		1,0,0,0,2,2,2,2,0,0,1,
 		1,0,0,0,0,2,2,0,0,0,1,
-		0,0,0,0,0,0,0,3,3,0,1,
-		1,0,0,0,0,0,0,3,3,0,1,
-		1,0,0,0,0,0,0,0,0,0,1,
+		0,0,0,0,0,4,0,3,3,0,1,
+		1,0,0,0,0,4,0,3,3,0,1,
+		1,0,0,0,0,4,0,0,0,0,1,
 		1,1,1,1,1,1,1,1,1,1,1
 	],
 	roomDamage: null,
 	objects: [
-		new Robot(RobotType.WARP, 1, 1, { destRoom: "Debug Forest - West", destX: 1, destY: 1 }),
-		new Item(ItemType.POTION, 2, 6)
+		new Robot(RobotType.WARP, 1, 1, { destRoom: "Debug Forest - West", destX: 1, destY: 1 })
 	]
 }
 //-----------------------------------------------------------------------------

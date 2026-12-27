@@ -68,10 +68,15 @@ class Player {
         }
     }
 
-    doAction() {
-        const object = this.currentRoom?.objects?.find(
-            object => object.x === this.x && object.y === this.y
+    getObjectAt(x, y) {
+        return this.currentRoom?.objects?.find(object =>
+            object.x === x && object.y === y
+            && !(object.type === ObjectType.ENEMY && object.defeated === true)
         );
+    }
+
+    doAction() {
+        const object = this.getObjectAt(this.x, this.y);
         if (!object) {
             ui.say("There is nothing special here.");
             return;
@@ -170,12 +175,15 @@ class Player {
             return;
         }
 
-        const object = this.currentRoom?.objects?.find(
-            object => object.x === nextX && object.y === nextY
-        );
+        const object = this.getObjectAt(nextX, nextY);
 
         const tile = this.getTileAt(nextX, nextY);
-        if (tile?.solid === true) {
+        const movementDirection = dx === 1 ? "east" : dx === -1 ? "west"
+            : dy === 1 ? "south" : dy === -1 ? "north" : null;
+        const blockedByTile = tile?.oneWay !== null && tile?.oneWay !== undefined
+            ? tile.oneWay !== movementDirection
+            : tile?.solid === true;
+        if (blockedByTile) {
             this.applyTileDamage(tile);
             return;
         }
@@ -234,6 +242,14 @@ class Player {
             destinationY = display.rows - 1;
         } else {
             destinationY = 0;
+        }
+        const destinationRoom = game.getRoomByName(nextRoom);
+        const destinationTileIndex = destinationRoom.layout[destinationY * display.cols + destinationX];
+        const destinationTile = destinationRoom.tiles[destinationTileIndex];
+        if (destinationTile?.oneWay !== null && destinationTile?.oneWay !== undefined
+            && destinationTile.oneWay !== direction) {
+            this.applyTileDamage(destinationTile);
+            return;
         }
         game.transitionToRoom(nextRoom, destinationX, destinationY);
     }
@@ -296,9 +312,7 @@ class Player {
         }
 
         // Prefer an object on the player's tile over any adjacent object.
-        const objectAtPosition = objects.find(
-            object => object.x === this.x && object.y === this.y
-        );
+        const objectAtPosition = this.getObjectAt(this.x, this.y);
         if (objectAtPosition) {
             if (typeof objectAtPosition.onPlayerUseItem === "function") {
                 objectAtPosition.onPlayerUseItem(item);
