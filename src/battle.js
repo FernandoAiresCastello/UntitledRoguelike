@@ -1,6 +1,6 @@
 class Battle {
 
-    actionMessageDelay = 30;
+    actionMessageDelay = ui.defaultSayDelay;
     enemyStrikesFirstRate = 20;
     playerMissRate = 15;
     enemyMissRate = 15;

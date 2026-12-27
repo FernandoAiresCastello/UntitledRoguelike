@@ -1,4 +1,5 @@
 class Ui {
+
 	outputBox = null;
 	areaNameBox = null;
 	inventoryList = null;
@@ -7,6 +8,7 @@ class Ui {
 	statusWeapon = null;
 	statusStatus = null;
 	isSaying = false;
+	defaultSayDelay = 30;
 
 	messageColors = {
 		white: "#e0e0e0",
@@ -74,7 +76,7 @@ class Ui {
 			this.print("\n");
 	}
 
-	async say(text, delay = 40) {
+	async say(text, delay = this.defaultSayDelay) {
 		this.isSaying = true;
 		try {
 			const characters = Array.from("> " + text + "\n\n");
@@ -88,7 +90,7 @@ class Ui {
 		}
 	}
 
-	async sayColor(text, color, delay = 40) {
+	async sayColor(text, color, delay = this.defaultSayDelay) {
 		this.isSaying = true;
 		try {
 			const message = document.createElement("span");
